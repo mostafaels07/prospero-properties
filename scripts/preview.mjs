@@ -1,0 +1,132 @@
+/**
+ * Packs dist/ into one shareable page plus its files, for showing the site before it has a home.
+ * Usage: npm run build, then node scripts/preview.mjs <new folder>
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const dist = path.resolve('dist');
+const out = path.resolve(process.argv[2] ?? 'preview');
+if (fs.existsSync(out)) throw new Error(`${out} already exists. Choose a new folder.`);
+fs.mkdirSync(out, { recursive: true });
+
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]));
+const slug = (p) => p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+const html = walk(dist)
+  .filter((f) => f.endsWith('index.html'))
+  .map((f) => [f.slice(dist.length).replace(/index\.html$/, ''), fs.readFileSync(f, 'utf8')])
+  .filter(([u]) => !u.startsWith('/embed/'));
+const known = new Set(html.map(([u]) => u));
+
+/** Page links become #names, file links become relative. */
+const relative = (h) => h
+  .replace(/<a ([^>]*?)href="(\/[^"#?]*)(?:#([^"]*))?"/g, (m, pre, p, at) => (known.has(p) ? `<a ${pre}href="#${slug(p)}"${at ? ` data-at="${at}"` : ''}` : `<a ${pre}href="${p.slice(1)}"`))
+  .replace(/\s(src|href|data-src)="\/(?!\/)/g, ' $1="')
+  .replace(/srcset="([^"]+)"/g, (m, s) => `srcset="${s.replace(/(^|, )\//g, '$1')}"`);
+const part = (h, re) => h.match(re)?.[0] ?? '';
+
+const pages = {};
+for (const [u, h] of html) {
+  pages[slug(u)] = {
+    body: part(h, /<body class="[^"]*"/).slice(13, -1),
+    main: relative(part(h, /<main id="main">[\s\S]*<\/main>/).replace(/^<main id="main">|<\/main>$/g, '')),
+  };
+}
+pages.admin.main = pages.admin.main.replace('data-admin', 'data-admin data-demo="1" data-src="admin-data.json"');
+
+const home = html.find(([u]) => u === '/')[1];
+const admin = html.find(([u]) => u === '/admin/')[1];
+const css = [...new Set([...`${home}${admin}`.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]))];
+const js = [...new Set([...`${home}${admin}`.matchAll(/<script type="module" src="\/([^"]+)"/g)].map((m) => m[1]))];
+
+for (const f of walk(dist)) {
+  const r = f.slice(dist.length + 1);
+  if (!/^(_astro|brand|badge|og\/homes)\//.test(r) && r !== 'favicon.svg') continue;
+  fs.mkdirSync(path.dirname(path.join(out, r)), { recursive: true });
+  if (r.endsWith('.css')) fs.writeFileSync(path.join(out, r), fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
+  else fs.copyFileSync(f, path.join(out, r));
+}
+const data = JSON.parse(fs.readFileSync(`${dist}/admin/data.json`, 'utf8'));
+data.thumbs = Object.fromEntries(Object.entries(data.thumbs).map(([k, v]) => [k, v.slice(1)]));
+fs.writeFileSync(`${out}/admin-data.json`, JSON.stringify(data));
+fs.writeFileSync(`${out}/pages.json`, JSON.stringify(pages));
+
+const router = `
+{
+  window.prosperoPreview = true;
+  window.prosperoQuery = '';
+  const main = document.getElementById('main'), head = document.querySelector('.top');
+  const key = (p) => p.replace(/^\\/|\\/$/g, '').replace(/\\//g, '-') || 'home';
+  const load = fetch('pages.json').then((r) => r.json());
+  let now = 'home', at = '';
+  const mark = () => {
+    for (const a of head.querySelectorAll('.links a')) {
+      const k = a.getAttribute('href').slice(1);
+      if (now === k || now.startsWith(k + '-')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+  };
+  const show = async () => {
+    const want = location.hash.slice(1) || 'home', pages = await load, p = pages[want];
+    if (!p) return;
+    if (want !== now) {
+      const open = document.querySelector('dialog[open]');
+      if (open) open.close();
+      main.innerHTML = p.main;
+      document.body.className = p.body;
+      now = want;
+      mark();
+      if (window.prosperoInit) window.prosperoInit(main);
+      if (window.prosperoAdmin) window.prosperoAdmin(main);
+      window.prosperoQuery = '';
+    }
+    const spot = at && document.getElementById(at);
+    at = '';
+    if (spot) { spot.style.background = 'var(--gold-2)'; spot.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+    else scrollTo({ top: 0, behavior: 'instant' });
+  };
+  addEventListener('hashchange', show);
+  addEventListener('load', () => { if (location.hash.length > 1) show(); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if ('native' in a.dataset || /\\.(xml|csv)$/.test(h)) { e.preventDefault(); a.textContent = 'Works on the live site'; return; }
+    if (h.startsWith('/')) { e.preventDefault(); const [p, x] = h.split('#'); at = x || ''; location.hash = key(p); return; }
+    if (h.startsWith('#')) { at = a.dataset.at || ''; if (h.slice(1) === (location.hash.slice(1) || 'home')) { e.preventDefault(); show(); } }
+  }, true);
+  document.addEventListener('submit', (e) => {
+    if (!e.target.matches('[data-finder]')) return;
+    e.preventDefault();
+    window.prosperoQuery = new URLSearchParams(new FormData(e.target)).toString();
+    location.hash = 'homes';
+  });
+}`;
+
+fs.writeFileSync(`${out}/index.html`, `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prospero Properties preview</title>
+<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to six places in Egypt, a price tracker, a buying cost calculator, articles, and a listing manager demo. Dark teal and gold, with illustrated sample homes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}
+<style>
+.strip { background: var(--gold); color: var(--petrol); padding: 9px var(--gut); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 2px 18px; justify-content: space-between; }
+.strip a { font-weight: 600; }
+body.admin > .top, body.admin > .foot { display: none; }
+</style>
+</head>
+<body>
+<div class="strip"><span>Preview with sample homes</span><a href="#admin">Try the listing manager</a></div>
+${relative(part(home, /<header class="top"[\s\S]*?<\/header>/))}
+<main id="main">${pages.home.main}</main>
+${relative(part(home, /<footer class="foot"[\s\S]*<\/footer>/))}
+<script>${router}
+</script>
+${js.map((j) => `<script type="module" src="${j}"></script>`).join('\n')}
+</body>
+</html>
+`);
+const all = walk(out);
+console.log(`${all.length} files, ${(all.reduce((s, f) => s + fs.statSync(f).size, 0) / 1e6).toFixed(1)} MB, ${Object.keys(pages).length} pages, ${js.length} scripts`);

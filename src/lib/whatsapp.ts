@@ -13,6 +13,6 @@ export const intents = [
 ];
 /** The link goes last and on its own line: WhatsApp then turns it into the picture card. */
 export function homeMessage(h: Home, line = intents[0].line) {
-  return `${line}\n\n*${h.title}*, ${areaName(h.area)}\n${beds(h.bedrooms)}, ${m2(h.size)}\n${priceText(h)}\nRef ${h.ref}\n\n${site.url}${h.url}`;
+  return `${line}\n\n${h.title}, ${areaName(h.area)}\n${beds(h.bedrooms)}, ${m2(h.size)}\n${priceText(h)}\nRef ${h.ref}\n\n${site.url}${h.url}`;
 }
 export const hello = (about = '') => waLink(`Hello Prospero, ${about || 'I’m looking for a home and would like some help.'}`);

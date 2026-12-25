@@ -18,8 +18,10 @@ export const areaPhoto = (slug: string) => areaFiles[`/src/assets/areas/${slug}.
 
 const rank = { available: 0, reserved: 1, sold: 2, hidden: 3 };
 export async function getHomes(): Promise<Home[]> {
-  const all = await getCollection('homes');
-  return all.map((h) => ({ ...h.data, slug: h.id, url: `/homes/${h.id}/` })).filter((h) => h.status !== 'hidden')
+  const all = (await getCollection('homes')).filter((h) => h.data.status !== 'hidden');
+  const real = all.filter((h) => !h.data.sample);
+  // Samples disappear by themselves as soon as one real home is on the site.
+  return (real.length ? real : all).map((h) => ({ ...h.data, slug: h.id, url: `/homes/${h.id}/` }))
     .sort((a, b) => rank[a.status] - rank[b.status] || Number(b.featured) - Number(a.featured) || b.updated.localeCompare(a.updated) || a.ref.localeCompare(b.ref));
 }
 export async function getPlaces(area?: string): Promise<Place[]> {

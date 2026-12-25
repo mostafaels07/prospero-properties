@@ -162,7 +162,7 @@ function start(root) {
   function top() {
     return h('header', { className: 'admin-top' }, h('div', { className: 'wrap' },
       h('strong', {}, 'Listing manager'), h('a', { href: '/' }, 'See the site'),
-      s.hub ? h('button', { type: 'button', onclick: () => { store.drop(KEY); s.hub = null; login(); } }, 'Sign out') : h('button', { type: 'button', onclick: login }, 'Sign in')));
+      s.hub ? h('button', { type: 'button', onclick: () => { store.drop(KEY); s.hub = null; login(); } }, 'Sign out') : !root.dataset.demo && h('button', { type: 'button', onclick: login }, 'Sign in')));
   }
   function frame() { root.replaceChildren(top(), bar, body); }
 
@@ -231,7 +231,7 @@ function start(root) {
     const field = (f) => {
       const fid = `f-${f.k.replace('.', '-')}`, v = getPath(d, f.k), hint = f.hint && h('span', { className: 'hint', id: `${fid}-h` }, f.hint);
       const put = (x) => { setPath(d, f.k, x); touch(); }, common = { id: fid, name: f.k, 'aria-describedby': f.hint ? `${fid}-h` : null };
-      const label = [f.label, f.req ? null : h('small', {}, ' optional')];
+      const label = h('span', {}, f.label, f.req ? null : h('small', {}, ' optional'));
       if (f.t === 'check') return h('label', { className: 'tick', htmlFor: fid }, h('input', { ...common, type: 'checkbox', checked: !!v, onchange: (e) => put(tab === 'homes' ? e.target.checked : e.target.checked || undefined) }), f.label);
       if (f.t === 'select') return h('label', { htmlFor: fid }, f.label, h('select', { ...common, onchange: (e) => put(e.target.value) }, f.opts.map(([a, b]) => h('option', { value: a, selected: a === (v ?? '') }, b))), hint);
       if (f.t === 'area' || f.t === 'lines') return h('label', { className: 'wide', htmlFor: fid }, label, h('textarea', { ...common, rows: f.t === 'area' ? 5 : 3, value: f.t === 'lines' ? (v ?? []).join('\n') : v ?? '', oninput: (e) => put(f.t === 'lines' ? e.target.value.split('\n').map((x) => x.trim()).filter(Boolean) : e.target.value.trim()) }), hint);
@@ -254,7 +254,7 @@ function start(root) {
     const drawPhotos = () => strip.replaceChildren(...d.photos.map((p, i) => {
       const go = (to) => { d.photos.splice(to, 0, d.photos.splice(i, 1)[0]); touch(); drawPhotos(); };
       return h('li', {}, h('div', { className: 'pic' }, p.url ? h('img', { src: p.url, alt: '' }) : thumb(p.file), i === 0 && h('span', { className: 'tag' }, 'Cover and WhatsApp picture')),
-        h('label', { htmlFor: `room-${i}` }, `Photo ${i + 1} shows`, h('input', { id: `room-${i}`, list: 'rooms', value: p.room ?? '', placeholder: 'Living room', oninput: (e) => { p.room = e.target.value.trim(); touch(); } })),
+        h('label', { htmlFor: `room-${i}` }, `Photo ${i + 1} shows`, h('input', { id: `room-${i}`, list: 'rooms', value: p.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { p.room = e.target.value.trim(); touch(); } })),
         h('div', { className: 'pic-tools' }, h('button', { type: 'button', disabled: i === 0, onclick: () => go(i - 1) }, 'Earlier'), h('button', { type: 'button', disabled: i === d.photos.length - 1, onclick: () => go(i + 1) }, 'Later'), i > 0 && h('button', { type: 'button', onclick: () => go(0) }, 'Make cover'), h('button', { type: 'button', onclick: () => { d.photos.splice(i, 1); touch(); drawPhotos(); } }, 'Remove')));
     }));
     const add = async (files, to) => {
@@ -275,7 +275,7 @@ function start(root) {
       const steps = [['A price', !!d.price], ['15 photos or more', d.photos.length >= 15], ['A floor plan', !!d.plan], ['One line that sells it', !!d.headline], ['A full description', (d.description ?? '').length >= 180], ['An honest note', (d.know ?? []).length > 0]];
       const pic = () => (cover ? (cover.url ? h('img', { src: cover.url, alt: '' }) : thumb(cover.file)) : h('div', { className: 'no-pic' }, 'Your cover photo'));
       side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic(), h('p', {}, h('strong', {}, `${d.title || 'Title'}, ${names[d.area]}`), h('br'), `${bed}, ${d.size || '?'} m², ${price}`, h('br'), h('span', {}, 'prosperoproperties.org'))),
-        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n*${d.title || 'Title'}*, ${names[d.area]}\n${bed}, ${d.size || '?'} m²\n${price}\nRef ${d.ref}`)),
+        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n${d.title || 'Title'}, ${names[d.area]}\n${bed}, ${d.size || '?'} m²\n${price}\nRef ${d.ref}`)),
       h('h2', {}, `${steps.filter((x) => x[1]).length} of ${steps.length} for a strong listing`), h('ul', { className: 'steps' }, steps.map(([l, ok]) => h('li', { className: ok ? 'ok' : '' }, l))));
     };
 

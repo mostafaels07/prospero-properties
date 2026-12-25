@@ -43,7 +43,7 @@ export const eventItem = (n: News, a: Area) => ({
   location: { '@type': 'Place', name: a.name, address: { '@type': 'PostalAddress', addressLocality: a.name, addressCountry: 'EG' } },
 });
 export const homeListing = (h: Home, a: Area, images: string[]) => ({
-  '@type': 'RealEstateListing', name: h.title, description: h.description, url: abs(h.url), image: images.map(abs), dateModified: h.updated,
+  '@type': 'RealEstateListing', name: h.title, description: h.description || h.headline || `${h.type} in ${a.name}`, url: abs(h.url), image: images.map(abs), dateModified: h.updated,
   mainEntity: {
     '@type': ['Villa', 'Townhouse', 'Twin house'].includes(h.type) ? 'SingleFamilyResidence' : 'Apartment', name: h.title,
     numberOfBedrooms: h.bedrooms, numberOfBathroomsTotal: h.bathrooms, floorSize: { '@type': 'QuantitativeValue', value: h.size, unitCode: 'MTK' },

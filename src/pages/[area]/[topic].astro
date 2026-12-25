@@ -41,6 +41,7 @@ const filterable = places.some((p) => openHours(p.hours));
       <div class="wrap">
         {filterable && <p class="open-filter" hidden><button type="button" class="btn line small" aria-pressed="false" data-open-now><Icon name="clock" />Open now</button></p>}
         {groups.map((g) => <>{groups.length > 1 && <h2>{kinds[g.k].many}</h2>}<ul class="places">{g.items.map((p) => <PlaceItem place={p} level={groups.length > 1 ? 'h3' : 'h2'} />)}</ul></>)}
+        <p data-none hidden>Nothing here is open right now by its listed hours.</p>
         <p class="note">Hours are the ones each place or its source lists, and they change in Ramadan and on holidays. Checked {longDate(checked)}. <a href="/how-we-check/">How we check</a>. Own one of these places? <a href="/for-venues/">Get your badge or send a correction</a>.</p>
       </div>
     </section>

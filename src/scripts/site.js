@@ -182,7 +182,9 @@ document.addEventListener('click', async (e) => {
   } else if ('openNow' in d) {
     const on = t.getAttribute('aria-pressed') !== 'true', box = t.closest('[data-places]');
     t.setAttribute('aria-pressed', String(on));
-    for (const li of $$('.place', box)) li.hidden = on && !li.dataset.isOpen;
+    const all = $$('.place', box);
+    for (const li of all) li.hidden = on && !li.dataset.isOpen;
+    $('[data-none]', box).hidden = all.some((li) => !li.hidden);
   } else if ('newsArea' in d) {
     const box = t.closest('[data-news]');
     for (const b of $$('[data-news-area]', box)) b.setAttribute('aria-pressed', String(b === t));

@@ -1,3 +1,34 @@
 # Prospero Properties
 
-Website for prosperoproperties.org.
+The website for prosperoproperties.org. It is a static Astro site: no database, no server, no monthly bill.
+
+## Day to day
+
+Open `/admin/` on the live site to add or edit homes, places and news from a phone. Each save is one commit to `main`, and the host rebuilds the site.
+
+- The first photo of a home is its cover and its WhatsApp picture.
+- Sample homes disappear by themselves as soon as one real home is published.
+- Sample homes, `/admin/` and the embed are never shown to search engines.
+
+## Settings
+
+- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email and site address.
+- `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
+- `src/content/journal/*.md`: articles.
+
+## Work on it
+
+```
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # writes dist/
+npm run check     # links, titles, structured data, link pictures, what is hidden from search
+```
+
+`node scripts/preview.mjs <new folder>` packs the built site into a single shareable preview.
+
+## Hosting
+
+Any static host works. Build command `npm run build`, output folder `dist`, Node 22. `public/_headers` holds the caching and security headers in the format Cloudflare Pages and Netlify read.
+
+After the first launch: add the domain in Google Search Console and Bing Webmaster Tools and submit `https://prosperoproperties.org/sitemap-index.xml`.
