@@ -18,6 +18,8 @@ const html = walk(dist)
   .filter(([u]) => !u.startsWith('/embed/'));
 const known = new Set(html.map(([u]) => u));
 
+/** Some preview hosts keep names that start with an underscore for themselves. */
+const plain = (s) => s.replaceAll('_astro/', 'files/');
 /** Page links become #names, file links become relative. */
 const relative = (h) => h
   .replace(/<a ([^>]*?)href="(\/[^"#?]*)(?:#([^"]*))?"/g, (m, pre, p, at) => (known.has(p) ? `<a ${pre}href="#${slug(p)}"${at ? ` data-at="${at}"` : ''}` : `<a ${pre}href="${p.slice(1)}"`))
@@ -42,14 +44,15 @@ const js = [...new Set([...`${home}${admin}`.matchAll(/<script type="module" src
 for (const f of walk(dist)) {
   const r = f.slice(dist.length + 1);
   if (!/^(_astro|brand|badge|og\/homes)\//.test(r) && r !== 'favicon.svg') continue;
-  fs.mkdirSync(path.dirname(path.join(out, r)), { recursive: true });
-  if (r.endsWith('.css')) fs.writeFileSync(path.join(out, r), fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
-  else fs.copyFileSync(f, path.join(out, r));
+  const to = path.join(out, plain(r));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  if (r.endsWith('.css')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
+  else fs.copyFileSync(f, to);
 }
 const data = JSON.parse(fs.readFileSync(`${dist}/admin/data.json`, 'utf8'));
 data.thumbs = Object.fromEntries(Object.entries(data.thumbs).map(([k, v]) => [k, v.slice(1)]));
-fs.writeFileSync(`${out}/admin-data.json`, JSON.stringify(data));
-fs.writeFileSync(`${out}/pages.json`, JSON.stringify(pages));
+fs.writeFileSync(`${out}/admin-data.json`, plain(JSON.stringify(data)));
+fs.writeFileSync(`${out}/pages.json`, plain(JSON.stringify(pages)));
 
 const router = `
 {
@@ -102,7 +105,7 @@ const router = `
   });
 }`;
 
-fs.writeFileSync(`${out}/index.html`, `<!DOCTYPE html>
+fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -127,6 +130,6 @@ ${relative(part(home, /<footer class="foot"[\s\S]*<\/footer>/))}
 ${js.map((j) => `<script type="module" src="${j}"></script>`).join('\n')}
 </body>
 </html>
-`);
+`));
 const all = walk(out);
 console.log(`${all.length} files, ${(all.reduce((s, f) => s + fs.statSync(f).size, 0) / 1e6).toFixed(1)} MB, ${Object.keys(pages).length} pages, ${js.length} scripts`);
