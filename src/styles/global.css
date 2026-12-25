@@ -134,6 +134,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .day input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px rgb(255 255 255 / .2); }
 @media (min-aspect-ratio: 1/1) {
   .scene img { object-position: 50% 60%; }
+  .scene::after { background: linear-gradient(rgb(6 24 48 / .4), rgb(6 24 48 / .2) 34%, transparent 54%, transparent 74%, rgb(6 20 40 / .42)); }
   .house h1 { inset: clamp(110px, 15svh, 180px) var(--gut) auto 42%; font-size: clamp(2.6rem, 4.3vw, 5.2rem); }
   .day { inset-inline-start: auto; width: min(420px, 40vw); }
 }
