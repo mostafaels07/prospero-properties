@@ -44,7 +44,7 @@ const schema = [areaPlace(a), article({ headline: a.h1, description: a.descripti
 
   <section class="band">
     <div class="wrap">
-      <dl class="figures">{a.facts.map((f) => <div><dd>{f.value}</dd><dt>{f.label}</dt><a href={f.src.url} target="_blank" rel="noopener">{f.src.name}</a></div>)}</dl>
+      <dl class="figures">{a.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd><dd class="src"><a href={f.src.url} target="_blank" rel="noopener">{f.src.name}</a></dd></div>)}</dl>
       <h2>What it is like</h2>
       <div class="why">{a.why.map((w) => <div><h3>{w.head}</h3><p>{w.text}</p></div>)}</div>
     </div>
