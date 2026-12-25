@@ -39,19 +39,19 @@
   ],
   "photos": [
     {
-      "file": "samples/gouna-day.jpg",
+      "file": "samples/gouna-2.jpg",
       "room": "Lagoon front"
     },
     {
-      "file": "samples/gouna-dusk.jpg",
+      "file": "samples/gouna-3.jpg",
       "room": "Evening on the lagoon"
     },
     {
-      "file": "samples/living-coast.jpg",
+      "file": "samples/room.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/bed-coast.jpg",
+      "file": "samples/bed.jpg",
       "room": "Bedroom"
     }
   ],

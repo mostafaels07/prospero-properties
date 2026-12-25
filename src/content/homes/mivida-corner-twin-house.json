@@ -18,7 +18,7 @@
   "furnished": "Unfurnished",
   "delivery": "Ready to move",
   "payment": "Cash",
-  "featured": true,
+  "featured": false,
   "headline": "Terracotta roof, a deep terrace and lavender along the path.",
   "description": "A corner plot gives this twin house garden on three sides. The terrace is deep enough for a table for eight, and the family room upstairs has its own balcony.",
   "good": [
@@ -39,19 +39,15 @@
   ],
   "photos": [
     {
-      "file": "samples/med-day.jpg",
+      "file": "samples/mivida-2.jpg",
       "room": "Garden front"
     },
     {
-      "file": "samples/living-light.jpg",
+      "file": "samples/room-2.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/kitchen-light.jpg",
-      "room": "Kitchen"
-    },
-    {
-      "file": "samples/bed-light.jpg",
+      "file": "samples/bed.jpg",
       "room": "Bedroom"
     }
   ],

@@ -17,7 +17,7 @@
   "furnished": "Furnished",
   "delivery": "Ready to move",
   "payment": "Cash or 24 months",
-  "featured": true,
+  "featured": false,
   "headline": "Dinner, cinema and the supermarket are a walk away.",
   "description": "A corner apartment with glass on two sides, a walnut kitchen and a wide living room. Everything at Cairo Festival City Mall is close enough to leave the car at home.",
   "good": [
@@ -38,15 +38,15 @@
   ],
   "photos": [
     {
-      "file": "samples/living-dark.jpg",
+      "file": "samples/cfc-2.jpg",
+      "room": "Balconies"
+    },
+    {
+      "file": "samples/room-2.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/kitchen-dark.jpg",
-      "room": "Kitchen"
-    },
-    {
-      "file": "samples/bed-dark.jpg",
+      "file": "samples/bed-2.jpg",
       "room": "Bedroom"
     }
   ],

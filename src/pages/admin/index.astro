@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/league-spartan';
-import '@fontsource-variable/figtree';
+import '@fontsource/marcellus';
+import '@fontsource-variable/hanken-grotesk';
 import '../../styles/global.css';
 import '../../styles/admin.css';
 import { areas } from '../../data/areas';
@@ -19,7 +19,7 @@ import { site } from '../../data/site';
   <body class="admin">
     <main id="main">
       <div class="app" data-admin data-repo={site.repo} data-site={site.url} data-whatsapp={site.whatsapp} data-areas={JSON.stringify(areas.map((a) => [a.slug, a.name]))}>
-        <p class="wrap" style="padding-block:40px">Opening the listing manager…</p>
+        <p class="wrap">Opening the listing manager…</p>
       </div>
       <noscript><p class="wrap">The listing manager needs JavaScript.</p></noscript>
     </main>

@@ -4,6 +4,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+/light/*
+  Cache-Control: public, max-age=2592000
 /admin/*
   X-Robots-Tag: noindex
   X-Frame-Options: DENY

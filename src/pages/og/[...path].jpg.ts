@@ -4,10 +4,11 @@ import { areas, areaName, getHomes, getJournal } from '../../lib/data';
 import { beds, m2, priceText, statusText } from '../../lib/util';
 type Card = Parameters<typeof card>[0];
 const file = (p: string) => path.join(process.cwd(), 'src/assets', p);
-const area = (slug: string) => file(`areas/${slug}.jpg`);
+const area = (slug: string) => file(`areas/${slug}-wide.jpg`);
+const house = path.join(process.cwd(), 'public/light/l-13.webp');
 export async function getStaticPaths() {
   const out: Record<string, Card> = {
-    home: { image: area('mivida'), big: 'Find the right home', small: 'New Cairo, El Gouna and the North Coast' },
+    home: { image: house, big: 'Find the right home', small: 'New Cairo, El Gouna and the North Coast' },
     prices: { image: area('villette'), big: 'What homes are asking', small: 'Price tracker for New Cairo and El Gouna' },
     'buying-costs': { image: area('north-coast'), big: 'What will buying cost?', small: 'Fees and taxes calculator for Egypt' },
   };

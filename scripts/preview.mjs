@@ -39,11 +39,12 @@ pages.admin.main = pages.admin.main.replace('data-admin', 'data-admin data-demo=
 const home = html.find(([u]) => u === '/')[1];
 const admin = html.find(([u]) => u === '/admin/')[1];
 const css = [...new Set([...`${home}${admin}`.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]))];
+const light = part(home, /<script id="light"[\s\S]*?<\/script>/).replace('data-base="/light/"', 'data-base="light/"');
 const js = [...new Set([...`${home}${admin}`.matchAll(/<script type="module" src="\/([^"]+)"/g)].map((m) => m[1]))];
 
 for (const f of walk(dist)) {
   const r = f.slice(dist.length + 1);
-  if (!/^(_astro|brand|badge|og\/homes)\//.test(r) && r !== 'favicon.svg') continue;
+  if (!/^(_astro|brand|badge|light|og\/homes)\//.test(r) && r !== 'favicon.svg') continue;
   const to = path.join(out, plain(r));
   fs.mkdirSync(path.dirname(to), { recursive: true });
   if (r.endsWith('.css')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
@@ -84,7 +85,7 @@ const router = `
     }
     const spot = at && document.getElementById(at);
     at = '';
-    if (spot) { spot.style.background = 'var(--gold-2)'; spot.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+    if (spot) { spot.style.background = 'var(--wash)'; spot.scrollIntoView({ block: 'center', behavior: 'instant' }); }
     else scrollTo({ top: 0, behavior: 'instant' });
   };
   addEventListener('hashchange', show);
@@ -110,21 +111,19 @@ fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Prospero Properties preview</title>
-<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to six places in Egypt, a price tracker, a buying cost calculator, articles, and a listing manager demo. Dark teal and gold, with illustrated sample homes.">
+<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to six places in Egypt, a price tracker, a buying cost calculator, articles, and a listing manager demo. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}
 <style>
-.strip { background: var(--gold); color: var(--petrol); padding: 9px var(--gut); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 2px 18px; justify-content: space-between; }
-.strip a { font-weight: 600; }
 body.admin > .top, body.admin > .foot { display: none; }
 </style>
+${light}
 </head>
 <body>
-<div class="strip"><span>Preview with sample homes</span><a href="#admin">Try the listing manager</a></div>
 ${relative(part(home, /<header class="top"[\s\S]*?<\/header>/))}
 <main id="main">${pages.home.main}</main>
-${relative(part(home, /<footer class="foot"[\s\S]*<\/footer>/))}
+${relative(part(home, /<footer class="foot[^"]*"[\s\S]*<\/footer>/)).replace('</footer>', '<p class="wrap"><a href="#admin">Preview only: try the listing manager</a></p></footer>')}
 <script>${router}
 </script>
 ${js.map((j) => `<script type="module" src="${j}"></script>`).join('\n')}

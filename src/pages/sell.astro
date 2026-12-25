@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import { hello } from '../lib/whatsapp';
 ---
 <Base title="Sell or rent out your home in New Cairo, El Gouna or the North Coast" description="List your home with Prospero Properties. Send photos on WhatsApp and see how your home would be shown, with an honest price range." crumbs={[['Sell', '/sell/']]}>
-  <header class="wrap page-head"><h1>Sell or rent out your home</h1><p class="answer">Your home gets its own page, a link that shows its picture in every WhatsApp chat, and a place inside the local guide buyers are already reading.</p>
-    <p><a class="btn petrol" href={hello('I’d like to sell or rent out my home. Here are some photos:')} target="_blank" rel="noopener"><Icon name="whatsapp" />Send us your home on WhatsApp</a></p></header>
-  <section class="band gold-field"><div class="wrap"><h2>What to send</h2>
+  <header slot="head"><h1>Sell or rent out your home</h1><p class="answer">Your home gets its own page, a link that shows its picture in every WhatsApp chat, and a place inside the local guide buyers are already reading.</p>
+    <p><a class="btn" href={hello('I’d like to sell or rent out my home. Here are some photos:')} target="_blank" rel="noopener">Send us your home on WhatsApp</a></p></header>
+  <section class="band"><div class="wrap"><h2>What to send</h2>
     <div class="why"><div><h3>Photos in daylight</h3><p>Open the curtains, turn on the lamps and hold the phone sideways. Aim for at least fifteen, starting with the living room.</p></div><div><h3>The floor plan</h3><p>Buyers ask for it early. A photo of the developer’s plan is enough.</p></div><div><h3>The numbers</h3><p>Built area, land area, bedrooms, bathrooms, floor and parking.</p></div><div><h3>What a buyer should know</h3><p>Maintenance paid to date, anything due for repair and what stays in the home. Saying it first builds trust.</p></div></div></div></section>
   <section class="band"><div class="wrap split"><div><h2>Set the price with open eyes</h2></div><div class="prose"><p>Look at what similar homes are asking on our <a href="/prices/">price tracker</a>. Remember that by law the seller pays a 2.5% disposal tax, so work out what you will keep before you agree a price. Our <a href="/journal/buying-a-home-in-egypt/">guide to buying and selling costs</a> explains it.</p></div></div></section>
 </Base>

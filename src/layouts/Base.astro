@@ -1,8 +1,8 @@
 ---
-import '@fontsource-variable/league-spartan';
-import '@fontsource-variable/figtree';
+import '@fontsource/marcellus';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
-import Icon from '../components/Icon.astro';
+import light from '../scripts/light.js?raw';
 import { site } from '../data/site';
 import { areas } from '../data/areas';
 import { organization, website, crumbs as crumbList } from '../lib/schema';
@@ -10,9 +10,9 @@ import { hello } from '../lib/whatsapp';
 
 interface Props {
   title: string; description: string; og?: string; ogAlt?: string; ogTitle?: string; ogDescription?: string; type?: string; noindex?: boolean;
-  schema?: object[]; crumbs?: [string, string][]; bodyClass?: string; bare?: boolean; askAbout?: string;
+  schema?: object[]; crumbs?: [string, string][]; bodyClass?: string; bare?: boolean; askAbout?: string; long?: boolean;
 }
-const { title, description, og = '/og/home.jpg', ogAlt = '', ogTitle, ogDescription, type = 'website', noindex = false, schema = [], crumbs, bodyClass = '', bare = false, askAbout } = Astro.props;
+const { title, description, og = '/og/home.jpg', ogAlt = '', ogTitle, ogDescription, type = 'website', noindex = false, schema = [], crumbs, bodyClass = '', bare = false, askAbout, long = false } = Astro.props;
 const url = new URL(Astro.url.pathname, site.url).href;
 const full = title.includes('Prospero') || title.length > 52 ? title : `${title} | Prospero Properties`;
 const trail: [string, string][] | undefined = crumbs && [['Home', '/'], ...crumbs];
@@ -41,11 +41,12 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
     {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0B3A40" />
+    <meta name="theme-color" content="#071A33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="What’s new, by Prospero Properties" href="/whats-new/rss.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+    <script is:inline id="light" data-base="/light/" set:html={light} />
   </head>
   <body class={bodyClass}>
     {!bare && <a class="skip" href="#main">Skip to content</a>}
@@ -56,34 +57,43 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
           <nav class="links" aria-label="Main">
             {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
           </nav>
-          <a class="btn gold small" href={hello(askAbout)} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+          <a class="ask-top" href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a>
           <details class="menu">
-            <summary aria-label="Menu"><Icon name="menu" size={26} /></summary>
+            <summary><span class="open">Menu</span><span class="shut">Close</span></summary>
             <div>
-              {nav.map(([label, href]) => <a href={href}>{label}</a>)}
-              <p>Area guides</p>
-              {areas.map((a) => <a class="sub" href={`/${a.slug}/`}>{a.name}</a>)}
+              <nav aria-label="Menu">{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a></nav>
+              <div class="sub">{areas.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
             </div>
           </details>
         </div>
       </header>
     )}
     <main id="main">
-      {trail && (
-        <nav class="crumbs wrap" aria-label="Breadcrumb">
-          {trail.slice(0, -1).map(([label, href]) => <><a href={href}>{label}</a><span aria-hidden="true">/</span></>)}
-          <span aria-current="page">{trail[trail.length - 1][0]}</span>
-        </nav>
+      <slot name="hero" />
+      {Astro.slots.has('head') && (
+        <div class:list={['sky', { long }]}>
+          <div class="wrap">
+            {trail && (
+              <nav class="crumbs" aria-label="Breadcrumb">
+                {trail.slice(0, -1).map(([label, href]) => <><a href={href}>{label}</a><span aria-hidden="true">/</span></>)}
+                <span aria-current="page">{trail[trail.length - 1][0]}</span>
+              </nav>
+            )}
+            <slot name="head" />
+          </div>
+        </div>
       )}
       <slot />
     </main>
     {!bare && (
-      <footer class="foot">
+      <footer class="foot night">
         <div class="wrap">
           <div class="foot-top">
-            <img src="/brand/prospero-logo-gold.svg" width="220" height="80" alt="Prospero Properties" loading="lazy" />
-            <p>Homes in New Cairo, El Gouna and the North Coast, and a local guide to each place.</p>
-            <a class="btn gold" href={hello(askAbout)} target="_blank" rel="noopener"><Icon name="whatsapp" />Message us on WhatsApp</a>
+            <img src="/brand/prospero-logo-gold.svg" width="400" height="145" alt="Prospero Properties" loading="lazy" />
+            <div>
+              <p>Homes in New Cairo, El Gouna and the North Coast, and a local guide to each place.</p>
+              <a class="btn" href={hello(askAbout)} target="_blank" rel="noopener">Message us on WhatsApp</a>
+            </div>
           </div>
           <div class="foot-areas">
             {areas.map((a) => (

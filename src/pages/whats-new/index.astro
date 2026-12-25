@@ -9,8 +9,8 @@ const rest = news.filter((n) => !n.start);
 const here = areas.filter((a) => news.some((n) => n.area === a.slug));
 ---
 <Base title="What’s new in New Cairo, El Gouna and the North Coast" description="New restaurants, events, schools and openings in Mivida, Cairo Festival City, Villette, El Gouna and the North Coast, with sources." crumbs={[['What’s new', '/whats-new/']]} schema={events.map((n) => eventItem(n, areaBySlug(n.area)))}>
-  <header class="wrap page-head"><h1>What’s new around here</h1><p class="answer">Openings, events and changes that affect daily life in the places we cover. <a href="/whats-new/rss.xml">Follow by RSS</a>.</p></header>
-  <section class="band petrol-field"><div class="wrap"><h2>Dates for your diary</h2><ul class="news-list">{[...events].sort((a, b) => a.start!.localeCompare(b.start!)).map((n) => <NewsItem item={n} />)}</ul></div></section>
-  <section class="band"><div class="wrap" data-news><div class="chips-row" role="group" aria-label="Show news from"><button type="button" aria-pressed="true" data-news-area="">Everywhere</button>{here.map((a) => <button type="button" aria-pressed="false" data-news-area={a.slug}>{a.name}</button>)}</div>
-    <ul class="news-list">{rest.map((n) => <NewsItem item={n} />)}</ul></div></section>
+  <header slot="head"><h1>What’s new around here</h1><p class="answer">Openings, events and changes that affect daily life in the places we cover. <a href="/whats-new/rss.xml">Follow by RSS</a>.</p></header>
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:34px">Dates for your diary</h2><ul class="news-list">{[...events].sort((a, b) => a.start!.localeCompare(b.start!)).map((n) => <NewsItem item={n} />)}</ul></div></section>
+  <section class="band"><div class="wrap" data-news><div class="words" role="group" aria-label="Show news from"><button type="button" aria-pressed="true" data-news-area="">Everywhere</button>{here.map((a) => <button type="button" aria-pressed="false" data-news-area={a.slug}>{a.name}</button>)}</div>
+    <ul class="news-list" style="margin-top:26px">{rest.map((n) => <NewsItem item={n} />)}</ul></div></section>
 </Base>

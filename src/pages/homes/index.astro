@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HomeCard from '../../components/HomeCard.astro';
-import Icon from '../../components/Icon.astro';
 import { areas, getHomes } from '../../lib/data';
 import { site } from '../../data/site';
 import { hello } from '../../lib/whatsapp';
@@ -12,9 +11,9 @@ const types = [...new Set(homes.map((h) => h.type))].sort();
 const list = { '@type': 'ItemList', name: 'Homes', itemListElement: real.map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + h.url })) };
 ---
 <Base title="Homes for sale and rent in New Cairo, El Gouna and the North Coast" description="Villas, townhouses, apartments and seaside homes in Mivida, Cairo Festival City, Villette, SODIC East, El Gouna and the North Coast, with clear prices and honest notes." crumbs={[['Homes', '/homes/']]} noindex={!real.length} schema={real.length ? [list] : []}>
-  <div class="wrap page-head"><h1>Homes for sale and rent</h1>
-    {samples && <p class="note">Sample homes with illustrated pictures, shown until the first real listings go live.</p>}
-  </div>
+  <header slot="head"><h1>Homes for sale and rent</h1>
+    {samples && <p class="note">These are sample homes with illustrated pictures, shown until the first real listings go live.</p>}
+  </header>
   <form class="filters" data-filters>
     <div class="wrap">
       <label for="area">Where<select id="area" name="area"><option value="">Anywhere</option>{areas.map((a) => <option value={a.slug}>{a.name}</option>)}</select></label>
@@ -25,12 +24,12 @@ const list = { '@type': 'ItemList', name: 'Homes', itemListElement: real.map((h,
       <label for="sort">Sort by<select id="sort" name="sort"><option value="">Our order</option><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="big">Largest</option></select></label>
     </div>
   </form>
-  <div class="wrap">
+  <div class="wrap" style="padding-bottom:calc(var(--gap) / 1.4)">
     <p class="count" data-count aria-live="polite">{homes.length} homes</p>
     <div class="grid" data-grid>{homes.map((h, i) => <HomeCard home={h} eager={i < 3} level="h2" />)}</div>
     <div class="empty" data-empty hidden>
       <h2>Nothing matches yet</h2><p>Tell us what you want and we will look for it.</p>
-      <p><button type="button" class="btn line" data-reset>Clear filters</button> <a class="btn petrol" href={hello()} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask us to look</a></p>
+      <p><button type="button" class="btn line" data-reset>Clear filters</button> <a class="btn" href={hello()} target="_blank" rel="noopener">Ask us to look</a></p>
     </div>
   </div>
 </Base>

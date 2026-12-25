@@ -1,0 +1,18 @@
+---
+/** The opening picture of the site: one house, in eighteen different lights. site.js runs the sun. */
+---
+<section class="house" data-house>
+  <div class="scene" role="img" aria-label="A house with arches beside calm water, in the light Cairo has at this hour. Illustration.">
+    <img data-house-img alt="" fetchpriority="high" />
+    <script is:inline>prosperoLight.paint(document.currentScript.previousElementSibling);</script>
+    <noscript><img src="/light/p-13.webp" alt="" /></noscript>
+    <canvas></canvas>
+  </div>
+  <h1>Homes in New&nbsp;Cairo, El&nbsp;Gouna and the North&nbsp;Coast</h1>
+  <div class="day">
+    <p><output data-clock for="sun"></output> <span data-clock-where>in Cairo</span></p>
+    <p class="hint" aria-hidden="true">Move the sun</p>
+    <label class="vh" for="sun">Time of day in the picture</label>
+    <input id="sun" type="range" min="300" max="1260" step="1" value="1020" data-sun />
+  </div>
+</section>

@@ -37,13 +37,18 @@
   ],
   "photos": [
     {
-      "file": "samples/town-day.jpg",
-      "room": "Park front"
+      "file": "samples/sodic-2.jpg",
+      "room": "The green walk"
     },
     {
-      "file": "samples/living-town.jpg",
+      "file": "samples/sodic.jpg",
+      "room": "Morning on the walk"
+    },
+    {
+      "file": "samples/room-2.jpg",
       "room": "Living room"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-25",
+  "featured": false
 }

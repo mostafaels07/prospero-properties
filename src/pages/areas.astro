@@ -6,14 +6,15 @@ import { areas, areaPhoto, getPlaces } from '../lib/data';
 const places = await getPlaces();
 ---
 <Base title="Area guides: New Cairo, El Gouna and the North Coast" description="Local guides to Mivida, Cairo Festival City, Villette, SODIC East, El Gouna and the North Coast: restaurants, cafes, shops, schools, prices and what is new." crumbs={[['Areas', '/areas/']]}>
-  <div class="wrap map-row top-row"><div><h1>Six places, explained properly</h1><p class="lede">{places.length} restaurants, cafes, shops, schools and things to do, each with a source and the date we checked it.</p></div><EgyptMap /></div>
+  <header slot="head"><h1>Six places, explained properly</h1><p class="answer">{places.length} restaurants, cafes, shops, schools and things to do, each with a source and the date we checked it.</p></header>
   <section class="band"><div class="wrap area-rows">
     {areas.map((a) => (
       <article>
-        <a href={`/${a.slug}/`} tabindex="-1" aria-hidden="true"><Image src={areaPhoto(a.slug)} alt="" widths={[480, 720, 992]} sizes="(max-width:800px) 92vw, 460px" /></a>
+        <a class="shot" href={`/${a.slug}/`} tabindex="-1" aria-hidden="true"><Image src={areaPhoto(a.slug)} alt="" widths={[480, 828, 1080]} sizes="(max-width:900px) 100vw, 44vw" /></a>
         <div><h2><a href={`/${a.slug}/`}>{a.name}</a></h2><p class="where">{a.region}, {a.developer === "Several developers" ? "several developers" : `by ${a.developer}`}</p><p>{a.answer}</p>
         <ul class="topic-list">{a.topics.map((t) => <li><a href={`/${a.slug}/${t.slug}/`}>{t.label}</a></li>)}</ul></div>
       </article>
     ))}
   </div></section>
+  <section class="band big"><div class="wrap map-row"><h2>Where they are</h2><EgyptMap /></div></section>
 </Base>

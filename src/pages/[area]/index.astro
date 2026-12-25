@@ -9,9 +9,8 @@ import NewsItem from '../../components/NewsItem.astro';
 import PlaceItem from '../../components/PlaceItem.astro';
 import HomeCard from '../../components/HomeCard.astro';
 import CoastTable from '../../components/CoastTable.astro';
-import Icon from '../../components/Icon.astro';
+import AreaCover from '../../components/AreaCover.astro';
 import { areas, areaBySlug, areaPhoto, getHomes, getJournal, getNews, getPlaces, topicPlaces, type Area } from '../../lib/data';
-import { kinds } from '../../data/site';
 import { areaPlace, article, eventItem, faqPage } from '../../lib/schema';
 import { longDate, openHours } from '../../lib/util';
 import { hello } from '../../lib/whatsapp';
@@ -32,28 +31,31 @@ const events = news.filter((n) => n.type === 'event' && n.start && n.end);
 const schema = [areaPlace(a), article({ headline: a.h1, description: a.description, url, image: `/og/${a.slug}.jpg`, published: '2026-12-25', modified: checked, about: [{ '@id': `https://prosperoproperties.org/${a.slug}/#place` }], citations: sources }), faqPage(a.faqs), ...events.map((n) => eventItem(n, a))];
 ---
 <Base title={a.title} description={a.description} og={`/og/${a.slug}.jpg`} ogTitle={`${a.name}: the local guide`} type="article" schema={schema} askAbout={`I’d like to know more about living in ${a.name}.`}>
-  <section class="place-hero">
-    <Image src={areaPhoto(a.slug)} alt={a.alt} widths={[720, 992, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="wrap">
-      <div class="place-title"><h1>{a.h1}</h1><p lang="ar" dir="rtl">{a.ar}</p></div>
-      <p class="answer">{a.answer}</p>
-      <Live area={a} places={places} />
-    </div>
+  <section slot="hero" class="cover page">
+    <AreaCover area={a} eager />
+    <div class="wrap"><h1>{a.h1}</h1><p class="ar" lang="ar" dir="rtl">{a.ar}</p></div>
   </section>
   <AreaNav area={a} />
 
+  <section class="band big">
+    <div class="wrap">
+      <div class="opening"><p class="answer">{a.answer}</p><Live area={a} places={places} /></div>
+      <dl class="figures">{a.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd><dd class="src"><a href={f.src.url} target="_blank" rel="noopener">{f.src.name}</a></dd></div>)}</dl>
+    </div>
+  </section>
   <section class="band">
     <div class="wrap">
-      <dl class="figures">{a.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd><dd class="src"><a href={f.src.url} target="_blank" rel="noopener">{f.src.name}</a></dd></div>)}</dl>
       <h2>What it is like</h2>
       <div class="why">{a.why.map((w) => <div><h3>{w.head}</h3><p>{w.text}</p></div>)}</div>
     </div>
   </section>
 
+  {homes.length > 0 && <section class="band big"><div class="wrap"><div class="head-row"><h2>Homes in {a.name}</h2><a class="more" href={`/${a.slug}/homes/`}>See all</a></div><div class="grid">{homes.slice(0, 4).map((h) => <HomeCard home={h} />)}</div></div></section>}
+
   {picks.length > 0 && (
-    <section class="band gold-field">
+    <section class="band">
       <div class="wrap">
-        <h2>Where to start</h2>
+        <div class="head-row"><h2>Where to start</h2></div>
         <div class="picks">
           {picks.map(({ t, all }) => (
             <div>
@@ -67,37 +69,37 @@ const schema = [areaPlace(a), article({ headline: a.h1, description: a.descripti
       </div>
     </section>
   )}
-  {inline.length > 0 && <section class="band line-top"><div class="wrap"><h2>{a.slug === 'cairo-festival-city' ? 'School' : 'What is there today'}</h2><ul class="places">{inline.map((p) => <PlaceItem place={p} level="h3" />)}</ul></div></section>}
+  {inline.length > 0 && <section class="band"><div class="wrap"><h2>{a.slug === 'cairo-festival-city' ? 'School' : 'What is there today'}</h2><ul class="places">{inline.map((p) => <PlaceItem place={p} level="h3" />)}</ul></div></section>}
 
-  {news.length > 0 && <section class="band petrol-field"><div class="wrap"><div class="head-row"><h2>New in {a.name}</h2><a class="more" href="/whats-new/">All local news</a></div><ul class="news-list">{news.slice(0, 6).map((n) => <NewsItem item={n} showArea={false} />)}</ul></div></section>}
+  {news.length > 0 && <section class="band"><div class="wrap"><div class="head-row"><h2>New in {a.name}</h2><a class="more" href="/whats-new/">All local news</a></div><ul class="news-list">{news.slice(0, 6).map((n) => <NewsItem item={n} showArea={false} />)}</ul></div></section>}
+
+  <figure class="pause"><Image src={areaPhoto(a.slug, 'late')} alt={`${a.name} late in the day, illustration`} widths={[828, 1200, 1620]} sizes="(max-width: 700px) 150vw, 100vw" /></figure>
 
   {a.prices && (
-    <section class="band"><div class="wrap split wide">
+    <section class="band"><div class="wrap split">
       <div><h2>What homes cost</h2><p>{a.topics.find((t) => t.slug === 'prices')?.intro}</p><p><a class="more" href={`/${a.slug}/prices/`}>Prices in detail</a></p></div>
       <Prices area={a} />
     </div></section>
   )}
   {a.slug === 'north-coast' && <section class="band"><div class="wrap"><h2>The main compounds, east to west</h2><CoastTable /></div></section>}
 
-  <section class="band line-top">
-    <div class="wrap honest wide">
-      <div><h2>It suits</h2><ul class="ticks">{a.suits.map((s) => <li><Icon name="check" />{s}</li>)}</ul></div>
-      <div><h2>Think about</h2><ul class="ticks know">{a.think.map((s) => <li><Icon name="eye" />{s}</li>)}</ul></div>
+  <section class="band">
+    <div class="wrap honest">
+      <div><h2>It suits</h2><ul class="plain-list">{a.suits.map((s) => <li>{s}</li>)}</ul></div>
+      <div><h2>Think about</h2><ul class="plain-list">{a.think.map((s) => <li>{s}</li>)}</ul></div>
     </div>
   </section>
 
-  {homes.length > 0 && <section class="band line-top"><div class="wrap"><div class="head-row"><h2>Homes in {a.name}</h2><a class="more" href={`/${a.slug}/homes/`}>See all</a></div>{homes.some((h) => h.sample) && <p class="note">Sample homes with illustrated pictures.</p>}<div class="rail" data-rail>{homes.map((h) => <HomeCard home={h} />)}</div></div></section>}
-
   <Faq items={a.faqs} title={`Questions about ${a.name}`} />
 
-  <section class="band line-top">
+  <section class="band">
     <div class="wrap">
       <h2>Keep reading</h2>
       <ul class="reads">
         {reads.map((j) => <li><a href={`/journal/${j.id}/`}><h3>{j.data.title}</h3><p>{j.data.description}</p></a></li>)}
         {a.near.map(areaBySlug).map((n) => <li><a href={`/${n.slug}/`}><h3>{n.name} guide</h3><p>{n.card}</p></a></li>)}
       </ul>
-      <p class="note">Places checked {longDate(checked)} from published sources. Main sources: {sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}. <a href="/how-we-check/">How we check our guides</a>. Seen a mistake? <a href={hello(`I’d like to suggest a change to the ${a.name} guide:`)} target="_blank" rel="noopener">Tell us on WhatsApp</a>. The picture is an illustration.</p>
+      <p class="note">Places checked {longDate(checked)} from published sources. Main sources: {sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}. <a href="/how-we-check/">How we check our guides</a>. Seen a mistake? <a href={hello(`I’d like to suggest a change to the ${a.name} guide:`)} target="_blank" rel="noopener">Tell us on WhatsApp</a>. The pictures are illustrations.</p>
     </div>
   </section>
 </Base>

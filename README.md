@@ -16,6 +16,13 @@ Open `/admin/` on the live site to add or edit homes, places and news from a pho
 - `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
 - `src/content/journal/*.md`: articles.
 
+## How it looks
+
+- White page, ink text, thin lines, square corners. Gold is for the logo alone, and the pictures carry the colour. Everything is in `src/styles/global.css`.
+- Marcellus for headings and large text, Hanken Grotesk for the rest.
+- `public/light/` holds one house in 18 lights from dawn to night, tall (`p`), wide (`l`) and sky only (`s`). `src/scripts/light.js` picks the one that matches the sun in Cairo now.
+- Each place has three pictures in `src/assets/areas/`: `mivida.jpg` (tall, with clear sky at the top for the title), `mivida-wide.jpg` and `mivida-late.jpg`. Keep the names and shapes when real photos replace them.
+
 ## Work on it
 
 ```

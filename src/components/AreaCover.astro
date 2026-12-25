@@ -1,0 +1,17 @@
+---
+/** A place's picture, full width. Phones get the tall version, computers the wide one. */
+import { getImage } from 'astro:assets';
+import { areaPhoto, type Area } from '../lib/data';
+interface Props { area: Area; eager?: boolean; tallOnly?: boolean }
+const { area: a, eager = false } = Astro.props;
+const set = async (src: ImageMetadata, widths: number[]) => {
+  const use = widths.filter((w) => w < src.width).concat(src.width);
+  return (await Promise.all(use.map(async (w) => `${(await getImage({ src, width: w, format: 'webp', quality: 78 })).src} ${w}w`))).join(', ');
+};
+const tall = areaPhoto(a.slug), wide = areaPhoto(a.slug, 'wide');
+const base = await getImage({ src: tall, width: 828, format: 'webp', quality: 78 });
+---
+<picture>
+  <source media="(min-aspect-ratio: 1/1)" srcset={await set(wide, [1100, 1620])} sizes="100vw" />
+  <img src={base.src} srcset={await set(tall, [480, 828, 1080])} sizes="(min-aspect-ratio: 4/5) 100vw, 115vw" width={tall.width} height={tall.height} alt={a.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+</picture>

@@ -1,113 +1,86 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import House from '../components/House.astro';
 import HomeCard from '../components/HomeCard.astro';
 import NewsItem from '../components/NewsItem.astro';
-import EgyptMap from '../components/EgyptMap.astro';
-import Icon from '../components/Icon.astro';
-import { areas, areaPhoto, getHomes, getNews, getPlaces, getJournal, topicPlaces } from '../lib/data';
-import { openHours } from '../lib/util';
-import { hello } from '../lib/whatsapp';
+import AreaCover from '../components/AreaCover.astro';
+import { areas, areaPhoto, getHomes, getNews, getJournal } from '../lib/data';
 import { site } from '../data/site';
+import room from '../assets/room.jpg';
+import roomTall from '../assets/room-tall.jpg';
 
 const homes = await getHomes();
 const news = await getNews();
-const places = await getPlaces();
 const journal = await getJournal();
 const order = ['mivida', 'cairo-festival-city', 'el-gouna', 'north-coast', 'villette', 'sodic-east'].map((s) => areas.find((a) => a.slug === s)!);
 const [lead, ...rest] = order;
-const count = (s: string) => places.filter((p) => p.area === s).length;
-const hours = (s: string) => JSON.stringify(places.filter((p) => p.area === s).map((p) => openHours(p.hours)).filter(Boolean));
+const wideRoom = await Promise.all([1200, 1620].map(async (width) => `${(await getImage({ src: room, width, format: 'webp', quality: 80 })).src} ${width}w`));
+const shown = homes.filter((h) => h.featured).slice(0, 4);
 ---
-<Base title="Homes in New Cairo, El Gouna and the North Coast" description={site.description} ogAlt="Illustration of houses beside a lake">
-  <section class="hero" data-hero>
-    <div class="hero-text">
-      <h1>Homes in New&nbsp;Cairo, El&nbsp;Gouna and the North&nbsp;Coast</h1>
-      <p class="lede">Choose the place first, then the home. We guide you through both.</p>
-      <form class="finder" action="/homes/" method="get" data-finder>
-        <label for="f-area">Where<select id="f-area" name="area"><option value="">Anywhere</option>{order.map((a) => <option value={a.slug}>{a.name}</option>)}</select></label>
-        <label for="f-purpose">Buy or rent<select id="f-purpose" name="purpose"><option value="">Either</option><option value="sale">Buy</option><option value="rent">Rent</option></select></label>
-        <label for="f-beds">Bedrooms<select id="f-beds" name="beds"><option value="">Any</option><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
-        <button class="btn gold">Show homes</button>
+<Base title="Homes in New Cairo, El Gouna and the North Coast" description={site.description} ogAlt="A house with arches beside calm water, illustration">
+  <House slot="hero" />
+
+  <section class="band big">
+    <div class="wrap split">
+      <p class="answer">Choose the place first, then the home. We guide you through both.</p>
+      <form class="sentence" action="/homes/" method="get" data-finder>
+        Show me homes to
+        <label><span class="vh">Buy or rent</span><select name="purpose"><option value="">buy or rent</option><option value="sale">buy</option><option value="rent">rent</option></select></label>
+        in
+        <label><span class="vh">Where</span><select name="area"><option value="">any place</option>{order.map((a) => <option value={a.slug}>{a.name}</option>)}</select></label>
+        with
+        <label><span class="vh">Bedrooms</span><select name="beds"><option value="">any number of</option><option value="1">one or more</option><option value="2">two or more</option><option value="3">three or more</option><option value="4">four or more</option></select></label>
+        bedrooms.
+        <button class="btn">Show homes</button>
       </form>
-    </div>
-    <div class="hero-pic">
-      {order.map((a, i) => <Image src={areaPhoto(a.slug)} alt={a.alt} widths={[720, 992, 1800]} sizes="(max-width:900px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} class={i ? '' : 'on'} data-shot={a.slug} />)}
-      <div class="hero-now">
-        <p class="live" data-live data-lat={lead.lat} data-lng={lead.lng} data-name={lead.name} data-hours={hours(lead.slug)}>{count(lead.slug)} places in our {lead.name} guide.</p>
-        <a href={`/${lead.slug}/`} data-hero-link>Explore {lead.name}</a>
-      </div>
-    </div>
-    <div class="hero-tabs" role="group" aria-label="Choose a place">
-      {order.map((a, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-pick={a.slug} data-name={a.name} data-lat={a.lat} data-lng={a.lng} data-hours={hours(a.slug)}>{a.name}</button>)}
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <div class="head-row"><h2>Homes we would show you first</h2><a class="more" href="/homes/">All {homes.length} homes</a></div>
-      {homes.some((h) => h.sample) && <p class="note">These are sample homes with illustrated pictures, shown until the first real listings go live.</p>}
-      <div class="rail" data-rail>{homes.filter((h) => h.featured).slice(0, 6).map((h) => <HomeCard home={h} />)}</div>
+      <div class="spread">{shown.map((h, i) => <HomeCard home={h} sizes={i % 4 === 0 ? '(max-width:760px) 100vw, 66vw' : '(max-width:760px) 100vw, 50vw'} />)}</div>
     </div>
   </section>
 
-  <section class="band gold-field">
-    <div class="wrap">
-      <h2>Know the place before you choose the home</h2>
-      <p class="lede">Where to eat, which school, how far the airport is and what homes really cost. Every fact links to its source.</p>
-      <article class="lead-area">
-        <a href={`/${lead.slug}/`} aria-label={`${lead.name} guide`}><Image src={areaPhoto(lead.slug)} alt={lead.alt} widths={[720, 1200]} sizes="(max-width:900px) 92vw, 700px" /></a>
-        <div>
-          <h3><a href={`/${lead.slug}/`}>{lead.name}</a></h3>
-          <p>{lead.answer}</p>
-          <ul class="topic-list">{lead.topics.map((t) => <li><a href={`/${lead.slug}/${t.slug}/`}>{t.label}{t.kinds && <span>{topicPlaces(t, places.filter((p) => p.area === lead.slug)).length}</span>}</a></li>)}</ul>
-        </div>
-      </article>
-      <div class="areas">
-        {rest.map((a) => (
-          <article>
-            <a href={`/${a.slug}/`} aria-hidden="true" tabindex="-1"><Image src={areaPhoto(a.slug)} alt="" widths={[480, 720]} sizes="(max-width:700px) 92vw, 380px" /></a>
-            <h3><a href={`/${a.slug}/`}>{a.name}</a></h3>
-            <p>{a.card}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="band petrol-field">
-    <div class="wrap">
-      <div class="head-row"><h2>What’s new around here</h2><a class="more" href="/whats-new/">All local news</a></div>
-      <ul class="news-list">{news.slice(0, 6).map((n) => <NewsItem item={n} />)}</ul>
+  <section class="band big">
+    <div class="wrap"><div class="head-row"><h2>Six places, explained properly</h2><a class="more" href="/areas/">All guides</a></div></div>
+    <a class="places-lead" href={`/${lead.slug}/`}>
+      <div class="cover"><AreaCover area={lead} /><div class="wrap"><h3>{lead.name}</h3><p>{lead.card}</p></div></div>
+    </a>
+    <div class="wrap place-grid">
+      {rest.map((a) => (
+        <a href={`/${a.slug}/`}>
+          <div class="shot"><Image src={areaPhoto(a.slug)} alt="" widths={[360, 560, 828]} sizes="(max-width:900px) 48vw, 20vw" /></div>
+          <h3>{a.name}</h3><p>{a.card}</p>
+        </a>
+      ))}
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap map-row">
-      <div>
-        <h2>Where we work</h2>
-        <p class="lede">New Cairo for the week, the Mediterranean for summer and the Red Sea all year.</p>
-        <p>We keep to the places we can explain properly. If your heart is set on somewhere nearby, ask us and we will tell you honestly whether we can help.</p>
-        <a class="btn petrol" href={hello()} target="_blank" rel="noopener"><Icon name="whatsapp" />Tell us what you’re looking for</a>
-      </div>
-      <EgyptMap />
+    <div class="wrap">
+      <div class="head-row"><h2>What’s new around here</h2><a class="more" href="/whats-new/">All local news</a></div>
+      <ul class="news-list">{news.slice(0, 4).map((n) => <NewsItem item={n} />)}</ul>
     </div>
   </section>
 
-  <section class="band line-top">
+  <section class="band">
     <div class="wrap">
       <div class="head-row"><h2>Before you decide</h2><a class="more" href="/journal/">All articles</a></div>
       <ul class="reads">
-        {journal.slice(0, 5).map((j) => <li><a href={`/journal/${j.id}/`}><h3>{j.data.title}</h3><p>{j.data.description}</p></a></li>)}
+        {journal.slice(0, 4).map((j) => <li><a href={`/journal/${j.id}/`}><h3>{j.data.title}</h3><p>{j.data.description}</p></a></li>)}
         <li><a href="/tools/buying-costs/"><h3>What will buying really cost?</h3><p>Put in a price and see the fees and taxes that come on top.</p></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="band gold-field">
-    <div class="wrap sell-row">
-      <div><h2>Selling or renting out your home?</h2><p>Send us a few photos on WhatsApp. We will tell you what similar homes are asking and what we would do with yours.</p></div>
-      <a class="btn petrol" href="/sell/">Sell or rent out your home</a>
-    </div>
+  <section class="closing">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcset={wideRoom.join(', ')} sizes="100vw" />
+      <Image src={roomTall} alt="A quiet living room with arches open to the sea, illustration" widths={[480, 828, 1080]} sizes="100vw" />
+    </picture>
+    <div class="wrap"><h2>Selling or renting out your home?</h2><p>Send us a few photos on WhatsApp. We will tell you what similar homes are asking and what we would do with yours.</p><p class="row"><a class="btn" href="/sell/">Sell or rent out your home</a></p></div>
   </section>
 </Base>

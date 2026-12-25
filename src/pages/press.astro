@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { hello } from '../lib/whatsapp';
-const marks: [string, string, string][] = [['Gold on dark', 'gold', 'dark'], ['Dark on light', 'dark', 'light'], ['White on colour', 'white', 'boug']];
+const marks: [string, string, string][] = [['Gold on dark', 'gold', 'dark'], ['Dark on light', 'dark', 'light'], ['White on colour', 'white', 'colour']];
 ---
 <Base title="Press, logo and data" description="Logo files, citable price data and a contact for journalists and bloggers writing about homes in New Cairo, El Gouna and the North Coast." crumbs={[['Press and logo', '/press/']]}>
-  <header class="wrap page-head"><h1>Writing about where we work?</h1><p class="answer">Use our data, our calculator and our logo for free. We only ask for a link back to the page you used.</p></header>
+  <header slot="head"><h1>Writing about where we work?</h1><p class="answer">Use our data, our calculator and our logo for free. We only ask for a link back to the page you used.</p></header>
   <section class="band"><div class="wrap"><h2>Logo</h2><div class="marks">{marks.map(([label, f, bg]) => <figure class={bg}><img src={`/brand/prospero-logo-${f}.svg`} width="240" height="87" alt={`Prospero Properties logo, ${label.toLowerCase()}`} loading="lazy" /><figcaption><a href={`/brand/prospero-logo-${f}.svg`} download data-native>{label} (SVG)</a></figcaption></figure>)}</div></div></section>
-  <section class="band gold-field"><div class="wrap"><h2>Things you can cite</h2><ul class="reads"><li><a href="/prices/"><h3>Price tracker</h3><p>Asking prices by place and home type, with a CSV.</p></a></li><li><a href="/tools/buying-costs/"><h3>Buying cost calculator</h3><p>Embed it with one line of code.</p></a></li><li><a href="/whats-new/"><h3>What’s new</h3><p>Openings and events, dated and sourced.</p></a></li></ul></div></section>
+  <section class="band"><div class="wrap"><h2>Things you can cite</h2><ul class="reads"><li><a href="/prices/"><h3>Price tracker</h3><p>Asking prices by place and home type, with a CSV.</p></a></li><li><a href="/tools/buying-costs/"><h3>Buying cost calculator</h3><p>Embed it with one line of code.</p></a></li><li><a href="/whats-new/"><h3>What’s new</h3><p>Openings and events, dated and sourced.</p></a></li></ul></div></section>
   <section class="band"><div class="wrap split"><div><h2>About us, in one paragraph</h2></div><div class="prose"><p>Prospero Properties is a real estate company that helps people find the right home in New Cairo, El Gouna and the North Coast. It publishes local guides to six communities, with a source for every fact.</p><p><a href={hello('I’m writing an article and have a question:')} target="_blank" rel="noopener">Ask for a comment on WhatsApp</a></p></div></div></section>
 </Base>

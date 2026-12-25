@@ -14,7 +14,8 @@ export function photo(file: string): ImageMetadata {
   if (!hit) throw new Error(`Photo not found: src/assets/homes/${file}`);
   return hit.default;
 }
-export const areaPhoto = (slug: string) => areaFiles[`/src/assets/areas/${slug}.jpg`].default;
+/** Every place has three pictures: a tall one, a wide one, and a second view for the middle of its guide. */
+export const areaPhoto = (slug: string, cut?: 'wide' | 'late') => areaFiles[`/src/assets/areas/${slug}${cut ? `-${cut}` : ''}.jpg`].default;
 
 const rank = { available: 0, reserved: 1, sold: 2, hidden: 3 };
 export async function getHomes(): Promise<Home[]> {

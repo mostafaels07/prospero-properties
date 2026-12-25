@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import AreaNav from '../../components/AreaNav.astro';
 import HomeCard from '../../components/HomeCard.astro';
-import Icon from '../../components/Icon.astro';
 import { areas, getHomes, type Area } from '../../lib/data';
 import { hello } from '../../lib/whatsapp';
 import { site } from '../../data/site';
@@ -14,11 +13,11 @@ const list = { '@type': 'ItemList', name: `Homes in ${a.name}`, itemListElement:
 const kindsHere = [...new Set(homes.map((h) => h.type.toLowerCase() + 's'))].join(', ');
 ---
 <Base title={`Homes for sale and rent in ${a.name}`} description={`${kindsHere ? kindsHere[0].toUpperCase() + kindsHere.slice(1) : 'Homes'} in ${a.name}, ${a.region}, with clear prices, honest notes and a full local guide.`} og={`/og/${a.slug}.jpg`} noindex={!real.length} schema={real.length ? [list] : []} crumbs={[[a.name, `/${a.slug}/`], ['Homes', `/${a.slug}/homes/`]]} askAbout={`I’m looking for a home in ${a.name}.`}>
-  <header class="wrap page-head"><h1>Homes in {a.name}</h1>{a.prices ? <p class="answer">{a.topics.find((t) => t.slug === 'prices')?.intro} <a href={`/${a.slug}/prices/`}>See prices in detail</a>.</p> : <p class="answer">{a.card}</p>}</header>
+  <header slot="head"><h1>Homes in {a.name}</h1>{a.prices ? <p class="answer">{a.topics.find((t) => t.slug === 'prices')?.intro} <a href={`/${a.slug}/prices/`}>See prices in detail</a>.</p> : <p class="answer">{a.card}</p>}</header>
   <AreaNav area={a} current="homes" />
   <section class="band"><div class="wrap">
-    {homes.some((h) => h.sample) && <p class="note">Sample homes with illustrated pictures, shown until the first real listings go live.</p>}
+    {homes.some((h) => h.sample) && <p class="note" style="margin-bottom:34px">Sample homes with illustrated pictures, shown until the first real listings go live.</p>}
     <div class="grid">{homes.map((h, i) => <HomeCard home={h} eager={i < 3} level="h2" />)}</div>
-    <div class="sell-row plain"><div><h2>Looking for something else in {a.name}?</h2><p>Tell us the size, budget and what matters most to you.</p></div><a class="btn petrol" href={hello(`I’m looking for a home in ${a.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask on WhatsApp</a></div>
+    <div class="sell-row"><div><h2>Looking for something else in {a.name}?</h2><p>Tell us the size, budget and what matters most to you.</p></div><a class="btn" href={hello(`I’m looking for a home in ${a.name}.`)} target="_blank" rel="noopener">Ask on WhatsApp</a></div>
   </div></section>
 </Base>

@@ -36,17 +36,14 @@
   ],
   "photos": [
     {
-      "file": "samples/bed-light.jpg",
+      "file": "samples/bed-2.jpg",
       "room": "Bedroom"
     },
     {
-      "file": "samples/kitchen-light.jpg",
-      "room": "Kitchen"
-    },
-    {
-      "file": "samples/bath-light.jpg",
-      "room": "Bathroom"
+      "file": "samples/room-2.jpg",
+      "room": "Living room"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-25",
+  "featured": false
 }

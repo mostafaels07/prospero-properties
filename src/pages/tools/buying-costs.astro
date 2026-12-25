@@ -12,9 +12,9 @@ const faqs: [string, string][] = [
 const app = { '@type': 'WebApplication', name: 'Egypt home buying cost calculator', url: `${site.url}/tools/buying-costs/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' } };
 ---
 <Base title="Egypt home buying cost calculator: fees and taxes" description="Work out the lawyer, agent and registration costs of buying a home in Egypt, and see which tax is the seller’s. Free to embed on your site." og="/og/buying-costs.jpg" crumbs={[['Buying cost calculator', '/tools/buying-costs/']]} schema={[app, faqPage(faqs)]}>
-  <header class="wrap page-head"><h1>What will buying cost on top of the price?</h1><p class="answer">Move the sliders to match your quotes. The ranges come from our <a href="/journal/buying-a-home-in-egypt/">guide to buying in Egypt</a>, with sources.</p></header>
+  <header slot="head"><h1>What will buying cost on top of the price?</h1><p class="answer">Move the sliders to match your quotes. The ranges come from our <a href="/journal/buying-a-home-in-egypt/">guide to buying in Egypt</a>, with sources.</p></header>
   <section class="band"><div class="wrap"><Calculator /></div></section>
   <Faq items={faqs} title="What is counted" />
-  <section class="band line-top"><div class="wrap split"><div><h2>Put it on your website</h2><p>Bloggers, relocation services and lawyers are welcome to use it for free.</p></div>
+  <section class="band"><div class="wrap split"><div><h2>Put it on your website</h2><p>Bloggers, relocation services and lawyers are welcome to use it for free.</p></div>
     <div><pre class="code"><code>{code}</code></pre><button type="button" class="btn line" data-copy={code}><Fragment><span>Copy the code</span></Fragment></button></div></div></section>
 </Base>

@@ -7,7 +7,9 @@ const label = { event: 'Event', opening: 'New opening', coming: 'Coming soon', t
 ---
 <li class="news" data-start={n.start} data-end={n.end} id={n.id}>
   <p class="news-meta"><time datetime={n.start ?? n.date}>{n.start && n.end ? range(n.start, n.end) : longDate(n.date)}</time><span class="news-kind" data-kind>{label}</span></p>
-  <H>{n.title}</H>
-  <p>{n.text}</p>
-  <p class="place-links">{showArea && <a href={`/${n.area}/`}>{areaName(n.area)} guide</a>}<a class="quiet" href={n.source.url} target="_blank" rel="noopener">Source: {n.source.name}</a></p>
+  <div>
+    <H>{n.title}</H>
+    <p>{n.text}</p>
+    <p class="place-links">{showArea && <a href={`/${n.area}/`}>{areaName(n.area)} guide</a>}<a class="quiet" href={n.source.url} target="_blank" rel="noopener">Source: {n.source.name}</a></p>
+  </div>
 </li>

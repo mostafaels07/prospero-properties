@@ -31,24 +31,29 @@
   ],
   "features": [
     "Sea view",
-    "Private pool",
+    "Infinity pool",
     "Furnished",
     "Outdoor kitchen",
     "Three parking spaces"
   ],
   "photos": [
     {
-      "file": "samples/coast-day.jpg",
+      "file": "samples/coast-2.jpg",
       "room": "Terrace and pool"
     },
     {
-      "file": "samples/living-coast.jpg",
+      "file": "samples/coast-3.jpg",
+      "room": "Sunset from the terrace"
+    },
+    {
+      "file": "samples/room.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/bed-coast.jpg",
+      "file": "samples/bed.jpg",
       "room": "Bedroom"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-25",
+  "featured": true
 }

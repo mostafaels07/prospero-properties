@@ -176,7 +176,7 @@ function start(root) {
       h('p', {}, 'You need an access key from GitHub, where the website is kept. You make it once.'),
       h('ol', {}, h('li', {}, h('a', { href: make, target: '_blank', rel: 'noopener' }, 'Open the key page on GitHub'), '. The name and permission are filled in for you.'), h('li', {}, 'Under Repository access, choose “Only select repositories” and pick ', h('strong', {}, repo), '.'), h('li', {}, 'Press Generate token, copy it and paste it here.')),
       h('form', { onsubmit: async (e) => { e.preventDefault(); const key = input.value.trim(); if (!key) return; say('Signing in…'); try { await enter(key); store.set(KEY, key, keep.checked); input.value = ''; list(); } catch (x) { say(x.message, true); } } },
-        h('label', { htmlFor: 'key' }, 'Access key', input), h('label', { className: 'tick', htmlFor: 'keep' }, keep, 'Keep me signed in on this device'), h('button', { className: 'btn petrol' }, 'Sign in')),
+        h('label', { htmlFor: 'key' }, 'Access key', input), h('label', { className: 'tick', htmlFor: 'keep' }, keep, 'Keep me signed in on this device'), h('button', { className: 'btn' }, 'Sign in')),
       h('p', { className: 'note' }, 'The key stays on this device and is sent only to GitHub. Anyone who has it can change the website, so do not share it.'),
       h('button', { type: 'button', className: 'btn line', onclick: demo }, 'Try it without signing in')));
   }
@@ -210,7 +210,7 @@ function start(root) {
     };
     show(
       h('nav', { className: 'admin-tabs', ariaLabel: 'Sections' }, Object.entries(T).map(([k, v]) => h('button', { type: 'button', ariaPressed: String(k === s.tab), onclick: () => { s.tab = k; s.q = ''; list(); } }, v.label))),
-      h('button', { type: 'button', className: 'btn petrol add', onclick: () => edit(s.tab) }, `Add a ${tab.one}`),
+      h('button', { type: 'button', className: 'btn add', onclick: () => edit(s.tab) }, `Add a ${tab.one}`),
       h('div', { className: 'find' }, h('label', { htmlFor: 'q' }, 'Search', h('input', { id: 'q', type: 'search', value: s.q, oninput: (e) => { s.q = e.target.value; draw(); } })),
         h('label', { htmlFor: 'in' }, 'Area', h('select', { id: 'in', onchange: (e) => { s.area = e.target.value; draw(); } }, h('option', { value: '' }, 'All areas'), Object.entries(names).map(([v, l]) => h('option', { value: v, selected: v === s.area }, l))))),
       count, holder);
@@ -266,7 +266,7 @@ function start(root) {
     const drawPlan = () => planBox.replaceChildren(d.plan ? h('div', { className: 'plan-row' }, d.plan.url ? h('img', { src: d.plan.url, alt: 'Floor plan' }) : thumb(d.plan), h('button', { type: 'button', className: 'btn line small', onclick: () => { delete d.plan; touch(); drawPlan(); } }, 'Remove the floor plan'))
       : h('label', { className: 'btn line file' }, 'Add a floor plan', h('input', { type: 'file', accept: 'image/*', onchange: (e) => add([...e.target.files], (p) => { d.plan = p; drawPlan(); }) })));
     const photoGroup = isHome && h('section', {}, h('h2', {}, 'Photos'), h('p', { className: 'hint' }, 'Choose as many as you like. Fifteen or more works best, held sideways and taken in daylight.'),
-      h('label', { className: 'btn petrol file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), strip, planBox, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
+      h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), strip, planBox, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
 
     /* What buyers will see */
     const peek = () => {
@@ -315,7 +315,7 @@ function start(root) {
       send.disabled = false;
       if (ok) { store.drop(DRAFT); list(); say(ok, false); }
     };
-    const send = h('button', { className: 'btn petrol' }, id ? 'Save changes' : `Publish this ${def.one}`);
+    const send = h('button', { className: 'btn' }, id ? 'Save changes' : `Publish this ${def.one}`);
     let armed = false;
     const del = id && h('button', { type: 'button', className: 'btn line danger', onclick: async () => {
       if (!armed) { armed = true; del.textContent = 'Press again to delete for good'; setTimeout(() => { armed = false; del.textContent = `Delete this ${def.one}`; }, 4000); return; }

@@ -2,7 +2,7 @@
   "sample": true,
   "status": "available",
   "ref": "PP-101",
-  "title": "Garden villa with a private pool",
+  "title": "Arched villa on the lake",
   "area": "mivida",
   "neighbourhood": "Greens",
   "type": "Villa",
@@ -19,19 +19,19 @@
   "delivery": "Ready to move",
   "payment": "Cash or 12 months",
   "featured": true,
-  "headline": "A bright modern villa that opens straight onto the pool.",
-  "description": "The ground floor is one long living space with glass on the garden side, so the pool is the first thing you see from the front door. Upstairs, four of the five bedrooms look over the garden. The kitchen is fitted and there is a staff room with its own entrance.",
+  "headline": "The water is the first thing you see from the front door.",
+  "description": "Three arches open the living room to the terrace, and the terrace steps down to the lake. Upstairs, shuttered windows look over the water. The kitchen is fitted and there is a staff room with its own entrance.",
   "good": [
-    "Living room, kitchen and garden all connect",
-    "Four bedrooms face the garden",
+    "Living room, terrace and water all connect",
+    "Four bedrooms face the lake",
     "Covered parking for two cars"
   ],
   "know": [
     "Resale home, so ask for the latest maintenance statement",
-    "The pool deck gets full afternoon sun"
+    "The terrace gets full afternoon sun"
   ],
   "features": [
-    "Private pool",
+    "Lake front",
     "Garden",
     "Fitted kitchen",
     "Staff room",
@@ -40,28 +40,20 @@
   ],
   "photos": [
     {
-      "file": "samples/vm-day.jpg",
-      "room": "Front of the house"
+      "file": "samples/mivida-3.jpg",
+      "room": "Evening on the lake"
     },
     {
-      "file": "samples/vm-dusk.jpg",
-      "room": "Evening"
+      "file": "samples/mivida.jpg",
+      "room": "Lake front"
     },
     {
-      "file": "samples/living-light.jpg",
+      "file": "samples/room.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/kitchen-light.jpg",
-      "room": "Kitchen"
-    },
-    {
-      "file": "samples/bed-light.jpg",
+      "file": "samples/bed.jpg",
       "room": "Bedroom"
-    },
-    {
-      "file": "samples/bath-light.jpg",
-      "room": "Bathroom"
     }
   ],
   "updated": "2026-12-25"

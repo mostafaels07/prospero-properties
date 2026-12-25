@@ -5,7 +5,7 @@ import { getPlaces } from '../lib/data';
 const n = (await getPlaces()).length;
 ---
 <Base title="How we check our guides" description="Where the facts in our area guides come from, how we date them, and how to correct one." crumbs={[['How we check our guides', '/how-we-check/']]}>
-  <header class="wrap narrow page-head"><h1>How we check our guides</h1><p class="answer">Every place in our guides links to the source we used and shows the date we checked it. There are {n} places at the moment.</p></header>
+  <header slot="head"><h1>How we check our guides</h1><p class="answer">Every place in our guides links to the source we used and shows the date we checked it. There are {n} places at the moment.</p></header>
   <div class="wrap narrow prose band">
     <h2>What counts as a source</h2>
     <p>We start with the venue, the developer or a public authority. Where they publish nothing useful, we use established guides and news titles, and we name them.</p>

@@ -4,34 +4,19 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const behavior = calm ? 'auto' : 'smooth';
 
-/* ---------- Cairo time, sunset and open hours ---------- */
-function cairo(now = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now).map((p) => [p.type, p.value]));
-  const minutes = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
-  return { minutes, date: `${parts.year}-${parts.month}-${parts.day}` };
-}
+/* ---------- Cairo time, sunset and open hours. The sums are in light.js, which runs first ---------- */
+const light = window.prosperoLight;
 const clock = (m) => {
   const t = ((Math.round(m) % 1440) + 1440) % 1440, h = Math.floor(t / 60);
   return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 };
-/** Sunset in minutes after midnight, Cairo time. NOAA's short formula, good to about a minute. */
-function sunset(lat, lng, now = new Date()) {
-  const rad = Math.PI / 180, start = Date.UTC(now.getUTCFullYear(), 0, 0), day = Math.floor((now - start) / 864e5);
-  const g = (2 * Math.PI / 365) * (day - 1 + 0.75);
-  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-  const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dec)) - Math.tan(lat * rad) * Math.tan(dec)) / rad;
-  const utc = 720 - 4 * (lng - ha) - eq;
-  const offset = Math.round((new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Cairo' })) - new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }))) / 6e4);
-  return utc + offset;
-}
 const isOpen = (o, c, m) => (m >= o && m < c) || (m + 1440 >= o && m + 1440 < c);
 
 function live(root = document) {
-  const now = new Date(), { minutes: m, date } = cairo(now);
+  const now = new Date(), { minutes: m, date } = light.cairo(now);
   for (const el of $$('[data-live]', root)) {
     const { lat, lng, name, hours } = el.dataset;
-    const list = JSON.parse(hours), open = list.filter(([o, c]) => isOpen(o, c, m)).length, sun = sunset(+lat, +lng, now);
+    const list = JSON.parse(hours), open = list.filter(([o, c]) => isOpen(o, c, m)).length, sun = light.sun(+lat, +lng, now).set;
     const places = open ? `${open} ${open === 1 ? 'place' : 'places'} open now by listed hours.` : 'Most places are closed right now.';
     const tail = document.createElement('span');
     tail.className = 'sun'; tail.textContent = `${m < sun ? 'Sunset is at' : 'The sun set at'} ${clock(sun)}.`;
@@ -44,11 +29,86 @@ function live(root = document) {
     tag.textContent = on ? (c - (m < o ? m + 1440 : m) <= 60 ? `Closes ${clock(c)}` : 'Open now') : `Opens ${clock(o)}`;
     el.dataset.isOpen = on ? '1' : '';
   }
-  for (const f of $$('.open-filter', root)) f.hidden = false;
   for (const el of $$('.news[data-start][data-end]', root)) {
     const { start, end } = el.dataset, tag = $('[data-kind]', el);
     if (end < date) { el.classList.add('past'); tag.textContent = 'Finished'; } else if (start <= date) { el.classList.add('live-now'); tag.textContent = 'On now'; } else tag.textContent = 'Coming up';
   }
+}
+
+/* ---------- The house through the day ---------- */
+function house(root) {
+  const box = $('[data-house]', root);
+  if (!box || box.dataset.on) return;
+  box.dataset.on = '1';
+  const img = $('[data-house-img]', box), canvas = $('canvas', box), scene = $('.scene', box), slider = $('[data-sun]', box), out = $('[data-clock]', box), where = $('[data-clock-where]', box);
+  const ctx = canvas.getContext('2d'), lo = +slider.min, hi = +slider.max;
+  let frames = [], kind = '', at = light.cairo().minutes, run = 0, mine = false, loading;
+  light.paint(img);
+
+  const label = () => {
+    out.textContent = clock(at); where.textContent = mine ? 'in the picture' : 'in Cairo';
+    slider.value = Math.min(hi, Math.max(lo, at)); slider.setAttribute('aria-valuetext', clock(at));
+  };
+  const cover = (im) => {
+    const { width: w, height: h } = canvas, k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    ctx.drawImage(im, (w - iw) * px, (h - ih) * py, iw, ih);
+  };
+  const draw = () => {
+    if (!frames.length) return;
+    const f = light.frame(at), i = Math.floor(f), mix = f - i;
+    ctx.globalAlpha = 1; cover(frames[i]);
+    if (mix > 0.01) { ctx.globalAlpha = mix; cover(frames[Math.min(i + 1, frames.length - 1)]); }
+  };
+  const size = () => {
+    const r = scene.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k); draw();
+  };
+  const load = () => {
+    if (loading && kind === light.kind()) return loading;
+    kind = light.kind();
+    const one = async (_, i) => { const im = new Image(); im.src = light.url(kind, i); await im.decode(); return im; };
+    loading = Promise.all(Array.from({ length: light.count }, one))
+      .then((all) => { frames = all; size(); scene.classList.add('ready'); })
+      .catch(() => { loading = null; });
+    return loading;
+  };
+  /** One whole day, forward from now and back to now. It plays once a visit, and stops at a touch. */
+  const play = () => {
+    const from = Math.min(hi, Math.max(lo, at)), span = hi - lo, t0 = performance.now(), real = at, ms = 9000;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+      at = k === 1 ? real : lo + ((from - lo + e * span) % span);
+      label(); draw();
+      if (k < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  };
+  slider.addEventListener('pointerdown', load, { once: true });
+  slider.addEventListener('input', () => { cancelAnimationFrame(run); mine = true; at = +slider.value; label(); draw(); load().then(draw); });
+  addEventListener('resize', () => { if (!box.isConnected || !frames.length) return; if (kind !== light.kind()) load(); else size(); });
+  setInterval(() => { if (!mine && box.isConnected) { at = light.cairo().minutes; label(); draw(); } }, 60000);
+  label();
+  const idle = async () => {
+    if (navigator.connection?.saveData) return;
+    await load();
+    let seen; try { seen = sessionStorage.getItem('day'); sessionStorage.setItem('day', '1'); } catch { /* storage is off */ }
+    if (!seen && !calm && !mine && scrollY < 80 && !document.hidden) setTimeout(play, 700);
+  };
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+}
+
+/* ---------- The bar at the top comes back when you scroll up ---------- */
+function bar() {
+  const top = $('.top');
+  if (!top) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 6) return;
+    top.classList.toggle('pinned', y > 500 && y < last && !$('.tabs'));
+    last = y;
+  }, { passive: true });
 }
 
 /* ---------- Home list filters ---------- */
@@ -85,15 +145,15 @@ function calculators(root) {
     const run = () => {
       const price = Number(f.price.value.replace(/[^\d]/g, '')) || 0;
       const lines = [['Lawyer', price * f.lawyer.value / 100], ['Agent', price * f.agent.value / 100], ['Registration, by size', +f.fee.value]];
-      const total = lines.reduce((s, [, n]) => s + n, 0), max = Math.max(...lines.map(([, n]) => n), 1);
+      const total = lines.reduce((s, [, n]) => s + n, 0);
       $('[data-out=lawyer]', form).textContent = `${(+f.lawyer.value).toFixed(2).replace(/\.?0+$/, '')}%`;
       $('[data-out=agent]', form).textContent = `${(+f.agent.value).toFixed(2).replace(/\.?0+$/, '')}%`;
       $('[data-total]', form).textContent = egp(total);
       $('[data-lines]', form).replaceChildren(...[...lines, ['Seller’s disposal tax, 2.5%', price * 0.025, true]].map(([label, n, other]) => {
-        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong'), bar = document.createElement('i');
-        a.textContent = label; b.textContent = egp(n); bar.style.inlineSize = `${Math.min(100, (n / Math.max(max, price * 0.025)) * 100)}%`;
+        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong');
+        a.textContent = label; b.textContent = egp(n);
         if (other) li.className = 'other';
-        li.append(a, b, bar); return li;
+        li.append(a, b); return li;
       }));
     };
     form.addEventListener('input', run);
@@ -157,14 +217,7 @@ document.addEventListener('click', async (e) => {
   const t = e.target.closest('button, a');
   if (!t) { if (e.target.matches?.('dialog.viewer')) e.target.close(); return; }
   const d = t.dataset;
-  if ('pick' in d) {
-    const hero = t.closest('[data-hero]');
-    for (const b of $$('[data-pick]', hero)) b.setAttribute('aria-pressed', String(b === t));
-    for (const im of $$('[data-shot]', hero)) { im.loading = 'eager'; im.classList.toggle('on', im.dataset.shot === d.pick); }
-    const l = $('[data-live]', hero); Object.assign(l.dataset, { lat: d.lat, lng: d.lng, name: d.name, hours: d.hours });
-    const a = $('[data-hero-link]', hero); a.setAttribute('href', `/${d.pick}/`); a.textContent = `Explore ${d.name}`;
-    $('[name=area]', hero).value = d.pick; live(hero);
-  } else if ('openPhoto' in d) {
+  if ('openPhoto' in d) {
     const dlg = $('[data-viewer]'), track = $('.viewer-track', dlg), frames = $('.gallery .frames');
     dlg.showModal(); track.scrollTo({ left: (t.classList.contains('all-photos') ? +(frames.dataset.at || 0) : +d.openPhoto) * track.clientWidth, behavior: 'instant' }); showPhoto(dlg); track.focus();
   } else if ('viewerClose' in d) t.closest('dialog').close();
@@ -194,10 +247,11 @@ document.addEventListener('click', async (e) => {
 });
 
 export function init(root = document) {
-  live(root); filters(root); calculators(root); brief(root); badges(root); gallery(root);
+  house(root); live(root); filters(root); calculators(root); brief(root); badges(root); gallery(root);
   const tab = $('.tabs [aria-current]', root);
   if (tab) { const w = tab.closest('.wrap'); w.scrollLeft = tab.offsetLeft - w.clientWidth / 2 + tab.clientWidth / 2; }
 }
 window.prosperoInit = init;
 init();
-setInterval(() => live(), 60000);
+bar();
+setInterval(() => { live(); light.sky(); }, 60000);

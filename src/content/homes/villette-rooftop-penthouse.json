@@ -2,57 +2,58 @@
   "sample": true,
   "status": "available",
   "ref": "PP-104",
-  "title": "Penthouse with a roof terrace",
+  "title": "Glass villa with a long pool",
   "area": "villette",
-  "neighbourhood": "Sky Condos",
-  "type": "Penthouse",
+  "neighbourhood": "",
+  "type": "Villa",
   "purpose": "sale",
-  "price": 48900000,
-  "bedrooms": 3,
-  "bathrooms": 4,
-  "size": 246,
-  "floor": "Top floor",
+  "price": 88900000,
+  "bedrooms": 4,
+  "bathrooms": 5,
+  "size": 410,
+  "floor": "Ground + 1",
   "parking": 2,
   "finishing": "Fully finished",
   "furnished": "Unfurnished",
   "delivery": "Ready to move",
   "payment": "10% down, 8 years",
   "featured": true,
-  "headline": "A whole evening outdoors, five minutes from Nobu.",
-  "description": "The roof terrace has room for a long table, a sofa corner and planting, with open views across New Cairo. Inside, the living room and kitchen share one wide space on the floor below.",
+  "headline": "A house that glows at the end of its own pool.",
+  "description": "Two long floors of glass and stone sit one above the other, so the terrace below is always in shade. The living room, dining table and kitchen share one wide space beside the water.",
   "good": [
-    "Private roof terrace",
-    "Open views",
+    "Shaded terrace beside the water",
+    "Glass on the garden side of every room",
     "Five minutes from EDNC by car"
   ],
   "know": [
-    "The terrace is reached by an internal stair",
-    "Check service charges for the roof"
+    "So much glass needs good blinds in summer",
+    "Ask for the yearly cost of the pool"
   ],
   "features": [
-    "Roof terrace",
-    "Pergola",
+    "Private pool",
+    "Garden",
     "Fitted kitchen",
-    "Lift",
+    "Staff room",
     "Two parking spaces"
   ],
   "photos": [
     {
-      "file": "samples/roof-dusk.jpg",
-      "room": "Roof terrace"
+      "file": "samples/villette-2.jpg",
+      "room": "Evening by the pool"
     },
     {
-      "file": "samples/living-dark.jpg",
+      "file": "samples/villette.jpg",
+      "room": "Garden front"
+    },
+    {
+      "file": "samples/room-2.jpg",
       "room": "Living room"
     },
     {
-      "file": "samples/kitchen-dark.jpg",
-      "room": "Kitchen"
-    },
-    {
-      "file": "samples/bed-dark.jpg",
+      "file": "samples/bed-2.jpg",
       "room": "Bedroom"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-25",
+  "land": 520
 }
