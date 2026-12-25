@@ -1,0 +1,14 @@
+{
+  "name": "Golden Square monorail station",
+  "area": "mivida",
+  "kind": "transport",
+  "type": "East Nile Monorail",
+  "spot": "In front of Mivida",
+  "what": "The East Nile Monorail has carried passengers since 6 May 2026, linking New Cairo with the New Administrative Capital.",
+  "source": {
+    "name": "Emaar Misr brochure, 2026",
+    "url": "https://www.emaarmisr.com/wp-content/uploads/2025/10/Emaar-Misr-Mivida-New-Cairo-Brochures-APR26-Blue-Views-Residences.pdf"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Izakaya SHL",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Japanese-Peruvian",
+  "spot": "Marassi, by Vida Marina Resort",
+  "what": "Sushi and Nikkei plates from 5 PM.",
+  "hours": "From 5 PM",
+  "featured": true,
+  "bestFor": "Sushi at sunset",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

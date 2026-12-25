@@ -1,0 +1,15 @@
+{
+  "name": "PappaRoti",
+  "area": "cairo-festival-city",
+  "kind": "cafe",
+  "type": "Buns and coffee",
+  "spot": "Cairo Festival City Mall",
+  "what": "Caramelised buns, served warm.",
+  "bestFor": "A treat between shops",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

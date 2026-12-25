@@ -1,0 +1,15 @@
+{
+  "name": "Zeytuna Beach",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Island beach",
+  "spot": "Reached by boat",
+  "what": "A quieter beach on its own island, a short boat ride from Downtown.",
+  "bestFor": "Peace and quiet",
+  "source": {
+    "name": "Gouna Realty",
+    "url": "https://gounarealty.com/guides/things-to-do-el-gouna"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

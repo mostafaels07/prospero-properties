@@ -1,0 +1,15 @@
+{
+  "name": "El Gouna Film Festival",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Annual festival",
+  "spot": "Every October",
+  "what": "The ninth edition ran from 15 to 23 October 2026.",
+  "bestFor": "Film lovers",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/blog/el-gouna-film-festival-2026-9-years-of-stories-by-the-red-sea"
+  },
+  "checked": "2026-12-25",
+  "order": 11
+}

@@ -1,0 +1,49 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-107",
+  "title": "Family townhouse on a green walk",
+  "area": "sodic-east",
+  "neighbourhood": "Meadows",
+  "type": "Townhouse",
+  "purpose": "sale",
+  "price": 30500000,
+  "bedrooms": 4,
+  "bathrooms": 4,
+  "size": 205,
+  "land": 240,
+  "floor": "Ground + 2",
+  "parking": 2,
+  "finishing": "Core and shell",
+  "furnished": "Unfurnished",
+  "delivery": "2029",
+  "payment": "0% down, 10 years",
+  "headline": "Three floors facing a car-free walk.",
+  "description": "A middle townhouse with the living room at garden level and a study on the top floor. It is off plan, which leaves the finishing up to you.",
+  "good": [
+    "Faces a car-free path",
+    "Top-floor study with a terrace",
+    "Long payment plan"
+  ],
+  "know": [
+    "Off plan, with handover expected in 2029",
+    "Core and shell, so budget for finishing"
+  ],
+  "features": [
+    "Garden",
+    "Roof terrace",
+    "Study",
+    "Two parking spaces"
+  ],
+  "photos": [
+    {
+      "file": "samples/town-day.jpg",
+      "room": "Park front"
+    },
+    {
+      "file": "samples/living-town.jpg",
+      "room": "Living room"
+    }
+  ],
+  "updated": "2026-12-25"
+}

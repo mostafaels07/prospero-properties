@@ -1,0 +1,14 @@
+{
+  "name": "The American University in Cairo",
+  "area": "mivida",
+  "kind": "school",
+  "type": "University",
+  "spot": "About 5 minutes away",
+  "what": "The AUC New Cairo campus is Mivida’s neighbour on Road 90.",
+  "source": {
+    "name": "Emaar Misr",
+    "url": "https://www.emaarmisr.com/our-communities/mivida-new-cairo/"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

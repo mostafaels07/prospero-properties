@@ -1,0 +1,14 @@
+{
+  "name": "Downtown (Tamr Henna and Kafr El Gouna)",
+  "area": "el-gouna",
+  "kind": "shop",
+  "type": "Markets and boutiques",
+  "spot": "Downtown",
+  "what": "Supermarkets, banks, craft shops and most of the casual restaurants.",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/shops"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Europa-Schule Neu Kairo",
+  "area": "mivida",
+  "kind": "school",
+  "type": "German and English",
+  "spot": "Inside Mivida",
+  "what": "A German school authorised by the International Baccalaureate in June 2026.",
+  "source": {
+    "name": "International Baccalaureate",
+    "url": "https://ibo.org/school/063788/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

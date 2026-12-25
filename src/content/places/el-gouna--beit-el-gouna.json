@@ -1,0 +1,14 @@
+{
+  "name": "Beit El Gouna",
+  "area": "el-gouna",
+  "kind": "shop",
+  "type": "Clothes and accessories",
+  "spot": "Abu Tig Marina",
+  "what": "A marina boutique.",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/shops"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Boho Cafe",
+  "area": "el-gouna",
+  "kind": "cafe",
+  "type": "Healthy all-day cafe",
+  "spot": "Abu Tig Marina area",
+  "what": "Açaí bowls, avocado toast and cold brew from 7:30 in the morning.",
+  "hours": "From 7:30 AM",
+  "bestFor": "After a workout",
+  "source": {
+    "name": "Breadfast Journeys",
+    "url": "https://journeys.breadfast.com/blog/where-to-eat-in-el-gouna"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

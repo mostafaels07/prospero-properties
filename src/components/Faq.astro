@@ -1,0 +1,10 @@
+---
+interface Props { items: [string, string][]; title?: string }
+const { items, title = 'Questions people ask' } = Astro.props;
+---
+<section class="band faq">
+  <div class="wrap split">
+    <h2>{title}</h2>
+    <dl>{items.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+  </div>
+</section>

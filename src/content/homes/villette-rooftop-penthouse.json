@@ -1,0 +1,58 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-104",
+  "title": "Penthouse with a roof terrace",
+  "area": "villette",
+  "neighbourhood": "Sky Condos",
+  "type": "Penthouse",
+  "purpose": "sale",
+  "price": 48900000,
+  "bedrooms": 3,
+  "bathrooms": 4,
+  "size": 246,
+  "floor": "Top floor",
+  "parking": 2,
+  "finishing": "Fully finished",
+  "furnished": "Unfurnished",
+  "delivery": "Ready to move",
+  "payment": "10% down, 8 years",
+  "featured": true,
+  "headline": "A whole evening outdoors, five minutes from Nobu.",
+  "description": "The roof terrace has room for a long table, a sofa corner and planting, with open views across New Cairo. Inside, the living room and kitchen share one wide space on the floor below.",
+  "good": [
+    "Private roof terrace",
+    "Open views",
+    "Five minutes from EDNC by car"
+  ],
+  "know": [
+    "The terrace is reached by an internal stair",
+    "Check service charges for the roof"
+  ],
+  "features": [
+    "Roof terrace",
+    "Pergola",
+    "Fitted kitchen",
+    "Lift",
+    "Two parking spaces"
+  ],
+  "photos": [
+    {
+      "file": "samples/roof-dusk.jpg",
+      "room": "Roof terrace"
+    },
+    {
+      "file": "samples/living-dark.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/kitchen-dark.jpg",
+      "room": "Kitchen"
+    },
+    {
+      "file": "samples/bed-dark.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

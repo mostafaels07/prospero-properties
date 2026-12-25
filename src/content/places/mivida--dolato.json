@@ -1,0 +1,16 @@
+{
+  "name": "Dolato",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "Desserts",
+  "spot": "The Lake District",
+  "what": "A dessert counter on the lake, open from early morning.",
+  "hours": "7 AM to 9 PM",
+  "bestFor": "Something sweet after a walk",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/dolato-mya47/new-cairo-qq5ad"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

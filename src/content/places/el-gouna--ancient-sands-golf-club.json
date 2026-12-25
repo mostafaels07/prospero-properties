@@ -1,0 +1,16 @@
+{
+  "name": "Ancient Sands Golf Club",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Golf, 18 holes, par 73",
+  "spot": "Ancient Sands",
+  "what": "6,788 metres with water hazards and native desert areas.",
+  "hours": "7 AM to sunset",
+  "bestFor": "Golfers",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/golf"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Marassi Water World",
+  "area": "north-coast",
+  "kind": "activity",
+  "type": "Water park",
+  "spot": "Marassi",
+  "what": "Twelve slides and a FlowRider surf machine.",
+  "bestFor": "Children",
+  "featured": true,
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/north-coast-egypt/"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

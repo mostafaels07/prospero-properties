@@ -1,0 +1,17 @@
+{
+  "name": "Moods Beach Club",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Beach club",
+  "spot": "Tip of Abu Tig Marina",
+  "what": "Seafood, grills and vegetarian plates at the very end of the marina.",
+  "hours": "9 AM to sunset",
+  "bestFor": "Lunch and a swim",
+  "featured": true,
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/beaches-pools"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

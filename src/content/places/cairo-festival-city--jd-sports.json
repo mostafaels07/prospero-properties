@@ -1,0 +1,14 @@
+{
+  "name": "JD Sports",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Sportswear",
+  "spot": "Cairo Festival City Mall",
+  "what": "Its first store in Egypt opened here in 2024.",
+  "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cairo_Festival_City_Mall"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

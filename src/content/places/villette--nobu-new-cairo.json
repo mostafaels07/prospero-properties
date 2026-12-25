@@ -1,0 +1,17 @@
+{
+  "name": "Nobu New Cairo",
+  "area": "villette",
+  "kind": "restaurant",
+  "type": "Japanese-Peruvian",
+  "spot": "EDNC, Road 90",
+  "what": "Nobu’s first restaurant in Cairo opened on 24 June 2026. Two floors, up to 300 guests, a limestone sushi bar and the famous black cod.",
+  "featured": true,
+  "isNew": true,
+  "bestFor": "A special occasion",
+  "source": {
+    "name": "Egyptian Streets, June 2026",
+    "url": "https://egyptianstreets.com/2026/06/24/sodic-and-nobu-launch-new-cairo-location-and-expand-north-coast-project/"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

@@ -1,0 +1,16 @@
+{
+  "name": "The dancing fountain",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Free evening show",
+  "spot": "The Village",
+  "what": "A musical fountain in the middle of an open-air square with about 50 restaurants and cafes around it.",
+  "featured": true,
+  "bestFor": "An evening out",
+  "source": {
+    "name": "Cairo Festival City Mall",
+    "url": "https://www.festivalcitymallcairo.com/home/aboutus"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

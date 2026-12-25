@@ -1,0 +1,14 @@
+{
+  "name": "Carrefour",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Hypermarket",
+  "spot": "Cairo Festival City Mall",
+  "what": "A full-size hypermarket for the weekly shop.",
+  "source": {
+    "name": "Cairo Festival City Mall",
+    "url": "https://www.festivalcitymallcairo.com/home/aboutus"
+  },
+  "checked": "2026-12-25",
+  "order": 8
+}

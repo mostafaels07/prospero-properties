@@ -1,0 +1,16 @@
+{
+  "name": "Club S",
+  "area": "villette",
+  "kind": "activity",
+  "type": "Sports and wellness club",
+  "spot": "Inside Villette",
+  "what": "CrossFit, yoga and fitness, with direct access from V Residences.",
+  "featured": true,
+  "bestFor": "Residents",
+  "source": {
+    "name": "SODIC",
+    "url": "https://www.sodic.com/our-developments/v-residences"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

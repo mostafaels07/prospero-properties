@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { areaPhoto, getJournal } from '../../lib/data';
+import { longDate } from '../../lib/util';
+const posts = await getJournal();
+---
+<Base title="Journal: comparisons and buying advice" description="Clear comparisons of compounds in New Cairo, El Gouna and the North Coast, and plain-language advice on buying a home in Egypt." crumbs={[['Journal', '/journal/']]}>
+  <header class="wrap page-head"><h1>Journal</h1><p class="answer">Comparisons and advice for people choosing where to live.</p></header>
+  <section class="band"><div class="wrap area-rows">
+    {posts.map((p) => <article><a href={`/journal/${p.id}/`} tabindex="-1" aria-hidden="true"><Image src={areaPhoto(p.data.image)} alt="" widths={[480, 720, 992]} sizes="(max-width:800px) 92vw, 460px" /></a><div><h2><a href={`/journal/${p.id}/`}>{p.data.title}</a></h2><p class="where">Updated {longDate(p.data.updated)}</p><p>{p.data.description}</p></div></article>)}
+  </div></section>
+</Base>

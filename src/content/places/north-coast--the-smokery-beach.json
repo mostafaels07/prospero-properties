@@ -1,0 +1,16 @@
+{
+  "name": "The Smokery Beach",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Beach restaurant",
+  "spot": "Bianchi",
+  "what": "Lunch on the sand, sushi after 4 PM.",
+  "hours": "From lunch",
+  "bestFor": "Barefoot lunch",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 8
+}

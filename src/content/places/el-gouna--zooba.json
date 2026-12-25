@@ -1,0 +1,15 @@
+{
+  "name": "Zooba",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Egyptian street food",
+  "spot": "Kafr El Gouna, Downtown",
+  "what": "Koshary, falafel and modern takes on street food.",
+  "bestFor": "A fast local lunch",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 14
+}

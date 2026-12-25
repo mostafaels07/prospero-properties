@@ -1,0 +1,52 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-108",
+  "title": "One-bedroom apartment to rent",
+  "area": "mivida",
+  "neighbourhood": "Boulevard Residences",
+  "type": "Apartment",
+  "purpose": "rent",
+  "price": 48000,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "size": 86,
+  "floor": "2nd",
+  "parking": 1,
+  "finishing": "Fully finished",
+  "furnished": "Furnished",
+  "delivery": "Available now",
+  "payment": "Quarterly in advance",
+  "headline": "Above the bakeries, with coffee downstairs.",
+  "description": "A compact, furnished apartment on The Boulevard. Suits one person or a couple who want to walk to work in the business park.",
+  "good": [
+    "Bakeries and restaurants downstairs",
+    "Walk to Mivida Business Park",
+    "Furnished"
+  ],
+  "know": [
+    "Street-facing, so ask to visit in the evening",
+    "Two-month deposit"
+  ],
+  "features": [
+    "Furnished",
+    "Fitted kitchen",
+    "Lift",
+    "Parking"
+  ],
+  "photos": [
+    {
+      "file": "samples/bed-light.jpg",
+      "room": "Bedroom"
+    },
+    {
+      "file": "samples/kitchen-light.jpg",
+      "room": "Kitchen"
+    },
+    {
+      "file": "samples/bath-light.jpg",
+      "room": "Bathroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

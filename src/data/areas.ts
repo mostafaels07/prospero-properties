@@ -1,0 +1,296 @@
+/** Area guides. Places, news and homes live in src/content and can be edited from /admin/. */
+export type Src = { name: string; url: string };
+export type PriceRow = { type: string; size: string; price: string; per?: string };
+export type Topic = {
+  slug: string; label: string; h1: string; title: string; description: string; intro: string;
+  kinds?: string[]; faqs?: [string, string][];
+  /** Open to visitors but kept out of Google until it has more to say than the area page. Remove to release it. */
+  hold?: boolean;
+};
+export type Area = {
+  slug: string; name: string; ar: string; region: string; lat: number; lng: number; developer: string;
+  title: string; description: string; h1: string; answer: string; alt: string; card: string;
+  facts: { label: string; value: string; src: Src }[];
+  why: { head: string; text: string }[];
+  suits: string[]; think: string[];
+  prices?: { note: string; checked: string; src: Src; rows: PriceRow[]; extra?: { text: string; src: Src }[] };
+  topics: Topic[]; faqs: [string, string][]; near: string[]; hubKinds?: string[];
+};
+
+const emaar: Src = { name: 'Emaar Misr', url: 'https://www.emaarmisr.com/our-communities/mivida-new-cairo/' };
+const brochure: Src = { name: 'Emaar Misr brochure, 2026', url: 'https://www.emaarmisr.com/wp-content/uploads/2025/10/Emaar-Misr-Mivida-New-Cairo-Brochures-APR26-Blue-Views-Residences.pdf' };
+const tpp: Src = { name: 'The Point Property', url: 'https://www.thepointproperty.com/compounds/mivida' };
+const d5: Src = { name: 'D5 Realty', url: 'https://d5realty.com/mivida-vs-uptown-cairo-d5realty/' };
+const cfcm: Src = { name: 'Cairo Festival City Mall', url: 'https://www.festivalcitymallcairo.com/home/aboutus' };
+const cfcl: Src = { name: 'Cairo Festival City', url: 'https://www.cairofestivalcity.com/live/' };
+const wcfc: Src = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Cairo_Festival_City' };
+const alf: Src = { name: 'Al-Futtaim', url: 'https://www.alfuttaim.com/en/articles/dwight-school-cairo/' };
+const vres: Src = { name: 'SODIC', url: 'https://www.sodic.com/our-developments/v-residences' };
+const r1: Src = { name: 'R1 Properties', url: 'https://r1-properties.com/villette-new-cairo/' };
+const ure: Src = { name: 'URE', url: 'https://ureeg.com/en/compound/villette' };
+const et: Src = { name: 'Egypt Today', url: 'https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard' };
+const se: Src = { name: 'SODIC', url: 'https://www.sodic.com/our-developments/sodic-east' };
+const eg: Src = { name: 'This is Egypt', url: 'https://thisis-egypt.com/guides/el-gouna-guide' };
+const gr: Src = { name: 'Gouna Realty', url: 'https://gounarealty.com/guides/things-to-do-el-gouna' };
+const gv: Src = { name: 'Gouna Realty', url: 'https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada' };
+const mar: Src = { name: 'Nawy', url: 'https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp' };
+const bay: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/top-compounds-in-the-north-coast-for-your-summer-house/' };
+const bnc: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/north-coast-egypt/' };
+
+export const areas: Area[] = [
+  {
+    slug: 'mivida', name: 'Mivida', ar: 'ميفيدا', region: 'New Cairo', lat: 30.0102834, lng: 31.5353318, developer: 'Emaar Misr',
+    title: 'Mivida New Cairo: restaurants, cafes, schools, prices and homes',
+    description: 'A complete local guide to Mivida by Emaar in New Cairo: where to eat, the best cafes, shops, schools, things to do, home prices and what is new.',
+    h1: 'Mivida, New Cairo',
+    answer: 'Mivida is Emaar Misr’s 890-acre gated community on Road 90 in New Cairo, next to the American University in Cairo. It has its own shopping street, a lake with places to eat, three clubhouses, a sports club, two international schools and a business park, so most of daily life happens inside the gates.',
+    alt: 'Illustration of Mediterranean-style houses and cafe tables along a lake, inspired by Mivida',
+    card: 'A lake, a boulevard of bakeries and two schools inside the gates.',
+    facts: [
+      { label: 'Size', value: '890 acres', src: brochure }, { label: 'Gates', value: '8', src: brochure },
+      { label: 'Clubhouses', value: '3', src: brochure }, { label: 'To AUC', value: '5 min', src: emaar },
+      { label: 'To Cairo Airport', value: '25 min', src: brochure }, { label: 'To the New Capital', value: '30 min', src: brochure },
+    ],
+    why: [
+      { head: 'You can walk to dinner', text: 'The Boulevard, the Lake District, Mivida Walk and My Park spread restaurants, bakeries and clinics across the compound. Few New Cairo communities have this much inside the gates.' },
+      { head: 'School is inside too', text: 'Repton Cairo teaches the British curriculum from age 3 to 18, and Europa-Schule Neu Kairo teaches in German and English. Both have their campuses in Mivida.' },
+      { head: 'The monorail stops outside', text: 'Golden Square station on the East Nile Monorail has been open since May 2026. It connects Mivida to the New Administrative Capital without a car.' },
+      { head: 'It is finished and lived in', text: 'Handovers began in the early 2010s, so the trees are tall and the neighbours have moved in. Most homes on the market are resales, which means you can see exactly what you are buying.' },
+    ],
+    suits: ['Families who want school, sport and dinner inside one compound', 'AUC staff, parents and students', 'Buyers who prefer a mature community to a building site'],
+    think: ['It is a resale market, so condition and finishing vary from home to home', 'There is no golf course', 'Service charges are not published, so ask the seller for the latest statement'],
+    prices: {
+      note: 'Resale asking prices, not final sale prices.', checked: 'November 2026', src: tpp,
+      rows: [
+        { type: 'Apartment, 1 to 3 bedrooms', size: '85–289 m²', price: 'EGP 12M – 52M' }, { type: 'Townhouse', size: '158–300 m²', price: 'EGP 28M – 38.2M' },
+        { type: 'Twin house', size: '190–360 m²', price: 'EGP 32M – 52.5M' }, { type: 'Villa', size: '228–500 m²', price: 'EGP 42.9M – 120M' }, { type: 'Office', size: '70–528 m²', price: 'EGP 14.5M – 150M' },
+      ],
+      extra: [
+        { text: 'The average apartment asking price on Aqarmap was about EGP 110,300 per square metre on 11 October 2026.', src: d5 },
+        { text: 'Rents were listed from about EGP 40,000 a month in October 2026.', src: { name: 'URE', url: 'https://ureeg.com/en/compound/mivida' } },
+      ],
+    },
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants in Mivida', title: 'Best restaurants in Mivida, New Cairo (2026–27 guide)', description: 'Where to eat in Mivida, New Cairo: Apri, Salmontini Le Bistro, Pattini and more, with the right gate, opening hours and what to order.',
+        intro: 'Mivida’s restaurants sit in four clusters: The Boulevard, the Lake District, Mivida Walk by Gate 8, and the business park. For a first visit, book Apri for Egyptian food, Salmontini Le Bistro for a long lunch or Pattini for pizza.',
+        faqs: [['Can visitors eat in Mivida?', 'Yes. The commercial areas serve the public. Tell gate security which restaurant you are visiting and use the gate listed beside each place.'], ['Which gate is best for The Boulevard?', 'SceneEats recommends Gate 6 or Gate 7 for Apri on the promenade. For Mivida Walk, use Gate 8. For the Lake District, JJ’s lists Gate 1.'], ['Where can I take children?', 'The Lake District is the easiest choice, with open space beside the tables and burgers at JJ’s and Mario’s.']] },
+      { slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes in Mivida', title: 'Best cafes and bakeries in Mivida, New Cairo', description: 'The best coffee, croissants and desserts in Mivida: Bouchée, bäxters, TBS, Dolato and the cafes opening next.',
+        intro: 'Start on The Boulevard, where Bouchée opens at 7 in the morning and bäxters is a short walk away. For something sweet with a view, head to the Lake District.',
+        faqs: [['Which Mivida cafe opens earliest?', 'Bouchée and Dolato both list a 7 AM opening.'], ['What is opening next?', 'MYA, the Dubai dining brand, has announced an all-day cafe in Mivida for April 2027.']] },
+      { slug: 'shopping', label: 'Shopping', kinds: ['shop'], h1: 'Shopping in Mivida', title: 'Shopping in Mivida, New Cairo: The Boulevard, Downtown and more', description: 'Where to shop in Mivida: The Boulevard, Downtown Mivida, Mivida Walk, My Park, the supermarket and electronics.',
+        intro: 'The Boulevard is for strolling, Downtown Mivida is for errands and Mivida Walk mixes clinics with dining. For big fashion brands, Cairo Festival City Mall is the nearest full-size choice.', faqs: [['Is there a supermarket in Mivida?', 'Yes. Carrefour has a branch listed for Mivida.'], ['Where do Mivida residents go for fashion?', 'Mostly to Cairo Festival City Mall, which has more than 300 stores, about 10 minutes away.']] },
+      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity'], h1: 'Things to do in Mivida', title: 'Things to do in Mivida: the lake, sports club and clubhouses', description: 'How to spend a day in Mivida: walk the Lake District, play at the sports club, and find the clubhouses, trails and parks.',
+        intro: 'Walk the lake before sunset, play a match at the sports club, then have dinner on The Boulevard. That is a good Mivida day in three steps.', faqs: [['Is Mivida open to visitors?', 'The restaurants, shops and clinics are. The clubhouses are for residents and their guests, and the sports club has its own membership.']] },
+      { slug: 'living', label: 'Schools and daily life', kinds: ['school', 'health', 'transport'], h1: 'Living in Mivida: schools, health and transport', title: 'Living in Mivida: schools, healthcare and the monorail', description: 'Schools in Mivida, healthcare, the Golden Square monorail station and how long it takes to get around.',
+        intro: 'Two international schools, a healthcare complex and a monorail station make Mivida one of the easiest places in New Cairo to live without long drives.', faqs: [['Which schools are inside Mivida?', 'Repton Cairo (British, ages 3 to 18) and Europa-Schule Neu Kairo (German and English).'], ['Which monorail station serves Mivida?', 'Golden Square, on the East Nile Monorail.'], ['How far is Mivida from the airport?', 'About 25 minutes by car, according to Emaar Misr.']] },
+      { slug: 'prices', label: 'Prices', h1: 'Mivida home prices', title: 'Mivida prices 2026: apartments, townhouses, twin houses and villas', description: 'What homes cost in Mivida, New Cairo, by type and size, with the source and date of every figure.',
+        intro: 'Apartments in Mivida were listed from about EGP 12 million and villas from about EGP 43 million in November 2026. Finishing, view and position inside the compound explain most of the spread.', faqs: [['Can I still buy from Emaar in Mivida?', 'Most homes on the market are resales from private owners. Emaar’s new launches are at Mivida Gardens, which is a different community.'], ['What should I check before buying a resale?', 'Ask for the ownership documents, the latest maintenance statement, the finishing date and what stays in the home.']] },
+    ],
+    faqs: [
+      ['Is Mivida the same as Mivida Gardens?', 'No. Mivida is the established 890-acre community on Road 90 beside AUC. Mivida Gardens is a separate 500-acre project that Emaar Misr launched with MIDAR in February 2025 on the Cairo–Suez Road.'],
+      ['Who built Mivida?', 'Emaar Misr, the Egyptian arm of Emaar Properties, the developer of Burj Khalifa and Dubai Mall.'],
+      ['Where is Mivida?', 'On Road 90 in the Fifth Settlement, New Cairo, beside the American University in Cairo.'],
+      ['How much does a home in Mivida cost?', 'Asking prices in November 2026 ran from about EGP 12 million for an apartment to EGP 120 million for a large villa.'],
+      ['Is Mivida good for families?', 'Yes. It has two international schools, a sports club, three clubhouses, a lake with open lawns and places to eat, all inside the gates.'],
+    ],
+    near: ['cairo-festival-city', 'villette'],
+  },
+  {
+    slug: 'cairo-festival-city', name: 'Cairo Festival City', ar: 'كايرو فستيفال سيتي', region: 'New Cairo', lat: 30.0270, lng: 31.4118, developer: 'Al-Futtaim',
+    title: 'Cairo Festival City guide: restaurants, shops, things to do and homes',
+    description: 'Everything in Cairo Festival City: the best restaurants in The Village, shops, KidZania, the dancing fountain, schools, apartments and villas.',
+    h1: 'Cairo Festival City',
+    answer: 'Cairo Festival City is Al-Futtaim’s 700-acre mixed-use district on the Ring Road at the entrance to New Cairo. It is best known for its mall, with more than 300 stores, Egypt’s only IKEA and about 95 restaurants and cafes, but people also live here, in the Oriana villas and the Aura and Festival Living apartments.',
+    alt: 'Illustration of a fountain in an open-air square with palms and lit shopfronts, inspired by The Village at Cairo Festival City',
+    card: 'More than 300 shops, 95 places to eat, and homes a walk away.',
+    facts: [
+      { label: 'Size', value: '700 acres', src: wcfc }, { label: 'Stores', value: '300+', src: cfcm }, { label: 'Places to eat', value: '95', src: cfcm },
+      { label: 'Oriana villas', value: '750+', src: cfcl }, { label: 'Mall opened', value: '2013', src: { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Cairo_Festival_City_Mall' } }, { label: 'New school', value: '2026', src: alf },
+    ],
+    why: [
+      { head: 'The city’s best evening out', text: 'The Village gathers around 50 restaurants and cafes around a musical fountain and an open-air theatre. In spring and autumn it is hard to beat.' },
+      { head: 'Everything on one trip', text: 'IKEA, Carrefour, Marks & Spencer, a cinema and KidZania share one car park. Residents can do the week’s errands on foot.' },
+      { head: 'First off the Ring Road', text: 'It sits at the western edge of New Cairo, so it is the quickest of these communities to reach from Maadi, Nasr City and Heliopolis.' },
+      { head: 'A new American school', text: 'Dwight School Cairo opened here in September 2026, from Pre-K to Grade 5, with older grades to follow.' },
+    ],
+    suits: ['People who like the city at their door', 'Families with young children', 'Landlords, thanks to the offices and shops next door'],
+    think: ['Weekend evenings bring traffic around the mall', 'It feels urban, so look at Mivida or Villette if you want quiet green space'],
+    prices: {
+      note: 'Asking prices from listings.', checked: 'November 2026', src: { name: 'Emeralds Edition', url: 'https://emeraldsedition.com/cairo-festival-city-compound/' },
+      rows: [{ type: 'Apartment (Aura, Festival Living)', size: '135–210 m²', price: 'EGP 14M – 30M' }, { type: 'Townhouse', size: '287 m²', price: 'From EGP 27.6M' }, { type: 'Villa (Oriana)', size: '282–700 m²', price: 'EGP 28M – 125M' }],
+    },
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants in Cairo Festival City', title: 'Best restaurants in Cairo Festival City and The Village (2026–27)', description: 'Where to eat in Cairo Festival City: fountain-view tables, Turkish, Lebanese, sushi, burgers and brunch, with opening hours.',
+        intro: 'For the fountain view, choose Julia’s Kitchen or Bosporus. For dinner above the crowd, go up to Stove. For a quick family meal, the IKEA restaurant is hard to argue with.', faqs: [['Which restaurants overlook the dancing fountain?', 'Julia’s Kitchen and Bosporus both face it. Stove is one floor up in The Village.'], ['How late are the restaurants open?', 'Most list midnight closing. The Village runs until about 1 AM at weekends.'], ['Where can I have breakfast?', 'Paul and Desoky & Soda open at 8 AM. Nişantaşi serves a Turkish breakfast until 1 PM.']] },
+      { slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes in Cairo Festival City', title: 'Best cafes in Cairo Festival City: coffee, dessert and bakeries', description: 'Coffee and dessert in Cairo Festival City: illy, Espresso Lab, Dipndip, PappaRoti and more.', intro: 'For serious coffee, try illy or Espresso Lab. For dessert, Dipndip and PappaRoti are the usual answers.' },
+      { slug: 'shopping', label: 'Shopping', kinds: ['shop'], h1: 'Shopping at Cairo Festival City Mall', title: 'Cairo Festival City Mall shops: fashion, IKEA, beauty and more', description: 'The shops worth the trip at Cairo Festival City Mall: IKEA, Zara, Massimo Dutti, Furla, JD Sports and Carrefour.', intro: 'This is New Cairo’s main fashion address. IKEA, Furla and JD Sports each chose it for their first store in Egypt.', faqs: [['What time does the mall open?', 'Shops open at 10 AM. Closing times differ by day and by store, so check before a late visit.'], ['Is there an IKEA in Cairo?', 'Yes. Egypt’s only IKEA is at Cairo Festival City Mall.']] },
+      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity'], h1: 'Things to do in Cairo Festival City', title: 'Things to do in Cairo Festival City: fountain, KidZania, cinema', description: 'The dancing fountain, KidZania, Scene Cinemas, Bounce and Magic Planet: what to do at Cairo Festival City with children or friends.', intro: 'With children, give KidZania a full afternoon. With friends, plan dinner around the evening fountain show and finish with a film.' },
+      { hold: true, slug: 'prices', label: 'Prices', h1: 'Cairo Festival City home prices', title: 'Cairo Festival City prices 2026: apartments and Oriana villas', description: 'What apartments, townhouses and villas cost in Cairo Festival City, with source and date.', intro: 'Apartments were listed from about EGP 14 million and Oriana villas from about EGP 28 million in November 2026.' },
+    ],
+    faqs: [
+      ['Can you live in Cairo Festival City?', 'Yes. Oriana has more than 750 villas, and Aura and Festival Living are gated apartment communities within the same development.'],
+      ['Where is Cairo Festival City?', 'On the Ring Road at the entrance to New Cairo, in the North Investors area.'],
+      ['Is the dancing fountain free?', 'Yes. The show is in the open square at The Village.'],
+      ['Is there a school in Cairo Festival City?', 'Dwight School Cairo opened in September 2026 with Pre-K to Grade 5.'],
+    ],
+    near: ['mivida', 'villette'], hubKinds: ['school'],
+  },
+  {
+    slug: 'el-gouna', name: 'El Gouna', ar: 'الجونة', region: 'Red Sea', lat: 27.3949, lng: 33.6782, developer: 'Orascom Development',
+    title: 'El Gouna guide: restaurants, beaches, kitesurfing, prices and homes',
+    description: 'A local guide to El Gouna on the Red Sea: where to eat, beach clubs, kitesurfing, golf, schools, neighbourhoods, prices and what is on.',
+    h1: 'El Gouna',
+    answer: 'El Gouna is a Red Sea town built across lagoons and islands about 25 km north of Hurghada Airport. Orascom Development started it in 1989. Today it has its own school, a 24-hour hospital, three marinas, two 18-hole golf courses and more than 100 restaurants and bars, which is why many people live here all year.',
+    alt: 'Illustration of domed houses, palms and small boats on a turquoise lagoon, inspired by El Gouna',
+    card: 'Lagoons, kites and a town that stays awake all year.',
+    facts: [
+      { label: 'Founded', value: '1989', src: gv }, { label: 'From the airport', value: '25 km', src: gr }, { label: 'Marinas', value: '3', src: eg },
+      { label: 'Golf courses', value: '2', src: { name: 'El Gouna', url: 'https://www.elgouna.com/things-to-do/golf' } }, { label: 'Restaurants and bars', value: '100+', src: eg }, { label: 'Best kite wind', value: 'Mar–Oct', src: eg },
+    ],
+    why: [
+      { head: 'Water at the end of the garden', text: 'The town is laid out around lagoons, so a large share of homes have water views, and many have their own steps into it.' },
+      { head: 'A real town', text: 'El Gouna International School has been open since 1998 and the hospital runs around the clock. People raise children here.' },
+      { head: 'Kites, golf and boats', text: 'Mangroovy’s shallow lagoon is one of the easiest places to learn to kitesurf. Two championship golf courses and three marinas fill the other days.' },
+      { head: 'You can leave the car', text: 'Tuk-tuks, shuttle buses, boats and bicycles cover the whole town.' },
+    ],
+    suits: ['Buyers who want a second home they will use', 'Remote workers and divers', 'Owners who plan to rent for part of the year'],
+    think: ['Summer days are hot, often close to 40°C', 'Every home pays a community service fee, so ask for the current figure', 'Complex medical care usually means a trip to Cairo'],
+    prices: {
+      note: 'Typical apartment asking prices per square metre, in US dollars.', checked: 'first quarter of 2026', src: gv,
+      rows: [{ type: 'Abu Tig Marina', size: 'per m²', price: '$2,800 – 4,500' }, { type: 'South Marina', size: 'per m²', price: '$2,400 – 3,800' }, { type: 'West Golf', size: 'per m²', price: '$1,900 – 2,800' }, { type: 'Tawila and inner lagoons', size: 'per m²', price: '$1,800 – 2,600' }, { type: 'Downtown (Kafr El Gouna)', size: 'per m²', price: '$1,500 – 2,300' }],
+      extra: [{ text: 'A two-bedroom apartment rented long term for about $600 to $1,800 a month.', src: gv }],
+    },
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants in El Gouna', title: 'Best restaurants in El Gouna (2026–27): marina, Fanadir and Downtown', description: 'Where to eat in El Gouna, area by area: Villa Caracas, White & Blue, Chicha, Andina, Zia Amelia and more, with hours.',
+        intro: 'El Gouna eats in three places. Fanadir Marina is for a slow, dressed-up dinner. Abu Tig Marina is for people-watching. Downtown is casual and better value.', faqs: [['Where should I go for a special dinner?', 'Fanadir Marina, where Villa Caracas, Andina, Megumi, Char and White & Blue are close together.'], ['Where do families eat?', 'Downtown. Zia Amelia, Zooba and Chicha are a short walk apart.'], ['Do I need to book?', 'At weekends and during the film festival in October, yes.']] },
+      { slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes in El Gouna', title: 'Best cafes in El Gouna: coffee, breakfast and bakeries', description: 'Coffee, breakfast and bakeries in El Gouna: Daily Dose, Fornalia, The Bagel Tree, Nicole’s Greenhouse and La Focacceria.', intro: 'Daily Dose roasts its own coffee on Abu Tig Marina. Fornalia bakes on Fanadir. Nicole’s Greenhouse is the best stop for plant-based food.' },
+      { slug: 'things-to-do', label: 'Beaches and activities', kinds: ['activity'], h1: 'Things to do in El Gouna', title: 'Things to do in El Gouna: beaches, kitesurfing, golf and boat trips', description: 'The best beaches, beach clubs, kitesurf schools, golf courses and events in El Gouna, with hours.', intro: 'If you have one day, take a kitesurf lesson at Mangroovy, eat lunch at Moods and finish with a walk along Abu Tig Marina.', faqs: [['When is the best time to visit El Gouna?', 'March to May and September to November are warm without being too hot. June to August has the strongest wind for kitesurfing.'], ['Can beginners learn to kitesurf here?', 'Yes. The lagoon at Mangroovy is shallow enough to stand in, and there are several schools.'], ['When is the El Gouna Film Festival?', 'It takes place every October. The ninth edition ran from 15 to 23 October 2026.']] },
+      { hold: true, slug: 'shopping', label: 'Shopping', kinds: ['shop'], h1: 'Shopping in El Gouna', title: 'Shopping in El Gouna: Abu Tig Marina and Downtown', description: 'Where to shop in El Gouna, from marina boutiques to home furniture and jewellery Downtown.', intro: 'Boutiques line Abu Tig Marina. Downtown is better for homeware, jewellery and everyday needs.' },
+      { hold: true, slug: 'living', label: 'Living here', kinds: ['school', 'health'], h1: 'Living in El Gouna all year', title: 'Living in El Gouna: school, hospital, transport and daily life', description: 'What it is like to live in El Gouna all year: the international school, the hospital, getting around and the seasons.', intro: 'El Gouna works as a year-round home because the basics are here: a school, a hospital, supermarkets, banks and an international airport 25 km away.', faqs: [['Is there a hospital in El Gouna?', 'Yes. El Gouna Hospital is open 24 hours. Complex cases are usually referred to Cairo.'], ['Is there an international school?', 'El Gouna International School opened in 1998 and has more than 700 students.']] },
+      { slug: 'prices', label: 'Prices', h1: 'El Gouna home prices', title: 'El Gouna property prices 2026 by neighbourhood', description: 'El Gouna property prices per square metre by neighbourhood, in US dollars, with source and date.', intro: 'Marina apartments cost the most, at about $2,800 to $4,500 per square metre in early 2026. Downtown starts near $1,500.', faqs: [['Can foreigners buy in El Gouna?', 'Yes, foreigners can own homes here, subject to Egypt’s rules on foreign ownership. See our buying guide for the limits and the bank-transfer rules.']] },
+    ],
+    faqs: [
+      ['How do I get to El Gouna?', 'Fly to Hurghada International Airport, then drive about 25 km north. The trip usually takes 30 to 45 minutes.'],
+      ['Do people live in El Gouna all year?', 'Yes. Estimates run from about 12,000 to 25,000 residents, and the town has a school and a 24-hour hospital.'],
+      ['What is El Gouna famous for?', 'Lagoons, kitesurfing, its marinas and the El Gouna Film Festival, held every October.'],
+      ['Which part of El Gouna is best?', 'Abu Tig Marina for walking to everything, Fanadir for quiet evenings, West Golf for space and gardens, and Downtown for value.'],
+    ],
+    near: ['north-coast', 'mivida'],
+  },
+  {
+    slug: 'villette', name: 'Villette', ar: 'فيليت', region: 'New Cairo', lat: 30.0202, lng: 31.5451, developer: 'SODIC',
+    title: 'Villette New Cairo and EDNC: homes, restaurants, Club S and prices',
+    description: 'A guide to Villette by SODIC in New Cairo: Sky Condos and V Residences, Club S, and the restaurants and shops at nearby EDNC, including Nobu.',
+    h1: 'Villette, New Cairo',
+    answer: 'Villette is SODIC’s 301-acre community in New Cairo’s Golden Square, with villas, townhouses and two apartment districts, Sky Condos and V Residences. Residents have Club S inside the compound and EDNC, SODIC’s open-air dining and shopping district with Cairo’s first Nobu, about five minutes away.',
+    alt: 'Illustration of contemporary stepped houses facing a planted park, inspired by Villette',
+    card: 'Contemporary homes, with Nobu and EDNC five minutes away.',
+    facts: [
+      { label: 'Size', value: '301 acres', src: r1 }, { label: 'Developer', value: 'SODIC', src: vres }, { label: 'To EDNC', value: '5 min', src: vres },
+      { label: 'To AUC', value: '10 min', src: vres }, { label: 'To Cairo Airport', value: '25 min', src: vres }, { label: 'First deliveries', value: '2018', src: ure },
+    ],
+    why: [
+      { head: 'The best new dining is next door', text: 'EDNC opened beside AUC in September 2024 and Nobu joined it in June 2026. Turkish, brunch, patisserie and burgers share the same open-air district.' },
+      { head: 'Sport without leaving home', text: 'Club S covers CrossFit, yoga and fitness, and V Residences connects to it directly.' },
+      { head: 'Apartments with outdoor space', text: 'Sky Condos steps back floor by floor, so upper homes get deep terraces.' },
+      { head: 'Newer than its neighbours', text: 'The first homes were handed over in 2018, and apartments are still being delivered, so you can choose between resale and new.' },
+    ],
+    suits: ['Couples and young families who like contemporary architecture', 'Buyers who want a terrace without a garden to maintain', 'People who eat out often'],
+    think: ['Parts of the community are still being finished', 'Restaurants are at EDNC, a short drive rather than a walk'],
+    prices: {
+      note: 'Resale asking prices, with SODIC’s own starting price where it is shown.', checked: 'December 2026', src: ure,
+      rows: [{ type: 'Apartment, resale', size: '–', price: 'EGP 10M – 17M' }, { type: 'V Residences, from SODIC', size: '109–290 m²', price: 'From EGP 23.1M' }, { type: 'Penthouse, resale', size: '–', price: 'EGP 18M – 23M' }, { type: 'Villa, resale', size: '362 m²', price: 'About EGP 40M' }, { type: 'Twin house, resale', size: '313 m²', price: 'About EGP 45M' }],
+      extra: [{ text: 'SODIC lists V Residences from EGP 23,094,000.', src: vres }, { text: 'Smaller apartments were listed to rent from about EGP 35,000 a month.', src: ure }],
+    },
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants near Villette', title: 'Best restaurants at EDNC near Villette, New Cairo', description: 'Where to eat near Villette: Nobu, Izmir, Bascota, Gigi Burger Bar and more at EDNC on Road 90.', intro: 'Almost everything worth eating near Villette is at EDNC, on Road 90 beside AUC. Nobu is the headline. Izmir, Gigi and OLA’s are the everyday choices.', faqs: [['Is Nobu open in Cairo?', 'Yes. Nobu New Cairo opened at EDNC on 24 June 2026.'], ['What is EDNC?', 'Eastown District New Cairo, SODIC’s open-air shopping and dining district. It opened in September 2024.']] },
+      { hold: true, slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes near Villette', title: 'Best cafes at EDNC near Villette, New Cairo', description: 'Coffee and pastry near Villette: Canelé, Coffee Fellows, Mulliri and Muchido at EDNC.', intro: 'Canelé for pastry, Coffee Fellows for laptop hours and Muchido for mochi donuts. All three are at EDNC.' },
+      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity', 'shop'], h1: 'Things to do around Villette', title: 'Things to do near Villette: Club S, padel, theatre, shops', description: 'Club S, padel and tennis, dinner theatre, spa and shops around Villette and EDNC in New Cairo.', intro: 'Train at Club S, book a padel court at SODIC Sports Club East, then see a show over dinner at The Grand Theatre.' },
+      { hold: true, slug: 'prices', label: 'Prices', h1: 'Villette home prices', title: 'Villette New Cairo prices 2026: Sky Condos, V Residences and villas', description: 'What homes cost in Villette by SODIC: resale apartments, V Residences, penthouses, twin houses and villas.', intro: 'Resale apartments were listed from about EGP 10 million in 2026, while SODIC’s own V Residences start from about EGP 23 million.' },
+    ],
+    faqs: [
+      ['Is Villette the same as SODIC East?', 'No. Both are by SODIC, but Villette is in New Cairo and SODIC East is a separate 655-acre community in New Heliopolis, about 20 minutes away.'],
+      ['What is Club S?', 'The sports and wellness club inside Villette, with CrossFit, yoga and fitness.'],
+      ['Which is better, Sky Condos or V Residences?', 'Sky Condos gives you stepped terraces and larger apartments. V Residences starts smaller and has direct access to Club S.'],
+      ['How far is Villette from AUC?', 'About 10 minutes, according to SODIC.'],
+    ],
+    near: ['mivida', 'sodic-east'],
+  },
+  {
+    slug: 'sodic-east', name: 'SODIC East', ar: 'سوديك إيست', region: 'New Heliopolis', lat: 30.1236, lng: 31.6897, developer: 'SODIC',
+    title: 'SODIC East guide: neighbourhoods, prices, sports club and homes',
+    description: 'A guide to SODIC East in New Heliopolis: Meadows, Hazel, Oak, Amberwood and The Lakes compared, with prices, delivery dates and amenities.',
+    h1: 'SODIC East, New Heliopolis',
+    answer: 'SODIC East is a 655-acre community in New Heliopolis, between the Cairo–Suez and Cairo–Ismailia roads and next to Al Shorouk. More than 84% of it is planned as open space, including a two-kilometre Green Spine and a 15-acre ravine park. Homes are sold off plan with long payment plans, alongside a growing resale market.',
+    alt: 'Illustration of a long green promenade with trees and modern houses on both sides, inspired by SODIC East',
+    card: 'A two-kilometre green spine and the gentlest payment plans.',
+    facts: [
+      { label: 'Size', value: '655 acres', src: se }, { label: 'Open space', value: '84%', src: se }, { label: 'Green Spine', value: '2 km', src: se },
+      { label: 'Sports club', value: '40 acres', src: se }, { label: 'To New Cairo', value: '20 min', src: se }, { label: 'To Cairo Airport', value: '25 min', src: se },
+    ],
+    why: [
+      { head: 'Planned around a park', text: 'Sasaki, the American landscape and planning firm, designed the masterplan around a two-kilometre promenade with shops, courts and play areas.' },
+      { head: 'Long payment plans', text: 'SODIC has advertised 0% down over 10 years in several neighbourhoods. Always confirm the current plan before you decide.' },
+      { head: 'Between two motorways', text: 'Five gates open towards the Suez and Ismailia roads, with Al Shorouk five minutes away.' },
+    ],
+    suits: ['First-time buyers who need time to pay', 'Families happy to wait for a new home', 'People who work in Shorouk, Badr or the New Capital'],
+    think: ['Many neighbourhoods are still under construction', 'Dining and shopping are thinner than in New Cairo for now'],
+    prices: {
+      note: 'SODIC’s own starting prices for new homes.', checked: 'December 2026', src: se,
+      rows: [{ type: 'The Lakes', size: '77–249 m²', price: 'From EGP 8.1M' }, { type: 'Oak, delivery Q3 2027', size: '125–225 m²', price: 'From EGP 15.8M' }, { type: 'Amberwood, delivery Q3 2027', size: '183–392 m²', price: 'From EGP 26.1M' }, { type: 'Meadows, delivery Q4 2029', size: '201–208 m²', price: 'From EGP 30.3M' }, { type: 'Hazel, delivery Q4 2028', size: '183–392 m²', price: 'From EGP 32.8M' }],
+    },
+    topics: [{ hold: true, slug: 'prices', label: 'Prices and delivery', h1: 'SODIC East prices and delivery dates', title: 'SODIC East prices 2026 by neighbourhood, with delivery dates', description: 'Starting prices, sizes and delivery dates for The Lakes, Oak, Amberwood, Meadows and Hazel in SODIC East.', intro: 'SODIC East started from EGP 8.1 million at The Lakes in December 2026. Family houses at Meadows and Hazel started above EGP 30 million.' }],
+    faqs: [
+      ['Is SODIC East in New Cairo?', 'No. It is in New Heliopolis, next to Al Shorouk, about 20 minutes from New Cairo.'],
+      ['Which SODIC East neighbourhood is delivered first?', 'Of the neighbourhoods on sale, Oak and Amberwood are listed for the third quarter of 2027. Older phases already have resale homes.'],
+      ['Is SODIC East good for families?', 'It is planned for them, with a sports club, parks and schools. Visit to see what is open today, because parts are still being built.'],
+    ],
+    near: ['villette', 'mivida'], hubKinds: ['activity', 'shop', 'school'],
+  },
+  {
+    slug: 'north-coast', name: 'North Coast', ar: 'الساحل الشمالي', region: 'Mediterranean', lat: 30.9667, lng: 28.7667, developer: 'Several developers',
+    title: 'North Coast Egypt (Sahel) guide: compounds, restaurants and beaches',
+    description: 'A guide to Egypt’s North Coast: Marassi, Hacienda, Almaza Bay and Ras El Hekma compared, plus restaurants, beach clubs and things to do.',
+    h1: 'The North Coast',
+    answer: 'The North Coast, known as Sahel, is Egypt’s Mediterranean summer shoreline, running west from Alexandria past New Alamein to Ras El Hekma. The season is June to September, when Cairo’s restaurants move to the sea. Sidi Abdel Rahman is the established centre, and Ras El Hekma is where much of the new building is.',
+    alt: 'Illustration of a white terrace and pool above a pale Mediterranean beach, inspired by the North Coast',
+    card: 'White sand, summer restaurants and the places everyone returns to.',
+    facts: [
+      { label: 'Season', value: 'Jun–Sep', src: bnc }, { label: 'Summer days', value: '26–32°C', src: bnc }, { label: 'Marassi', value: 'Km 125', src: mar },
+      { label: 'SouthMed', value: 'Km 167', src: bay }, { label: 'June by SODIC', value: 'Km 193', src: bay }, { label: 'Almaza Bay', value: 'Km 250', src: bay },
+    ],
+    why: [
+      { head: 'The water', text: 'Fine white sand and clear, pale turquoise sea. The bays around Sidi Abdel Rahman and Almaza are among the most sheltered.' },
+      { head: 'A season with a pulse', text: 'Sachi, Reif Kushiyaki, Pier 88 and The Lemon Tree all run summer addresses, usually from June to early September.' },
+      { head: 'A choice of distance', text: 'Kilometre marks tell you a lot. Closer to Alexandria means shorter drives. Further west means newer, quieter bays.' },
+    ],
+    suits: ['Families who spend whole summers at the sea', 'Owners who want to rent by the week in high season'],
+    think: ['Most restaurants close from September', 'Winter is very quiet, so plan for a home you will use in summer', 'August traffic is real, and Thursday nights are the worst'],
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants on the North Coast', title: 'Best restaurants in Sahel, North Coast Egypt (summer guide)', description: 'Where to eat on Egypt’s North Coast: Sachi by the Sea, Reif Kushiyaki, Izakaya SHL, Pier 88, White & Blue and more.', intro: 'Marassi Marina and Almaza Bay hold most of the best tables. This list reflects the summer 2026 season. Restaurants usually confirm the next season’s locations in May.', faqs: [['When do North Coast restaurants open?', 'Most run from late May or June to early September.'], ['Do I need a reservation?', 'In July and August, yes. The best-known places fill up well ahead.']] },
+      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity'], h1: 'Things to do on the North Coast', title: 'Things to do in Sahel: beach clubs, water parks, golf and history', description: 'Beach clubs, water sports, golf, Marassi’s water park and the El Alamein memorials.', intro: 'Beach clubs fill the days. For a change of pace, visit the El Alamein memorials or play a round of golf at Marassi.' },
+      { slug: 'compounds', label: 'Compounds', h1: 'North Coast compounds compared', title: 'North Coast compounds by kilometre: Marassi, SouthMed, June, Almaza', description: 'Major North Coast compounds with developer, kilometre mark, size and what each is known for.', intro: 'People on the coast navigate by kilometre. This table puts the main compounds in order from east to west, with the developer and what each one offers.' },
+    ],
+    faqs: [
+      ['When is the North Coast season?', 'June to September. May, October and early November are quieter and still pleasant.'],
+      ['How far is Marassi from Cairo?', 'About two to three hours by car, depending on where you start and the traffic. It is at kilometre 125 on the Alexandria–Marsa Matrouh road.'],
+      ['Which compound is best for families?', 'Marassi has the widest choice, with a water park, golf, a marina and several beaches.'],
+    ],
+    near: ['el-gouna', 'cairo-festival-city'],
+  },
+];
+export const areaBySlug = (s: string) => areas.find((a) => a.slug === s)!;
+
+/** North Coast compounds, east to west. Kilometre marks as published by Bayut Egypt and Nawy. */
+export const coast = [
+  { name: 'Marassi', dev: 'Emaar Misr', where: 'Sidi Abdel Rahman', km: 125, size: '1,544 acres', known: 'Marina, golf course, hotels and several beaches' },
+  { name: 'Amwaj', dev: 'Al Ahly Sabbour', where: 'Sidi Abdel Rahman', km: 136, size: 'Size not published', known: '1.5 km of beachfront and an active summer community' },
+  { name: 'SouthMed', dev: 'Talaat Moustafa Group', where: 'West of New Alamein', km: 167, size: '23 million m²', known: 'A new city by the sea, with a marina, golf and hotels' },
+  { name: 'Salt', dev: 'Tatweer Misr', where: 'Ras El Hekma', km: 185, size: '294 acres', known: 'Lagoons, restaurants and a clubhouse' },
+  { name: 'June', dev: 'SODIC', where: 'Ras El Hekma', km: 193, size: 'Size not published', known: 'Club S clubhouse, pools and wellness' },
+  { name: 'Solare', dev: 'Misr Italia Properties', where: 'Ras El Hekma', km: 199, size: '386 acres', known: 'Boutique hotels, shops and 18 pools' },
+  { name: 'Mountain View', dev: 'Mountain View', where: 'Ras El Hekma', km: 200, size: 'Size not published', known: 'Beachfront hotel, clubhouse and a ladies’ beach' },
+  { name: 'Silversands', dev: 'Ora Developers', where: 'Sidi Heneish', km: 247, size: '506 acres', known: 'Open-air cinema, sports, spa and clinics' },
+  { name: 'Almaza Bay', dev: 'Travco Properties', where: 'Near Marsa Matrouh', km: 250, size: '6.5 million m²', known: 'A sheltered bay and some of the coast’s best dining' },
+];
+export const coastSrc: Src[] = [bay, mar];

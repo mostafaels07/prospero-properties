@@ -1,0 +1,14 @@
+{
+  "name": "Soluna",
+  "area": "el-gouna",
+  "kind": "shop",
+  "type": "Clothes and accessories",
+  "spot": "Downtown",
+  "what": "Clothing and accessories.",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/shops"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

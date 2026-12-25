@@ -1,0 +1,25 @@
+{
+  "name": "prospero-properties",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/league-spartan": "5.3.1",
+    "@fontsource/figtree": "5.3.1",
+    "@fontsource/league-spartan": "5.3.1",
+    "astro": "7.5.3",
+    "satori": "0.67.1",
+    "sharp": "0.35.6",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Pasta e Basta",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Italian",
+  "spot": "Kafr El Gouna, Downtown",
+  "what": "Pasta with a view of the lagoon.",
+  "hours": "Noon to 11 PM",
+  "bestFor": "Easy dinners",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 8
+}

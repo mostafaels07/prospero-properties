@@ -1,0 +1,14 @@
+{
+  "name": "Eterna Healthcare City",
+  "area": "mivida",
+  "kind": "health",
+  "type": "Hospital, clinics, labs and pharmacies",
+  "spot": "Inside Mivida",
+  "what": "Emaar describes it as Egypt’s first integrated medical complex of its kind. Check with the centre which departments are open.",
+  "source": {
+    "name": "Emaar Misr",
+    "url": "https://www.emaarmisr.com/our-communities/mivida-new-cairo/"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

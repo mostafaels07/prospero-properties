@@ -1,0 +1,16 @@
+{
+  "name": "The Ravine",
+  "area": "sodic-east",
+  "kind": "activity",
+  "type": "15-acre park",
+  "spot": "Inside SODIC East",
+  "what": "Walking paths and open views in a natural dip in the land.",
+  "featured": true,
+  "bestFor": "Quiet mornings",
+  "source": {
+    "name": "SODIC",
+    "url": "https://www.sodic.com/our-developments/sodic-east"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

@@ -1,0 +1,19 @@
+---
+import map from '../data/map.json';
+import { areas } from '../data/areas';
+const [cx, cy] = map.pts['mivida'];
+const [gx, gy] = map.pts['el-gouna'];
+const [nx, ny] = map.pts['north-coast'];
+const pc = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+const cairo = areas.filter((a) => !['el-gouna', 'north-coast'].includes(a.slug));
+---
+<div class="map">
+  <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label="Map of Egypt showing the North Coast, New Cairo and El Gouna">
+    <path class="near" d={map.near} /><path class="egypt" d={map.egypt} />
+    <text x="250" y="52">Mediterranean Sea</text><text x="672" y="440">Red Sea</text>
+    {[[cx, cy], [gx, gy], [nx, ny]].map(([x, y]) => <g><circle class="ring" cx={x} cy={y} r="15" /><circle class="dot" cx={x} cy={y} r="7" /></g>)}
+  </svg>
+  <a class="pin" style={`left:${pc(nx, map.w)};top:${pc(ny, map.h)}`} href="/north-coast/">North Coast</a>
+  <div class="pin many" style={`left:${pc(cx, map.w)};top:${pc(cy, map.h)}`}><strong>New Cairo and New Heliopolis</strong>{cairo.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
+  <a class="pin" style={`left:${pc(gx, map.w)};top:${pc(gy, map.h)}`} href="/el-gouna/">El Gouna</a>
+</div>

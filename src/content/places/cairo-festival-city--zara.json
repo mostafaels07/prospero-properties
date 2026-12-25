@@ -1,0 +1,15 @@
+{
+  "name": "Zara",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Fashion",
+  "spot": "Cairo Festival City Mall",
+  "what": "Women’s, men’s and children’s fashion.",
+  "featured": true,
+  "source": {
+    "name": "Zara store locator",
+    "url": "https://www.zara.com/eg/en/stores-locator/zara-cairo-cairo-festival-city-s6309"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

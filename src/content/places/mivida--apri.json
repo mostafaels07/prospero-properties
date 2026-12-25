@@ -1,0 +1,17 @@
+{
+  "name": "Apri",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "Egyptian comfort food",
+  "spot": "The Boulevard, by Gate 6 or 7",
+  "what": "Home-style Egyptian cooking with a refined touch: koshary topped with shawarma, stuffed pigeon, duck and hommos el sham. SceneEats sends you in through Gate 6 or 7 and along the pedestrian promenade. Pets are welcome.",
+  "hours": "7 AM to 1 AM",
+  "bestFor": "Family lunch",
+  "featured": true,
+  "source": {
+    "name": "SceneEats",
+    "url": "https://sceneeats.com/Spots/Apri-is-New-Cairo-s-Answer-to-What-Do-We-Even-Eat-Toda"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

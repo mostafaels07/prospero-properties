@@ -1,0 +1,15 @@
+{
+  "name": "The Boulevard",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Shopping street",
+  "spot": "Heart of Mivida",
+  "what": "Emaar modelled this open-air street on Las Ramblas in Barcelona. It is where most of the bakeries, cafes and boutiques sit.",
+  "featured": true,
+  "source": {
+    "name": "Emaar Misr brochure, 2026",
+    "url": "https://www.emaarmisr.com/wp-content/uploads/2025/10/Emaar-Misr-Mivida-New-Cairo-Brochures-APR26-Blue-Views-Residences.pdf"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

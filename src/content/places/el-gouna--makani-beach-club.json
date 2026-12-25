@@ -1,0 +1,17 @@
+{
+  "name": "Makani Beach Club",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Beach club and kite centre",
+  "spot": "Mangroovy",
+  "what": "Kitesurf centre, beach bar, restaurant and fitness centre.",
+  "hours": "9 AM to 8 PM",
+  "bestFor": "A full beach day",
+  "featured": true,
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/beaches-pools"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

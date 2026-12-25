@@ -1,0 +1,15 @@
+{
+  "name": "NEV Spa",
+  "area": "villette",
+  "kind": "activity",
+  "type": "Spa",
+  "spot": "EDNC, Road 90",
+  "what": "Treatments and massage.",
+  "bestFor": "Unwinding",
+  "source": {
+    "name": "Invest-Gate",
+    "url": "https://invest-gate.me/news/https-invest-gate-me-news-sodic-celebrates-one-year-of-ednc-its-flagship-commercial-destination/"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

@@ -1,0 +1,16 @@
+{
+  "name": "El Gouna Golf Club",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Golf, 18 holes, par 72",
+  "spot": "West Golf",
+  "what": "6,269 metres with views of the Red Sea mountains.",
+  "hours": "7 AM to sunset",
+  "bestFor": "Golfers",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/golf"
+  },
+  "checked": "2026-12-25",
+  "order": 8
+}

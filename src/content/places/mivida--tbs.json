@@ -1,0 +1,15 @@
+{
+  "name": "TBS",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "Bakery and sandwiches",
+  "spot": "Facing the Lake District",
+  "what": "The Bakery Shop: bread, sandwiches and coffee, opposite the lake.",
+  "bestFor": "Something to take home",
+  "source": {
+    "name": "TBS branches",
+    "url": "https://order.tbsfresh.com/en/branches"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

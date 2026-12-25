@@ -1,0 +1,15 @@
+{
+  "name": "Abu Tig Marina",
+  "area": "el-gouna",
+  "kind": "shop",
+  "type": "Shops, cafes and boats",
+  "spot": "Abu Tig",
+  "what": "The best-known promenade in El Gouna, with boutiques and restaurants along the water.",
+  "featured": true,
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/shops"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

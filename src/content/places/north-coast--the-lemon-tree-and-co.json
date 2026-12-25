@@ -1,0 +1,15 @@
+{
+  "name": "The Lemon Tree & Co.",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Restaurant and beach bar",
+  "spot": "Hacienda White",
+  "what": "Restaurant by day, DJs by night.",
+  "bestFor": "A long evening",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

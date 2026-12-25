@@ -1,0 +1,17 @@
+{
+  "name": "Bouchée",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "French bakery and coffee",
+  "spot": "The Boulevard, Parcel 41, Unit D04",
+  "what": "French pastries, bread baked fresh, specialty coffee and chocolates. The other branches are in Korba and Lake Town.",
+  "hours": "7 AM to 1 AM",
+  "bestFor": "Breakfast",
+  "featured": true,
+  "source": {
+    "name": "Bouchée",
+    "url": "https://bouchee.co/"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

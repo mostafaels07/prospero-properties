@@ -1,0 +1,16 @@
+{
+  "name": "SODIC Sports Club East",
+  "area": "villette",
+  "kind": "activity",
+  "type": "Sports club",
+  "spot": "New Cairo",
+  "what": "Football, padel and tennis, plus a gym by Cellblock.",
+  "featured": true,
+  "bestFor": "Padel",
+  "source": {
+    "name": "SODIC",
+    "url": "https://www.sodic.com/life-at-sodic/sodic-clubs/sodic-sports-club-east"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

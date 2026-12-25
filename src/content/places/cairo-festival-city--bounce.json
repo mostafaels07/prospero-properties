@@ -1,0 +1,15 @@
+{
+  "name": "Bounce",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Trampoline park",
+  "spot": "Cairo Festival City Mall",
+  "what": "Trampolines and freestyle courses.",
+  "bestFor": "Teenagers",
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/best-restaurants-at-cairo-festival-city-mall/"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

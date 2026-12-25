@@ -1,0 +1,16 @@
+{
+  "name": "SODIC Sports Club",
+  "area": "sodic-east",
+  "kind": "activity",
+  "type": "Sports club",
+  "spot": "Inside SODIC East",
+  "what": "More than 40 acres planned for sports academies, fitness and social spaces.",
+  "featured": true,
+  "bestFor": "Children’s sports",
+  "source": {
+    "name": "SODIC",
+    "url": "https://www.sodic.com/our-developments/sodic-east"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Char The Smoke House",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Smoked meats",
+  "spot": "Fanadir Marina",
+  "what": "Asian-influenced smoked meats, open late.",
+  "hours": "5 PM to midnight",
+  "bestFor": "Meat lovers",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

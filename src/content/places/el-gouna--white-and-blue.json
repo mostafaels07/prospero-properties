@@ -1,0 +1,17 @@
+{
+  "name": "White & Blue",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Greek seafood",
+  "spot": "Fanadir Marina",
+  "what": "The Alexandria seafood favourite, now on the Red Sea. SceneEats covered its arrival in December 2026.",
+  "bestFor": "Fresh fish",
+  "featured": true,
+  "isNew": true,
+  "source": {
+    "name": "SceneEats, December 2026",
+    "url": "https://sceneeats.com/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

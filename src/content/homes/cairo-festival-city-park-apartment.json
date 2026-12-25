@@ -1,0 +1,54 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-103",
+  "title": "Three-bedroom apartment by The Village",
+  "area": "cairo-festival-city",
+  "neighbourhood": "Aura",
+  "type": "Apartment",
+  "purpose": "sale",
+  "price": 24800000,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "size": 182,
+  "floor": "3rd",
+  "parking": 1,
+  "finishing": "Fully finished",
+  "furnished": "Furnished",
+  "delivery": "Ready to move",
+  "payment": "Cash or 24 months",
+  "featured": true,
+  "headline": "Dinner, cinema and the supermarket are a walk away.",
+  "description": "A corner apartment with glass on two sides, a walnut kitchen and a wide living room. Everything at Cairo Festival City Mall is close enough to leave the car at home.",
+  "good": [
+    "Walk to the mall and The Village",
+    "Corner position with light on two sides",
+    "Sold furnished"
+  ],
+  "know": [
+    "One parking space",
+    "Weekend evenings are lively around The Village"
+  ],
+  "features": [
+    "Fitted kitchen",
+    "Balcony",
+    "Lift",
+    "Underground parking",
+    "Security"
+  ],
+  "photos": [
+    {
+      "file": "samples/living-dark.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/kitchen-dark.jpg",
+      "room": "Kitchen"
+    },
+    {
+      "file": "samples/bed-dark.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

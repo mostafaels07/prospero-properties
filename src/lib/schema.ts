@@ -1,0 +1,60 @@
+import { site, kinds } from '../data/site';
+import type { Area, Home, News, Place } from './data';
+
+const abs = (p: string) => new URL(p, site.url).href;
+export const orgId = `${site.url}/#company`;
+export const organization = {
+  '@type': 'RealEstateAgent', '@id': orgId, name: site.name, url: `${site.url}/`, description: site.description,
+  logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 }, image: abs('/og/home.jpg'),
+  ...(site.whatsapp && { telephone: `+${site.whatsapp}` }), ...(site.email && { email: site.email }),
+  address: { '@type': 'PostalAddress', addressCountry: 'EG', addressRegion: 'Cairo' },
+  areaServed: ['New Cairo', 'El Gouna', 'North Coast, Egypt', 'New Heliopolis'].map((name) => ({ '@type': 'Place', name })),
+};
+export const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: 'en', publisher: { '@id': orgId } };
+export const crumbs = (items: [string, string][]) => ({
+  '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(url) })),
+});
+export const faqPage = (faqs: [string, string][]) => ({
+  '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+export const areaPlace = (a: Area) => ({
+  '@type': 'Place', '@id': `${site.url}/${a.slug}/#place`, name: a.name, alternateName: a.ar, description: a.answer, url: abs(`/${a.slug}/`),
+  geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng }, address: { '@type': 'PostalAddress', addressLocality: a.region, addressCountry: 'EG' },
+});
+export const article = (o: { headline: string; description: string; url: string; image: string; published: string; modified: string; about?: object[]; citations?: { name: string; url: string }[] }) => ({
+  '@type': 'Article', headline: o.headline, description: o.description, mainEntityOfPage: abs(o.url), image: abs(o.image), inLanguage: 'en',
+  datePublished: o.published, dateModified: o.modified, author: { '@id': orgId }, publisher: { '@id': orgId },
+  ...(o.about && { about: o.about }), ...(o.citations?.length && { citation: o.citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })) }),
+});
+export const placeList = (name: string, places: Place[], a: Area, url: string) => ({
+  '@type': 'ItemList', name, numberOfItems: places.length,
+  itemListElement: places.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, url: abs(`${url}#${p.id}`),
+    item: {
+      '@type': kinds[p.kind].schema, name: p.name, description: p.what,
+      ...(['restaurant', 'cafe'].includes(p.kind) && { servesCuisine: p.type }),
+      address: { '@type': 'PostalAddress', streetAddress: `${p.spot}, ${a.name}`, addressLocality: a.region, addressCountry: 'EG' },
+    },
+  })),
+});
+export const eventItem = (n: News, a: Area) => ({
+  '@type': 'Event', name: n.title, description: n.text, startDate: n.start, endDate: n.end, eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', url: n.source.url, image: abs(`/og/${a.slug}.jpg`),
+  location: { '@type': 'Place', name: a.name, address: { '@type': 'PostalAddress', addressLocality: a.name, addressCountry: 'EG' } },
+});
+export const homeListing = (h: Home, a: Area, images: string[]) => ({
+  '@type': 'RealEstateListing', name: h.title, description: h.description, url: abs(h.url), image: images.map(abs), dateModified: h.updated,
+  mainEntity: {
+    '@type': ['Villa', 'Townhouse', 'Twin house'].includes(h.type) ? 'SingleFamilyResidence' : 'Apartment', name: h.title,
+    numberOfBedrooms: h.bedrooms, numberOfBathroomsTotal: h.bathrooms, floorSize: { '@type': 'QuantitativeValue', value: h.size, unitCode: 'MTK' },
+    amenityFeature: h.features.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })), containedInPlace: { '@id': `${site.url}/${a.slug}/#place` },
+  },
+  ...(h.price && {
+    offers: {
+      '@type': 'Offer', price: h.price, priceCurrency: 'EGP', offeredBy: { '@id': orgId }, url: abs(h.url),
+      businessFunction: h.purpose === 'rent' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell',
+      availability: h.status === 'available' ? 'https://schema.org/InStock' : h.status === 'reserved' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/SoldOut',
+      ...(h.purpose === 'rent' && { priceSpecification: { '@type': 'UnitPriceSpecification', price: h.price, priceCurrency: 'EGP', unitCode: 'MON' } }),
+    },
+  }),
+});

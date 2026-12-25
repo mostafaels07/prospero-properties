@@ -1,0 +1,15 @@
+{
+  "name": "Ahwet Mehanna",
+  "area": "villette",
+  "kind": "restaurant",
+  "type": "Oriental cafe-restaurant",
+  "spot": "EDNC, Road 90",
+  "what": "A modern take on the Egyptian ahwa.",
+  "bestFor": "Tea and backgammon",
+  "source": {
+    "name": "Egypt Today",
+    "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

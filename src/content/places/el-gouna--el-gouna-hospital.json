@@ -1,0 +1,14 @@
+{
+  "name": "El Gouna Hospital",
+  "area": "el-gouna",
+  "kind": "health",
+  "type": "24-hour hospital",
+  "spot": "El Gouna",
+  "what": "Open around the clock and equipped with a hyperbaric chamber for divers.",
+  "source": {
+    "name": "Gouna Realty",
+    "url": "https://gouna-realty.vercel.app/guides/family-living-el-gouna"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

@@ -1,0 +1,14 @@
+{
+  "name": "H&M",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Fashion",
+  "spot": "Cairo Festival City Mall",
+  "what": "Fashion and basics for the family.",
+  "source": {
+    "name": "H&M store locator",
+    "url": "https://locations.alshaya.com/h-m/eg/cairo/cairo-festival-city"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

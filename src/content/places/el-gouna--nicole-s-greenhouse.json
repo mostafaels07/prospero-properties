@@ -1,0 +1,16 @@
+{
+  "name": "Nicole’s Greenhouse",
+  "area": "el-gouna",
+  "kind": "cafe",
+  "type": "Vegetarian and vegan",
+  "spot": "Three Corners Rihana Resort",
+  "what": "Plant-based plates, from sumac cauliflower to grilled falafel.",
+  "hours": "7:30 AM to 10:30 PM",
+  "bestFor": "Plant-based eating",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

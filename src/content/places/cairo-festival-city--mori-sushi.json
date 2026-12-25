@@ -1,0 +1,16 @@
+{
+  "name": "Mori Sushi",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "Japanese",
+  "spot": "Cairo Festival City Mall",
+  "what": "Two floors of sushi with indoor and outdoor tables.",
+  "hours": "Noon to midnight",
+  "bestFor": "Sushi",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 9
+}

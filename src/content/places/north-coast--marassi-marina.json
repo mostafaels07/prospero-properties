@@ -1,0 +1,15 @@
+{
+  "name": "Marassi Marina",
+  "area": "north-coast",
+  "kind": "activity",
+  "type": "Marina",
+  "spot": "Marassi",
+  "what": "An international marina with restaurants and hotels around it.",
+  "bestFor": "An evening stroll",
+  "source": {
+    "name": "Nawy",
+    "url": "https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

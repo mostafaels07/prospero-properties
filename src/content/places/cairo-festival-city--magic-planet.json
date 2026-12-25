@@ -1,0 +1,15 @@
+{
+  "name": "Magic Planet",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Arcade and rides",
+  "spot": "Cairo Festival City Mall",
+  "what": "Arcade games and rides for younger children.",
+  "bestFor": "Younger children",
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/best-restaurants-at-cairo-festival-city-mall/"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

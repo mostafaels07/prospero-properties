@@ -1,0 +1,15 @@
+{
+  "name": "TBS",
+  "area": "cairo-festival-city",
+  "kind": "cafe",
+  "type": "Bakery",
+  "spot": "Cairo Festival City",
+  "what": "Bread, pastries and sandwiches.",
+  "bestFor": "A quick bite",
+  "source": {
+    "name": "TBS branches",
+    "url": "https://order.tbsfresh.com/en/branches"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

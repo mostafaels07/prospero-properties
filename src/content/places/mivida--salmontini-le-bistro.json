@@ -1,0 +1,17 @@
+{
+  "name": "Salmontini Le Bistro",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "French-inspired bistro",
+  "spot": "Mivida Walk, Gate 8",
+  "what": "An all-day bistro built around salmon, from the Salmontini family of restaurants. It is one of the new names Scoop Empire picked out for New Cairo in 2026.",
+  "bestFor": "A long lunch",
+  "featured": true,
+  "isNew": true,
+  "source": {
+    "name": "Scoop Empire, December 2026",
+    "url": "https://scoopempire.com/new-restaurants-in-cairo-that-opened-in-2026-to-add-to-your-list/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

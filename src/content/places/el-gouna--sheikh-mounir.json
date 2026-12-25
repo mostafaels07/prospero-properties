@@ -1,0 +1,14 @@
+{
+  "name": "Sheikh Mounir",
+  "area": "el-gouna",
+  "kind": "shop",
+  "type": "Jewellery",
+  "spot": "Downtown",
+  "what": "Jewellery in Downtown.",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/shops"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

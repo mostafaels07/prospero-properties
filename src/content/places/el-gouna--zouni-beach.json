@@ -1,0 +1,16 @@
+{
+  "name": "Zouni Beach",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Beach club",
+  "spot": "Mangroovy Beach",
+  "what": "Children’s activities by day and weekend sunset sessions.",
+  "hours": "10 AM to 10 PM",
+  "bestFor": "Families",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/beaches-pools"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

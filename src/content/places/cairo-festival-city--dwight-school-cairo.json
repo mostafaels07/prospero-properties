@@ -1,0 +1,15 @@
+{
+  "name": "Dwight School Cairo",
+  "area": "cairo-festival-city",
+  "kind": "school",
+  "type": "International, Pre-K to Grade 5",
+  "spot": "Inside Cairo Festival City",
+  "what": "Classes began on 14 September 2026. Grades 6 to 9 are planned for 2027–28.",
+  "isNew": true,
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/dwight-school-cairo/"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

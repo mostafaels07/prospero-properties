@@ -1,0 +1,17 @@
+{
+  "name": "Julia’s Kitchen",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "International",
+  "spot": "The Village, facing the fountain",
+  "what": "Outdoor tables that look straight at the dancing fountain.",
+  "hours": "9 AM to 1 AM",
+  "bestFor": "The fountain view",
+  "featured": true,
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

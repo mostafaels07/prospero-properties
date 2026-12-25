@@ -1,0 +1,15 @@
+{
+  "name": "Dipndip",
+  "area": "cairo-festival-city",
+  "kind": "cafe",
+  "type": "Chocolate and dessert",
+  "spot": "Cairo Festival City Mall",
+  "what": "Crepes, waffles and anything that can be covered in chocolate.",
+  "bestFor": "Sweet tooth",
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/best-restaurants-at-cairo-festival-city-mall/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

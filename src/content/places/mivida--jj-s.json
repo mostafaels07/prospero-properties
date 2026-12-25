@@ -1,0 +1,16 @@
+{
+  "name": "JJ's",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "Burgers",
+  "spot": "The Lake District, Gate 1",
+  "what": "A burger stop at the lake, open from the morning.",
+  "hours": "9 AM to 8:30 PM",
+  "bestFor": "Kids",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/jjs-vkkxp/new-cairo-w2wlk/info"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

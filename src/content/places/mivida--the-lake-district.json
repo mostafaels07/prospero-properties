@@ -1,0 +1,16 @@
+{
+  "name": "The Lake District",
+  "area": "mivida",
+  "kind": "activity",
+  "type": "Lakeside walk",
+  "spot": "Gate 1 side",
+  "what": "A lake of about 10,000 square metres with paths, lawns and places to eat around it. It is the easiest place to feel what living in Mivida is like.",
+  "featured": true,
+  "bestFor": "An evening walk",
+  "source": {
+    "name": "The Point Property",
+    "url": "https://www.thepointproperty.com/compounds/mivida"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

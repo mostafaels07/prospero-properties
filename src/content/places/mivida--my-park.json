@@ -1,0 +1,14 @@
+{
+  "name": "My Park",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Neighbourhood retail",
+  "spot": "Inside Mivida",
+  "what": "Restaurants, shops, clinics and parking in one cluster.",
+  "source": {
+    "name": "Emaar Misr brochure, 2026",
+    "url": "https://www.emaarmisr.com/wp-content/uploads/2025/10/Emaar-Misr-Mivida-New-Cairo-Brochures-APR26-Blue-Views-Residences.pdf"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

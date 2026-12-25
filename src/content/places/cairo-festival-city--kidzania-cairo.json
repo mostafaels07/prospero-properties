@@ -1,0 +1,16 @@
+{
+  "name": "KidZania Cairo",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Children’s city",
+  "spot": "Cairo Festival City Mall",
+  "what": "About 9,000 square metres where children try more than 100 activities and jobs.",
+  "featured": true,
+  "bestFor": "Children",
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/best-restaurants-at-cairo-festival-city-mall/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

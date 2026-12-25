@@ -1,0 +1,59 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-102",
+  "title": "Corner twin house near the clubhouse",
+  "area": "mivida",
+  "neighbourhood": "Gardens",
+  "type": "Twin house",
+  "purpose": "sale",
+  "price": 46500000,
+  "bedrooms": 4,
+  "bathrooms": 4,
+  "size": 310,
+  "land": 390,
+  "floor": "Ground + 1",
+  "parking": 2,
+  "finishing": "Fully finished",
+  "furnished": "Unfurnished",
+  "delivery": "Ready to move",
+  "payment": "Cash",
+  "featured": true,
+  "headline": "Terracotta roof, a deep terrace and lavender along the path.",
+  "description": "A corner plot gives this twin house garden on three sides. The terrace is deep enough for a table for eight, and the family room upstairs has its own balcony.",
+  "good": [
+    "Garden on three sides",
+    "Large shaded terrace",
+    "Short walk to the clubhouse"
+  ],
+  "know": [
+    "Shares one wall with the neighbouring house",
+    "Kitchen is original"
+  ],
+  "features": [
+    "Garden",
+    "Terrace",
+    "Balcony",
+    "Maid’s room",
+    "Two parking spaces"
+  ],
+  "photos": [
+    {
+      "file": "samples/med-day.jpg",
+      "room": "Garden front"
+    },
+    {
+      "file": "samples/living-light.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/kitchen-light.jpg",
+      "room": "Kitchen"
+    },
+    {
+      "file": "samples/bed-light.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

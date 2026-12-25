@@ -1,0 +1,30 @@
+---
+import '@fontsource-variable/league-spartan';
+import '@fontsource-variable/figtree';
+import '../../styles/global.css';
+import '../../styles/admin.css';
+import { areas } from '../../data/areas';
+import { site } from '../../data/site';
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prospero listing manager</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="admin">
+    <main id="main">
+      <div class="app" data-admin data-repo={site.repo} data-site={site.url} data-whatsapp={site.whatsapp} data-areas={JSON.stringify(areas.map((a) => [a.slug, a.name]))}>
+        <p class="wrap" style="padding-block:40px">Opening the listing manager…</p>
+      </div>
+      <noscript><p class="wrap">The listing manager needs JavaScript.</p></noscript>
+    </main>
+    <script>
+      import '../../scripts/admin.js';
+    </script>
+  </body>
+</html>

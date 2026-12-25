@@ -1,0 +1,15 @@
+---
+import type { Area } from '../lib/data';
+interface Props { area: Area; caption?: string }
+const { area: a, caption } = Astro.props;
+const p = a.prices!;
+---
+<div class="prices">
+  <table>
+    <caption>{caption ?? `${a.name} asking prices, ${p.checked}`}</caption>
+    <thead><tr><th scope="col">Home</th><th scope="col">Size</th><th scope="col">Asking price</th></tr></thead>
+    <tbody>{p.rows.map((r) => <tr><th scope="row">{r.type}</th><td>{r.size}</td><td>{r.price}</td></tr>)}</tbody>
+  </table>
+  <p class="note">{p.note} Source: <a href={p.src.url} target="_blank" rel="noopener">{p.src.name}</a>, {p.checked}.</p>
+  {p.extra?.map((e) => <p class="note">{e.text} Source: <a href={e.src.url} target="_blank" rel="noopener">{e.src.name}</a>.</p>)}
+</div>

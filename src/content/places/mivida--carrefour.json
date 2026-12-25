@@ -1,0 +1,14 @@
+{
+  "name": "Carrefour",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Supermarket",
+  "spot": "South 90th Street side",
+  "what": "The supermarket for the weekly shop.",
+  "source": {
+    "name": "iLofo",
+    "url": "https://eg.ilofo.com/en/carrefour/cairo/mivida"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

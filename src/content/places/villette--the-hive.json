@@ -1,0 +1,15 @@
+{
+  "name": "The Hive",
+  "area": "villette",
+  "kind": "activity",
+  "type": "Social park",
+  "spot": "Inside Villette",
+  "what": "A park for meeting, playing and events.",
+  "bestFor": "Neighbours",
+  "source": {
+    "name": "R1 Properties",
+    "url": "https://r1-properties.com/villette-new-cairo/"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

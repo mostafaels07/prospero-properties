@@ -1,0 +1,18 @@
+{
+  "name": "MYA Cafe",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "Mediterranean all-day cafe",
+  "spot": "Inside Mivida, unit to be announced",
+  "what": "The Dubai dining name is bringing an all-day cafe and lounge to Mivida, with breakfast, pastries and Mediterranean plates. The opening is announced for April 2027.",
+  "status": "opening",
+  "opens": "April 2027",
+  "bestFor": "One to watch",
+  "isNew": true,
+  "source": {
+    "name": "MYA Cafe",
+    "url": "https://myacafecairo.com/en"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

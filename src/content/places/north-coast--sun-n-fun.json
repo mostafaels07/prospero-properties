@@ -1,0 +1,15 @@
+{
+  "name": "Sun ’N Fun",
+  "area": "north-coast",
+  "kind": "activity",
+  "type": "Water sports",
+  "spot": "Almaza Bay",
+  "what": "Jet skis, boats and water sports.",
+  "bestFor": "Teenagers",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/north-coast-egypt/"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

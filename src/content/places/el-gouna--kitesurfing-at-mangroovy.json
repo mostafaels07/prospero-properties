@@ -1,0 +1,16 @@
+{
+  "name": "Kitesurfing at Mangroovy",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Kitesurfing",
+  "spot": "Mangroovy Beach",
+  "what": "A wide, shallow lagoon where beginners can stand. The wind is strongest from March to October.",
+  "bestFor": "Beginners and pros",
+  "featured": true,
+  "source": {
+    "name": "Gouna Realty",
+    "url": "https://gounarealty.com/guides/things-to-do-el-gouna"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

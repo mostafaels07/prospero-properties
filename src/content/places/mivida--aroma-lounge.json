@@ -1,0 +1,15 @@
+{
+  "name": "Aroma Lounge",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "Coffee and light meals",
+  "spot": "Inside Mivida",
+  "what": "Coffee, drinks and an international menu inside the compound.",
+  "bestFor": "Meeting a friend",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/aroma-lounge-2n38/new-cairo-ndxvk"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

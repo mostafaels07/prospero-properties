@@ -1,0 +1,16 @@
+{
+  "name": "Zia Amelia",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Italian",
+  "spot": "Downtown, next to Obeid Supermarket",
+  "what": "Wood-fired pizza and homemade pasta.",
+  "hours": "1:30 PM to 11 PM",
+  "bestFor": "Families",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

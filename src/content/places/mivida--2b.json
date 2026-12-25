@@ -1,0 +1,15 @@
+{
+  "name": "2B",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Electronics",
+  "spot": "Mivida Mall",
+  "what": "Phones, laptops and home electronics.",
+  "hours": "10 AM to 11 PM",
+  "source": {
+    "name": "2B stores",
+    "url": "https://2b.com.eg/en/all-stores/cairo-governorate/mivida-new-cairo"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

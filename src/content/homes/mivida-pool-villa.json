@@ -1,0 +1,68 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-101",
+  "title": "Garden villa with a private pool",
+  "area": "mivida",
+  "neighbourhood": "Greens",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 85000000,
+  "bedrooms": 5,
+  "bathrooms": 6,
+  "size": 480,
+  "land": 720,
+  "floor": "Ground + 1",
+  "parking": 2,
+  "finishing": "Fully finished",
+  "furnished": "Unfurnished",
+  "delivery": "Ready to move",
+  "payment": "Cash or 12 months",
+  "featured": true,
+  "headline": "A bright modern villa that opens straight onto the pool.",
+  "description": "The ground floor is one long living space with glass on the garden side, so the pool is the first thing you see from the front door. Upstairs, four of the five bedrooms look over the garden. The kitchen is fitted and there is a staff room with its own entrance.",
+  "good": [
+    "Living room, kitchen and garden all connect",
+    "Four bedrooms face the garden",
+    "Covered parking for two cars"
+  ],
+  "know": [
+    "Resale home, so ask for the latest maintenance statement",
+    "The pool deck gets full afternoon sun"
+  ],
+  "features": [
+    "Private pool",
+    "Garden",
+    "Fitted kitchen",
+    "Staff room",
+    "Central air conditioning",
+    "Storage"
+  ],
+  "photos": [
+    {
+      "file": "samples/vm-day.jpg",
+      "room": "Front of the house"
+    },
+    {
+      "file": "samples/vm-dusk.jpg",
+      "room": "Evening"
+    },
+    {
+      "file": "samples/living-light.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/kitchen-light.jpg",
+      "room": "Kitchen"
+    },
+    {
+      "file": "samples/bed-light.jpg",
+      "room": "Bedroom"
+    },
+    {
+      "file": "samples/bath-light.jpg",
+      "room": "Bathroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

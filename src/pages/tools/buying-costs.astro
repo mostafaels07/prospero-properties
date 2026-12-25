@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import Faq from '../../components/Faq.astro';
+import { faqPage } from '../../lib/schema';
+import { site } from '../../data/site';
+const code = `<iframe src="${site.url}/embed/buying-costs/" title="Egypt home buying cost calculator" width="100%" height="560" style="border:0" loading="lazy"></iframe>\n<p>Calculator by <a href="${site.url}/">Prospero Properties</a></p>`;
+const faqs: [string, string][] = [
+  ['What does the calculator include?', 'Lawyer, agent and registration fees for the buyer. It shows the seller’s 2.5% disposal tax separately, because contracts sometimes try to pass it on.'],
+  ['What does it leave out?', 'The developer’s transfer fee, maintenance deposits and furniture, because they differ from home to home. Ask for each in writing.'],
+];
+const app = { '@type': 'WebApplication', name: 'Egypt home buying cost calculator', url: `${site.url}/tools/buying-costs/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' } };
+---
+<Base title="Egypt home buying cost calculator: fees and taxes" description="Work out the lawyer, agent and registration costs of buying a home in Egypt, and see which tax is the seller’s. Free to embed on your site." og="/og/buying-costs.jpg" crumbs={[['Buying cost calculator', '/tools/buying-costs/']]} schema={[app, faqPage(faqs)]}>
+  <header class="wrap page-head"><h1>What will buying cost on top of the price?</h1><p class="answer">Move the sliders to match your quotes. The ranges come from our <a href="/journal/buying-a-home-in-egypt/">guide to buying in Egypt</a>, with sources.</p></header>
+  <section class="band"><div class="wrap"><Calculator /></div></section>
+  <Faq items={faqs} title="What is counted" />
+  <section class="band line-top"><div class="wrap split"><div><h2>Put it on your website</h2><p>Bloggers, relocation services and lawyers are welcome to use it for free.</p></div>
+    <div><pre class="code"><code>{code}</code></pre><button type="button" class="btn line" data-copy={code}><Fragment><span>Copy the code</span></Fragment></button></div></div></section>
+</Base>

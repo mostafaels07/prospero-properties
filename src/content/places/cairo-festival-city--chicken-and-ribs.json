@@ -1,0 +1,16 @@
+{
+  "name": "Chicken & Ribs",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "American",
+  "spot": "Next to Butcher’s Burger",
+  "what": "Fried chicken and waffles, wings and ribs.",
+  "hours": "9 AM to midnight",
+  "bestFor": "Teenagers",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 13
+}

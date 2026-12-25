@@ -1,0 +1,14 @@
+{
+  "name": "Downtown Mivida",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Shops, offices and clinics",
+  "spot": "Direct access from more than four gates",
+  "what": "The commercial centre of the compound, with shops, places to eat, clinics and offices.",
+  "source": {
+    "name": "Emaar Misr brochure, 2026",
+    "url": "https://www.emaarmisr.com/wp-content/uploads/2025/10/Emaar-Misr-Mivida-New-Cairo-Brochures-APR26-Blue-Views-Residences.pdf"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Andina",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Peruvian",
+  "spot": "Fanadir Marina",
+  "what": "El Gouna’s first Peruvian restaurant. Start with the mixed seafood ceviche.",
+  "bestFor": "Ceviche",
+  "source": {
+    "name": "Scoop Empire",
+    "url": "https://scoopempire.com/the-hottest-new-restaurants-at-el-gouna/"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

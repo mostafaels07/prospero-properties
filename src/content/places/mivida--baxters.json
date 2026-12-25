@@ -1,0 +1,16 @@
+{
+  "name": "bäxters",
+  "area": "mivida",
+  "kind": "cafe",
+  "type": "Artisanal bakery and cafe",
+  "spot": "The Boulevard",
+  "what": "A New Cairo bakery and cafe with branches on The Boulevard and at O1.",
+  "bestFor": "Coffee and a pastry",
+  "featured": true,
+  "source": {
+    "name": "bäxters",
+    "url": "https://linktr.ee/baxters"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

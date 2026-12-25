@@ -1,0 +1,16 @@
+{
+  "name": "Sachi by the Sea",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Mediterranean-Asian",
+  "spot": "Almaza Bay and Marassi",
+  "what": "Beach by day, dinner by night, in two of the coast’s best settings.",
+  "featured": true,
+  "bestFor": "Dressing up",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

@@ -1,0 +1,16 @@
+{
+  "name": "illy Caffè",
+  "area": "cairo-festival-city",
+  "kind": "cafe",
+  "type": "Italian coffee",
+  "spot": "Cairo Festival City Mall",
+  "what": "The Italian coffee house opened its first Egyptian cafe here in 2024.",
+  "featured": true,
+  "bestFor": "Espresso",
+  "source": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cairo_Festival_City_Mall"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { areaBySlug, getJournal } from '../../lib/data';
+import { article, faqPage } from '../../lib/schema';
+import { longDate } from '../../lib/util';
+export async function getStaticPaths() { return (await getJournal()).map((post) => ({ params: { slug: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data, url = `/journal/${post.id}/`, og = `/og/journal/${post.id}.jpg`;
+const more = (await getJournal()).filter((p) => p.id !== post.id).slice(0, 2);
+---
+<Base title={d.seo} description={d.description} og={og} ogTitle={d.title} type="article" crumbs={[['Journal', '/journal/'], [d.title, url]]}
+  schema={[article({ headline: d.title, description: d.description, url, image: og, published: d.date, modified: d.updated, citations: d.sources }), faqPage(d.faqs)]}>
+  <article>
+    <header class="wrap narrow page-head"><h1>{d.title}</h1><p class="where">Updated {longDate(d.updated)}</p></header>
+    <div class="gold-field band slim"><p class="wrap narrow answer">{d.answer}</p></div>
+    <div class="wrap narrow prose band"><Content />
+      <h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+  </article>
+  <Faq items={d.faqs} />
+  <section class="band line-top"><div class="wrap"><h2>Keep reading</h2><ul class="reads">
+    {d.areas.map(areaBySlug).map((a) => <li><a href={`/${a.slug}/`}><h3>{a.name} guide</h3><p>{a.card}</p></a></li>)}
+    {more.map((p) => <li><a href={`/journal/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a></li>)}
+  </ul></div></section>
+</Base>

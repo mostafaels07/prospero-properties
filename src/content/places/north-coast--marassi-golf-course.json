@@ -1,0 +1,16 @@
+{
+  "name": "Marassi golf course",
+  "area": "north-coast",
+  "kind": "activity",
+  "type": "Golf, 18 holes",
+  "spot": "Marassi",
+  "what": "Eighteen holes and a golf academy near the sea.",
+  "bestFor": "Golfers",
+  "featured": true,
+  "source": {
+    "name": "Nawy",
+    "url": "https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

@@ -1,0 +1,103 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import HomeCard from '../../components/HomeCard.astro';
+import Calculator from '../../components/Calculator.astro';
+import { areaBySlug, getHomes, getPlaces, photo, placeUrl, type Home } from '../../lib/data';
+import { baths, beds, longDate, m2, mapsUrl, money, openHours, priceText, statusText, words } from '../../lib/util';
+import { homeMessage, intents, waLink } from '../../lib/whatsapp';
+import { homeListing } from '../../lib/schema';
+import { kinds, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const homes = await getHomes();
+  return homes.map((h) => ({ params: { slug: h.slug }, props: { h, others: homes.filter((o) => o.slug !== h.slug && o.status === 'available') } }));
+}
+const { h, others } = Astro.props as { h: Home; others: Home[] };
+const area = areaBySlug(h.area);
+const og = `/og/homes/${h.slug}.jpg`;
+const places = await getPlaces(h.area);
+const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
+const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1)];
+const similar = others.map((o) => ({ o, s: (o.area === h.area ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.o);
+const facts = [
+  ['Type', h.type], ['Bedrooms', h.bedrooms || 'Studio'], ['Bathrooms', h.bathrooms], ['Built area', m2(h.size)], ['Land', h.land && m2(h.land)],
+  ['Price per m²', h.price && h.purpose === 'sale' && money(Math.round(h.price / h.size / 100) * 100)], ['Floor', h.floor], ['Parking', h.parking || ''], ['Finishing', h.finishing],
+  ['Furniture', h.furnished], ['Handover', h.delivery], ['Payment', h.payment], ['Reference', h.ref],
+].filter(([, v]) => v);
+const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file), width: Math.min(1800, photo(p.file).width), format: 'webp' })));
+const intro = `${beds(h.bedrooms)}, ${m2(h.size)}, ${priceText(h)}`;
+const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in ${area.name}: ${intro}. ${h.headline}`, 155);
+---
+<Base title={`${h.title}, ${area.name}`} description={desc} og={og} ogTitle={`${h.title}, ${area.name}`} ogDescription={intro} ogAlt={`${h.title}, ${h.photos[0].room.toLowerCase()}`}
+  noindex={h.sample} schema={h.sample ? [] : [homeListing(h, area, [og, ...full.map((f) => f.src)])]} crumbs={[['Homes', '/homes/'], [area.name, `/${area.slug}/homes/`], [h.title, h.url]]} bodyClass="has-bar" askAbout={`I have a question about ${h.title} (${h.ref}). ${site.url}${h.url}`}>
+  <article class="listing">
+    <div class={`gallery n${Math.min(h.photos.length, 5)}`} data-gallery>
+      <div class="frames" tabindex="0" role="group" aria-label="Photos">
+        {h.photos.map((p, i) => (
+          <button type="button" data-open-photo={i} aria-label={`Open photo ${i + 1} of ${h.photos.length}: ${p.room}`}>
+            <Image src={photo(p.file)} alt={`${h.title}, ${p.room.toLowerCase()}`} widths={[480, 818, 1400]} sizes={i ? '(max-width:900px) 100vw, 33vw' : '(max-width:900px) 100vw, 66vw'} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+          </button>
+        ))}
+      </div>
+      <button type="button" class="all-photos" data-open-photo="0"><Icon name="photos" /><span data-counter>{h.photos.length} photos</span></button>
+      <div class="tags">{h.status !== 'available' && <span class="tag hot">{statusText[h.status]}</span>}{h.sample && <span class="tag">Sample home, illustrated pictures</span>}</div>
+    </div>
+
+    <div class="wrap listing-body">
+      <div class="listing-main">
+        <header>
+          <p class="price">{priceText(h)}</p>
+          <h1>{h.title}</h1>
+          <p class="where"><Icon name="pin" /><span>{h.neighbourhood && `${h.neighbourhood}, `}<a href={`/${area.slug}/`}>{area.name}</a>, {area.region}</span></p>
+          <ul class="spec big"><li><Icon name="bed" />{beds(h.bedrooms)}</li><li><Icon name="bath" />{baths(h.bathrooms)}</li><li><Icon name="size" />{m2(h.size)}</li></ul>
+        </header>
+        <section><h2>{h.headline || 'About this home'}</h2><p class="prose">{h.description}</p>{h.video && <p><a class="btn line" href={h.video} target="_blank" rel="noopener">Watch the video tour</a></p>}</section>
+        {(h.good.length > 0 || h.know.length > 0) && (
+          <section class="honest">
+            <div><h2>What we like</h2><ul class="ticks">{h.good.map((g) => <li><Icon name="check" />{g}</li>)}</ul></div>
+            {h.know.length > 0 && <div><h2>Worth knowing</h2><ul class="ticks know">{h.know.map((g) => <li><Icon name="eye" />{g}</li>)}</ul></div>}
+          </section>
+        )}
+        <section><h2>The details</h2><dl class="facts-table">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {h.features.length > 0 && <ul class="chips">{h.features.map((f) => <li>{f}</li>)}</ul>}</section>
+        {h.plan && <section><h2>Floor plan</h2><Image class="plan" src={photo(h.plan)} alt={`Floor plan of ${h.title}`} widths={[600, 1200]} sizes="(max-width:900px) 92vw, 760px" /></section>}
+        <section class="around">
+          <h2>Life around this home</h2>
+          <p>{area.card} <a href={`/${area.slug}/`}>Read the full {area.name} guide</a></p>
+          <ul>{around.map((p) => { const o = openHours(p.hours); return <li data-open={o?.[0]} data-close={o?.[1]}><a href={placeUrl(p)}>{p.name}</a><span>{kinds[p.kind].one}, {p.spot}</span><span class="now" hidden></span></li>; })}</ul>
+          <dl class="mini-facts">{area.facts.filter((f) => f.label.startsWith('To ') || f.label.startsWith('From ')).map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          <p><a class="btn line" href={mapsUrl(`${area.name} ${area.region} Egypt`)} target="_blank" rel="noopener"><Icon name="pin" />See {area.name} on the map</a></p>
+        </section>
+        {h.purpose === 'sale' && h.price && <section><h2>What buying it would cost</h2><Calculator price={h.price} id="home" /></section>}
+        <p class="note">Details last updated on {longDate(h.updated)}. {h.sample && 'This is a sample listing, not a real home.'}</p>
+      </div>
+
+      <aside class="ask" id="ask">
+        <h2>Ask about this home</h2>
+        <div class="intents" role="group" aria-label="What would you like?">{intents.map((n, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-line={n.line}>{n.label}</button>)}</div>
+        <div class="bubble" aria-label="Your WhatsApp message">
+          <div class="bubble-card"><img src={og} width="600" height="315" alt="" loading="lazy" /><p><strong>{h.title}, {area.name}</strong><br />{intro}<br /><span>prosperoproperties.org</span></p></div>
+          <p class="bubble-text" data-message>{homeMessage(h)}</p>
+        </div>
+        <a class="btn wa" data-wa href={waLink(homeMessage(h))} target="_blank" rel="noopener"><Icon name="whatsapp" size={24} />Send on WhatsApp</a>
+        <div class="share">
+          <a class="btn line" href={`https://wa.me/?text=${encodeURIComponent(`${h.title}, ${area.name}\n${site.url}${h.url}`)}`} target="_blank" rel="noopener"><Icon name="share" />Send to family</a>
+          <button type="button" class="btn line" data-copy={`${site.url}${h.url}`}><Icon name="copy" /><span>Copy link</span></button>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {similar.length > 0 && <section class="band line-top"><div class="wrap"><h2>You may also like</h2><div class="rail" data-rail>{similar.map((o) => <HomeCard home={o} />)}</div></div></section>}
+
+  <div class="bar"><div><strong>{priceText(h)}</strong><span>{beds(h.bedrooms)}, {m2(h.size)}</span></div><a class="btn wa" data-wa href={waLink(homeMessage(h))} target="_blank" rel="noopener"><Icon name="whatsapp" />I’m interested</a></div>
+
+  <dialog class="viewer" data-viewer aria-label={`Photos of ${h.title}`}>
+    <div class="viewer-top"><span data-viewer-label></span><button type="button" data-viewer-close aria-label="Close photos"><Icon name="close" size={26} /></button></div>
+    <div class="viewer-track" tabindex="0">{h.photos.map((p, i) => <figure data-room={p.room}><img data-src={full[i].src} width={full[i].attributes.width} height={full[i].attributes.height} alt={`${h.title}, ${p.room.toLowerCase()}`} /></figure>)}</div>
+    <button type="button" class="viewer-prev" data-viewer-prev aria-label="Previous photo"><Icon name="back" size={26} /></button>
+    <button type="button" class="viewer-next" data-viewer-next aria-label="Next photo"><Icon name="arrow" size={26} /></button>
+  </dialog>
+</Base>

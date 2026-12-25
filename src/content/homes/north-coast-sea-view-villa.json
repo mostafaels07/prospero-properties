@@ -1,0 +1,54 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-106",
+  "title": "Sea-view villa with an infinity terrace",
+  "area": "north-coast",
+  "neighbourhood": "Sidi Abdel Rahman",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 96000000,
+  "bedrooms": 5,
+  "bathrooms": 6,
+  "size": 390,
+  "land": 600,
+  "floor": "Ground + 1",
+  "parking": 3,
+  "finishing": "Fully finished",
+  "furnished": "Furnished",
+  "delivery": "Ready to move",
+  "payment": "Cash or 12 months",
+  "headline": "White walls, a long pool and nothing between you and the sea.",
+  "description": "The terrace is the main room of this house: a shaded sofa corner at one end, the pool in the middle and the Mediterranean beyond the glass.",
+  "good": [
+    "Unblocked sea view",
+    "Pool and shaded terrace",
+    "Sold furnished and ready for summer"
+  ],
+  "know": [
+    "The coast is seasonal, and many restaurants close from September",
+    "Sea air means yearly upkeep"
+  ],
+  "features": [
+    "Sea view",
+    "Private pool",
+    "Furnished",
+    "Outdoor kitchen",
+    "Three parking spaces"
+  ],
+  "photos": [
+    {
+      "file": "samples/coast-day.jpg",
+      "room": "Terrace and pool"
+    },
+    {
+      "file": "samples/living-coast.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/bed-coast.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

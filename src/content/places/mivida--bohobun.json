@@ -1,0 +1,16 @@
+{
+  "name": "BohoBun",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "American",
+  "spot": "Mivida Business Park",
+  "what": "Buns and American fast food for the office crowd in the business park. Orders are taken by phone.",
+  "hours": "10 AM to 9 PM",
+  "bestFor": "A quick work lunch",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/bohobun-2doy/new-cairo-lnwgo"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

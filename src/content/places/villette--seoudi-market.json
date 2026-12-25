@@ -1,0 +1,14 @@
+{
+  "name": "Seoudi Market",
+  "area": "villette",
+  "kind": "shop",
+  "type": "Supermarket",
+  "spot": "EDNC, Road 90",
+  "what": "Groceries five minutes from Villette.",
+  "source": {
+    "name": "Egypt Today",
+    "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

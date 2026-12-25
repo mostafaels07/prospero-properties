@@ -1,0 +1,13 @@
+---
+import { getPlaces, topicPlaces, type Area } from '../lib/data';
+interface Props { area: Area; current?: string }
+const { area: a, current = '' } = Astro.props;
+const places = await getPlaces(a.slug);
+---
+<nav class="tabs" aria-label={`${a.name} guide`}>
+  <div class="wrap">
+    <a href={`/${a.slug}/`} aria-current={current === '' ? 'page' : undefined}>Overview</a>
+    {a.topics.map((t) => <a href={`/${a.slug}/${t.slug}/`} aria-current={current === t.slug ? 'page' : undefined}>{t.label}{t.kinds && <span>{topicPlaces(t, places).length}</span>}</a>)}
+    <a href={`/${a.slug}/homes/`} aria-current={current === 'homes' ? 'page' : undefined}>Homes</a>
+  </div>
+</nav>

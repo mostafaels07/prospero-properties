@@ -1,0 +1,15 @@
+{
+  "name": "IKEA",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Furniture and home",
+  "spot": "Cairo Festival City Mall",
+  "what": "The only IKEA in Egypt.",
+  "featured": true,
+  "source": {
+    "name": "Cairo Festival City Mall",
+    "url": "https://www.festivalcitymallcairo.com/home/aboutus"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

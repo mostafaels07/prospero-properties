@@ -1,0 +1,14 @@
+{
+  "name": "Marks & Spencer",
+  "area": "cairo-festival-city",
+  "kind": "shop",
+  "type": "Department store",
+  "spot": "Cairo Festival City Mall",
+  "what": "Clothing, home and food.",
+  "source": {
+    "name": "Cairo Festival City Mall",
+    "url": "https://www.festivalcitymallcairo.com/home/aboutus"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

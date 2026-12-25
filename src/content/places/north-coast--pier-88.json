@@ -1,0 +1,15 @@
+{
+  "name": "Pier 88",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Italian",
+  "spot": "Almaza Bay",
+  "what": "Breakfast through to sunset sessions and live music.",
+  "bestFor": "Pizza by the water",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

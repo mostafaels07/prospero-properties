@@ -1,0 +1,9 @@
+---
+/** "Right now" line. The time, sunset and open places are worked out in the visitor's browser, in Cairo time. */
+import type { Area, Place } from '../lib/data';
+import { openHours } from '../lib/util';
+interface Props { area: Area; places: Place[] }
+const { area: a, places } = Astro.props;
+const hours = places.map((p) => openHours(p.hours)).filter(Boolean);
+---
+<p class="live" data-live data-lat={a.lat} data-lng={a.lng} data-name={a.name} data-hours={JSON.stringify(hours)}>{places.length} places in this guide, each with its source.</p>

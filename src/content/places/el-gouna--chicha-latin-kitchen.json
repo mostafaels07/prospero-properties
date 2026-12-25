@@ -1,0 +1,17 @@
+{
+  "name": "Chicha Latin Kitchen",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Latin American",
+  "spot": "Downtown, opposite Obeid Supermarket",
+  "what": "Mexican and Peruvian plates in the middle of town.",
+  "hours": "3 PM to 11 PM",
+  "bestFor": "Friends",
+  "featured": true,
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { areas } from '../data/areas';
+---
+<Base title="Page not found" description="This page has moved or never existed." noindex>
+  <header class="wrap page-head"><h1>That page isn’t here</h1><p class="answer">The home may have been sold, or the link may be old. Try one of these.</p></header>
+  <div class="wrap band"><ul class="reads"><li><a href="/homes/"><h3>All homes</h3><p>Everything available now.</p></a></li>{areas.map((a) => <li><a href={`/${a.slug}/`}><h3>{a.name}</h3><p>{a.card}</p></a></li>)}</ul></div>
+</Base>

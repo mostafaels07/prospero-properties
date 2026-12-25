@@ -1,0 +1,15 @@
+{
+  "name": "Espresso Lab",
+  "area": "cairo-festival-city",
+  "kind": "cafe",
+  "type": "Specialty coffee",
+  "spot": "Cairo Festival City Mall",
+  "what": "Specialty coffee among the mall’s dozen or so cafes.",
+  "bestFor": "Coffee drinkers",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

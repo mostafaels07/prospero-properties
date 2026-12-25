@@ -1,0 +1,16 @@
+{
+  "name": "Paul",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "French",
+  "spot": "Cairo Festival City Mall",
+  "what": "Bakery, brunch and bistro plates from 8 in the morning.",
+  "hours": "8 AM to midnight",
+  "bestFor": "Brunch",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 12
+}

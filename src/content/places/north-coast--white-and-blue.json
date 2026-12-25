@@ -1,0 +1,15 @@
+{
+  "name": "White & Blue",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Greek seafood",
+  "spot": "Ghazala Bay and Almaza Bay",
+  "what": "The Greek Club’s summer home, for fresh fish.",
+  "bestFor": "Seafood",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 5
+}

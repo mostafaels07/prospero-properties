@@ -1,0 +1,15 @@
+{
+  "name": "Megumi",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Japanese fusion",
+  "spot": "Fanadir Marina",
+  "what": "A seafood-led Japanese resto-bar with salmon yuzu tacos.",
+  "bestFor": "Date night",
+  "source": {
+    "name": "Scoop Empire",
+    "url": "https://scoopempire.com/the-hottest-new-restaurants-at-el-gouna/"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

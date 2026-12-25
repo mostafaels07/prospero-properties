@@ -1,0 +1,59 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-105",
+  "title": "Domed villa on the lagoon",
+  "area": "el-gouna",
+  "neighbourhood": "West Golf",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 72000000,
+  "bedrooms": 4,
+  "bathrooms": 5,
+  "size": 340,
+  "land": 650,
+  "floor": "Ground + 1",
+  "parking": 2,
+  "finishing": "Fully finished",
+  "furnished": "Furnished",
+  "delivery": "Ready to move",
+  "payment": "Cash",
+  "featured": true,
+  "headline": "Step off the terrace and into the lagoon.",
+  "description": "Vaulted ceilings keep the rooms cool and the shaded pergola runs the length of the living room. The jetty is yours, so the paddleboard can stay in the water.",
+  "good": [
+    "Direct lagoon access with a private jetty",
+    "Vaulted, naturally cool rooms",
+    "Sold furnished"
+  ],
+  "know": [
+    "Ask for the annual community fee",
+    "Airport is about 25 km away"
+  ],
+  "features": [
+    "Lagoon front",
+    "Private jetty",
+    "Pergola",
+    "Garden",
+    "Furnished"
+  ],
+  "photos": [
+    {
+      "file": "samples/gouna-day.jpg",
+      "room": "Lagoon front"
+    },
+    {
+      "file": "samples/gouna-dusk.jpg",
+      "room": "Evening on the lagoon"
+    },
+    {
+      "file": "samples/living-coast.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/bed-coast.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-25"
+}

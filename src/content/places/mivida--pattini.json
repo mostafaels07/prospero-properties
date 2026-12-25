@@ -1,0 +1,16 @@
+{
+  "name": "Pattini",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "Italian",
+  "spot": "Inside Mivida",
+  "what": "A family-owned Italian kitchen with a second branch in District 5. SceneEats points to the peach burattini pizza, the pesto and halloumi gnocchi, and the tiramisu.",
+  "bestFor": "Pizza night",
+  "featured": true,
+  "source": {
+    "name": "SceneEats",
+    "url": "https://sceneeats.com/Fresh/This-Family-Owned-Restaurant-is-Bringing-the-Italian-Soul-to-New-Cairo"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

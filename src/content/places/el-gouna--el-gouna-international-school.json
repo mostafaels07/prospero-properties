@@ -1,0 +1,14 @@
+{
+  "name": "El Gouna International School",
+  "area": "el-gouna",
+  "kind": "school",
+  "type": "British and international curricula",
+  "spot": "El Gouna",
+  "what": "Founded in 1998, with more than 700 students of over 20 nationalities.",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://elgouna.com/the-town/education/egis"
+  },
+  "checked": "2026-12-25",
+  "order": 1
+}

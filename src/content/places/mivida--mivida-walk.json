@@ -1,0 +1,14 @@
+{
+  "name": "Mivida Walk",
+  "area": "mivida",
+  "kind": "shop",
+  "type": "Shops, clinics and dining",
+  "spot": "Gate 8",
+  "what": "A newer mixed strip of clinics, offices, shops and restaurants. Salmontini Le Bistro is here.",
+  "source": {
+    "name": "Emaar Misr",
+    "url": "https://www.emaarmisr.com/our-communities/mivida-new-cairo/"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

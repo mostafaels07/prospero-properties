@@ -1,0 +1,16 @@
+{
+  "name": "VENT",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Fitness and wellness",
+  "spot": "El Gouna",
+  "what": "Heated pool, cold plunge, cafe and co-working space.",
+  "hours": "7 AM to 7 PM",
+  "bestFor": "Remote workers",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/beaches-pools"
+  },
+  "checked": "2026-12-25",
+  "order": 10
+}

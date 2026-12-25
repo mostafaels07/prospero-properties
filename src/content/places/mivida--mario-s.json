@@ -1,0 +1,16 @@
+{
+  "name": "Mario's",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "Seafood and burgers",
+  "spot": "The Lake District",
+  "what": "Burgers and seafood sandwiches beside the lake. It built its name on a surf-and-turf menu served from a truck.",
+  "hours": "10 AM to 8:30 PM",
+  "bestFor": "Eating by the lake",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/marios-vy5yp"
+  },
+  "checked": "2026-12-25",
+  "order": 4
+}

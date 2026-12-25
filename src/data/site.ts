@@ -1,0 +1,19 @@
+/** Site-wide settings. The WhatsApp number is the only thing that must be set before launch. */
+export const site = {
+  name: 'Prospero Properties',
+  url: 'https://prosperoproperties.org',
+  /** International format, digits only, e.g. '201001234567'. While empty, WhatsApp asks the visitor to choose a contact. */
+  whatsapp: '',
+  email: '',
+  repo: 'mostafaels07/prospero-properties',
+  description: 'Prospero Properties helps you find the right home in New Cairo, El Gouna and the North Coast, with honest local guides to every place we work.',
+};
+export const kinds: Record<string, { one: string; many: string; schema: string }> = {
+  restaurant: { one: 'Restaurant', many: 'Restaurants', schema: 'Restaurant' },
+  cafe: { one: 'Cafe', many: 'Cafes', schema: 'CafeOrCoffeeShop' },
+  shop: { one: 'Shopping', many: 'Shopping', schema: 'Store' },
+  activity: { one: 'Things to do', many: 'Things to do', schema: 'TouristAttraction' },
+  school: { one: 'School', many: 'Schools', schema: 'School' },
+  health: { one: 'Healthcare', many: 'Healthcare', schema: 'MedicalOrganization' },
+  transport: { one: 'Transport', many: 'Getting around', schema: 'Place' },
+};

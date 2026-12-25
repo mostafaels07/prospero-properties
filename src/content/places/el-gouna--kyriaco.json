@@ -1,0 +1,15 @@
+{
+  "name": "Kyriaco",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Greek",
+  "spot": "Abu Tig Marina",
+  "what": "Gyros, souvlaki and tzatziki by the boats.",
+  "bestFor": "A casual meal",
+  "source": {
+    "name": "Scoop Empire",
+    "url": "https://scoopempire.com/the-hottest-new-restaurants-at-el-gouna/"
+  },
+  "checked": "2026-12-25",
+  "order": 9
+}

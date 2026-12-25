@@ -1,0 +1,15 @@
+{
+  "name": "Scene Cinemas",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Cinema",
+  "spot": "Cairo Festival City Mall",
+  "what": "A multiplex where food can be served at your seat.",
+  "bestFor": "Date night",
+  "source": {
+    "name": "Al-Futtaim",
+    "url": "https://www.alfuttaim.com/en/articles/best-restaurants-at-cairo-festival-city-mall/"
+  },
+  "checked": "2026-12-25",
+  "order": 3
+}

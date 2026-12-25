@@ -1,0 +1,16 @@
+{
+  "name": "El Bahr",
+  "area": "el-gouna",
+  "kind": "restaurant",
+  "type": "Seafood",
+  "spot": "By Mangroovy, on the beach",
+  "what": "Fresh fish with your feet almost in the sand.",
+  "hours": "1 PM to 10 PM",
+  "bestFor": "Lunch at the beach",
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 12
+}

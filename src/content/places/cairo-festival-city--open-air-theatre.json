@@ -1,0 +1,15 @@
+{
+  "name": "Open-air theatre",
+  "area": "cairo-festival-city",
+  "kind": "activity",
+  "type": "Live performances",
+  "spot": "The Village",
+  "what": "The stage beside the fountain, used for performances and community events.",
+  "bestFor": "Live music",
+  "source": {
+    "name": "Cairo Festival City Mall",
+    "url": "https://www.festivalcitymallcairo.com/home/aboutus"
+  },
+  "checked": "2026-12-25",
+  "order": 6
+}

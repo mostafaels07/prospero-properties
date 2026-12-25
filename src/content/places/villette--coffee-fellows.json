@@ -1,0 +1,16 @@
+{
+  "name": "Coffee Fellows",
+  "area": "villette",
+  "kind": "cafe",
+  "type": "Coffee",
+  "spot": "EDNC, Road 90",
+  "what": "A European coffee chain with plenty of seating.",
+  "featured": true,
+  "bestFor": "Working",
+  "source": {
+    "name": "Invest-Gate",
+    "url": "https://invest-gate.me/news/https-invest-gate-me-news-sodic-celebrates-one-year-of-ednc-its-flagship-commercial-destination/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

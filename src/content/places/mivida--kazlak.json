@@ -1,0 +1,16 @@
+{
+  "name": "Kazlak",
+  "area": "mivida",
+  "kind": "restaurant",
+  "type": "Steaks and sandwiches",
+  "spot": "Inside Mivida",
+  "what": "Steaks and sandwiches, open daily for lunch and dinner.",
+  "hours": "11 AM to 9 PM",
+  "bestFor": "Steak sandwich",
+  "source": {
+    "name": "elmenus",
+    "url": "https://www.elmenus.com/cairo/kazlak-w7l7/new-cairo-7rzp8/info"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Fornalia",
+  "area": "el-gouna",
+  "kind": "cafe",
+  "type": "Bakery",
+  "spot": "Fanadir Marina",
+  "what": "Croissants, pastries and artisan bread.",
+  "hours": "From 8 AM",
+  "bestFor": "Breakfast",
+  "featured": true,
+  "source": {
+    "name": "Bayut Egypt",
+    "url": "https://www.bayut.eg/mybayut/en/best-places-to-eat-in-el-gouna-restaurants-cafes-guide/"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

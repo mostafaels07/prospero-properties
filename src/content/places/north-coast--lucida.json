@@ -1,0 +1,15 @@
+{
+  "name": "Lucida",
+  "area": "north-coast",
+  "kind": "restaurant",
+  "type": "Mediterranean",
+  "spot": "Hacienda Red",
+  "what": "Dinner that turns into a party.",
+  "bestFor": "Night out",
+  "source": {
+    "name": "Local Guide to Egypt, summer 2026",
+    "url": "https://www.localguidetoegypt.com/post/10-best-restaurants-beach-bars-on-egypt-s-north-coast-sahel"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

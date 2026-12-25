@@ -1,0 +1,12 @@
+---
+import { coast, coastSrc } from '../data/areas';
+const lo = 120, hi = 255;
+---
+<div class="coast">
+  <table>
+    <caption>Kilometre marks on the Alexandria to Marsa Matrouh road</caption>
+    <thead><tr><th scope="col">Compound</th><th scope="col">Km</th><th scope="col">Developer</th><th scope="col">Where</th><th scope="col">Size</th><th scope="col">Known for</th></tr></thead>
+    <tbody>{coast.map((c) => <tr><th scope="row">{c.name}</th><td class="km" style={`--at:${((c.km - lo) / (hi - lo)).toFixed(3)}`}><span>{c.km}</span></td><td>{c.dev}</td><td>{c.where}</td><td>{c.size}</td><td>{c.known}</td></tr>)}</tbody>
+  </table>
+  <p class="note">Sources: {coastSrc.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}.</p>
+</div>

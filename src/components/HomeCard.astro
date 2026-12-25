@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo, areaName, type Home } from '../lib/data';
+import { beds, baths, m2, priceText, statusText } from '../lib/util';
+import { homeMessage, waLink } from '../lib/whatsapp';
+interface Props { home: Home; eager?: boolean; level?: 'h2' | 'h3' }
+const { home: h, eager = false, level: H = 'h3' } = Astro.props;
+---
+<article class="home" data-area={h.area} data-purpose={h.purpose} data-type={h.type} data-beds={h.bedrooms} data-price={h.price ?? 0} data-size={h.size} data-updated={h.updated}>
+  <div class="shots" tabindex="0" role="group" aria-label={`Photos of ${h.title}`}>
+    {h.photos.slice(0, 5).map((p, i) => (
+      <a href={h.url} tabindex={i ? -1 : 0} aria-label={i ? undefined : h.title} aria-hidden={i ? 'true' : undefined}>
+        <Image src={photo(p.file)} alt={i ? '' : `${h.title}, ${p.room.toLowerCase()}`} widths={[480, 818]} sizes="(max-width:700px) 92vw, 400px" loading={eager && i === 0 ? 'eager' : 'lazy'} />
+      </a>
+    ))}
+  </div>
+  <div class="tags">
+    {h.status !== 'available' && <span class="tag hot">{statusText[h.status]}</span>}
+    {h.sample && <span class="tag">Sample</span>}
+  </div>
+  <div class="home-text">
+    <p class="price">{priceText(h)}</p>
+    <H><a href={h.url}>{h.title}</a></H>
+    <p class="where">{[h.neighbourhood, areaName(h.area)].filter(Boolean).join(', ')}</p>
+    <ul class="spec">
+      <li><Icon name="bed" />{beds(h.bedrooms)}</li><li><Icon name="bath" />{baths(h.bathrooms)}</li><li><Icon name="size" />{m2(h.size)}</li>
+    </ul>
+    <a class="wa-mini" href={waLink(homeMessage(h))} target="_blank" rel="noopener" aria-label={`Ask about ${h.title} on WhatsApp`}><Icon name="whatsapp" size={24} /></a>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{
+  "name": "Desoky & Soda",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "Modern Egyptian",
+  "spot": "Cairo Festival City Mall",
+  "what": "Egyptian dishes in a bright, modern room, from breakfast on.",
+  "hours": "8 AM to midnight",
+  "bestFor": "Visitors to Egypt",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 7
+}

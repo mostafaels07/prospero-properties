@@ -1,0 +1,16 @@
+{
+  "name": "Mivida Sports Club",
+  "area": "mivida",
+  "kind": "activity",
+  "type": "Sports club",
+  "spot": "Inside Mivida",
+  "what": "Tennis, basketball, squash, football, pools and jogging tracks. The contractor lists 7,031 square metres of club buildings.",
+  "featured": true,
+  "bestFor": "Active families",
+  "source": {
+    "name": "The Point Property",
+    "url": "https://www.thepointproperty.com/compounds/mivida"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

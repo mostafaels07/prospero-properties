@@ -1,0 +1,15 @@
+{
+  "name": "Sliders Cable Park",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Wakeboarding",
+  "spot": "El Gouna",
+  "what": "Cable wakeboarding that first-timers can try.",
+  "bestFor": "Teenagers",
+  "source": {
+    "name": "Gouna Realty",
+    "url": "https://gounarealty.com/guides/things-to-do-el-gouna"
+  },
+  "checked": "2026-12-25",
+  "order": 9
+}

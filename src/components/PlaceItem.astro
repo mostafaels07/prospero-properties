@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { areaName, type Place } from '../lib/data';
+import { mapsUrl, openHours, shortDate } from '../lib/util';
+interface Props { place: Place; level?: 'h2' | 'h3' }
+const { place: p, level: H = 'h2' } = Astro.props;
+const o = openHours(p.hours);
+---
+<li class="place" id={p.id} data-open={o?.[0]} data-close={o?.[1]}>
+  <div class="place-head">
+    <H>{p.name}</H>
+    {p.status === 'opening' ? <span class="tag hot">Opening {p.opens}</span> : p.isNew && <span class="tag hot">New</span>}
+    {o && <span class="now" hidden></span>}
+  </div>
+  <p class="place-type">{p.type}</p>
+  <p>{p.what}</p>
+  <dl>
+    <div><dt>Where</dt><dd>{p.spot}</dd></div>
+    {p.hours && <div><dt>Listed hours</dt><dd>{p.hours}</dd></div>}
+    {p.bestFor && <div><dt>Best for</dt><dd>{p.bestFor}</dd></div>}
+  </dl>
+  <p class="place-links">
+    <a href={mapsUrl(`${p.name} ${areaName(p.area)} Egypt`)} target="_blank" rel="noopener">Directions</a>
+    <a class="quiet" href={p.source.url} target="_blank" rel="noopener">Source: {p.source.name}, checked {shortDate(p.checked)}</a>
+  </p>
+</li>

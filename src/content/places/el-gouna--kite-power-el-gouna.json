@@ -1,0 +1,15 @@
+{
+  "name": "Kite Power El Gouna",
+  "area": "el-gouna",
+  "kind": "activity",
+  "type": "Kite school",
+  "spot": "Mangroovy lagoon",
+  "what": "Teaching since 2004, with no more than two students per instructor.",
+  "bestFor": "First lessons",
+  "source": {
+    "name": "El Gouna",
+    "url": "https://www.elgouna.com/things-to-do/beaches-pools"
+  },
+  "checked": "2026-12-25",
+  "order": 2
+}

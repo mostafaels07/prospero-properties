@@ -1,0 +1,16 @@
+{
+  "name": "IKEA Restaurant",
+  "area": "cairo-festival-city",
+  "kind": "restaurant",
+  "type": "Swedish",
+  "spot": "Inside IKEA",
+  "what": "Breakfast until 11:30 AM and Swedish meatballs all day.",
+  "hours": "9 AM to 11:30 PM",
+  "bestFor": "A budget lunch",
+  "source": {
+    "name": "Local Guide to Egypt, April 2026",
+    "url": "https://www.localguidetoegypt.com/post/cairo-festival-city-restaurant-cafe-guide"
+  },
+  "checked": "2026-12-25",
+  "order": 15
+}
