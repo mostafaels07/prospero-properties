@@ -531,7 +531,9 @@ h2 + .reads { margin-top: clamp(26px, 3vw, 44px); }
 .around ul { border-bottom: 1px solid var(--line); margin-block: 22px; }
 .around li { display: grid; grid-template-columns: 1fr auto; gap: 1px 16px; border-top: 1px solid var(--line); padding-block: 14px; }
 .around li span:not(.now) { grid-column: 1; color: var(--mute); font-size: 1rem; }
-.around .now { grid-area: 1 / 2; }
+.around .now, .around .way { grid-area: 1 / 2; }
+.around .way { grid-row: 1 / span 2; align-self: center; min-height: 44px; display: inline-flex; align-items: center; }
+.near-more a { display: inline-flex; align-items: center; min-height: 40px; margin-inline-end: 16px; }
 .plan { width: 100%; }
 
 .ask { border-top: 1px solid var(--ink); padding-top: 24px; }

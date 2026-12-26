@@ -44,20 +44,21 @@
       "room": "The villa and the pool"
     },
     {
+      "file": "shedwan-lake-view-villa/my40afi4-23.jpg",
+      "room": "Living room open to the pool",
+      "ar": "غرفة المعيشة المفتوحة على حمام السباحة"
+    },
+    {
+      "file": "shedwan-lake-view-villa/06-terrace-and-living-room.jpg",
+      "room": "Terrace and living room"
+    },
+    {
       "file": "shedwan-lake-view-villa/04-living-room-pool-and-lake.jpg",
       "room": "Living room, pool and lake"
     },
     {
       "file": "shedwan-lake-view-villa/02-view-over-the-pool-to-the-lake.jpg",
       "room": "View from upstairs over the pool to the lake"
-    },
-    {
-      "file": "shedwan-lake-view-villa/08-living-room-and-kitchen.jpg",
-      "room": "Living room and kitchen"
-    },
-    {
-      "file": "shedwan-lake-view-villa/03-covered-terrace.jpg",
-      "room": "Covered terrace"
     },
     {
       "file": "shedwan-lake-view-villa/11-corner-window.jpg",
@@ -68,12 +69,24 @@
       "room": "The pool and the lake"
     },
     {
-      "file": "shedwan-lake-view-villa/12-bedroom-lake-view.jpg",
-      "room": "Ground-floor bedroom with lake view"
+      "file": "shedwan-lake-view-villa/20-entrance.jpg",
+      "room": "The entrance from the street"
+    },
+    {
+      "file": "shedwan-lake-view-villa/08-living-room-and-kitchen.jpg",
+      "room": "Living room and kitchen"
     },
     {
       "file": "shedwan-lake-view-villa/07-courtyard.jpg",
       "room": "Tiled courtyard"
+    },
+    {
+      "file": "shedwan-lake-view-villa/03-covered-terrace.jpg",
+      "room": "Covered terrace"
+    },
+    {
+      "file": "shedwan-lake-view-villa/12-bedroom-lake-view.jpg",
+      "room": "Ground-floor bedroom with lake view"
     },
     {
       "file": "shedwan-lake-view-villa/14-hall-and-living-room.jpg",
@@ -86,10 +99,6 @@
     {
       "file": "shedwan-lake-view-villa/13-bedroom-corner-window.jpg",
       "room": "Upstairs bedroom with lake view"
-    },
-    {
-      "file": "shedwan-lake-view-villa/06-terrace-and-living-room.jpg",
-      "room": "Terrace and living room"
     },
     {
       "file": "shedwan-lake-view-villa/19-bathroom.jpg",
@@ -112,16 +121,17 @@
       "room": "Desk and dressing area"
     },
     {
-      "file": "shedwan-lake-view-villa/20-entrance.jpg",
-      "room": "The entrance from the street"
-    },
-    {
       "file": "shedwan-lake-view-villa/21-headboard.jpg",
       "room": "Headboard"
     },
     {
       "file": "shedwan-lake-view-villa/15-dressing-area-and-terrace.jpg",
       "room": "Dressing area, bathroom and terrace"
+    },
+    {
+      "file": "shedwan-lake-view-villa/my40afi4-22.jpg",
+      "room": "Sofa, dining table and kitchen",
+      "ar": "الكنبة وطاولة الطعام والمطبخ"
     }
   ],
   "updated": "2026-12-26",
@@ -138,5 +148,55 @@
       "تفصل مساحة رملية مفتوحة بين الحديقة والبحيرة",
       "التُقطت الصور في يونيو 2026 قبل إزالة تغليف المراتب"
     ]
-  }
+  },
+  "nearby": [
+    {
+      "name": "Mer Bey",
+      "kind": "restaurant",
+      "where": "Abu Tig Marina",
+      "ar": "أبو تيج مارينا"
+    },
+    {
+      "name": "Kyriaco",
+      "kind": "restaurant",
+      "where": "Abu Tig Marina",
+      "ar": "أبو تيج مارينا"
+    },
+    {
+      "name": "Daily Dose Coffee Roasters",
+      "kind": "cafe",
+      "where": "Abu Tig Marina",
+      "ar": "أبو تيج مارينا"
+    },
+    {
+      "name": "The Bagel Tree",
+      "kind": "cafe",
+      "where": "New Marina Piazza, Abu Tig",
+      "ar": "نيو مارينا بيازا، أبو تيج"
+    },
+    {
+      "name": "Abu Tig Marina",
+      "kind": "shop",
+      "where": "Abu Tig",
+      "ar": "أبو تيج"
+    },
+    {
+      "name": "Moods Beach Club",
+      "kind": "activity",
+      "where": "Tip of Abu Tig Marina",
+      "ar": "طرف أبو تيج مارينا"
+    },
+    {
+      "name": "El Gouna International School",
+      "kind": "school",
+      "where": "El Gouna",
+      "ar": "الجونة"
+    },
+    {
+      "name": "El Gouna Hospital",
+      "kind": "health",
+      "where": "El Gouna",
+      "ar": "الجونة"
+    }
+  ]
 }

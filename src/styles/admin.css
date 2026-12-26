@@ -113,3 +113,9 @@ textarea { line-height: 1.55; resize: vertical; }
 @media (min-width: 700px) { .fact-fields { grid-template-columns: repeat(4, 1fr); } .fact-fields label:first-child { grid-column: auto; } }
 @media (max-width: 699px) { .pic-tools { bottom: 75px; } .editor .send { position: sticky; bottom: 0; z-index: 5; margin-inline: calc(-1 * var(--gut)); padding: 12px var(--gut); background: #fff; border-top: 1px solid var(--line); } .editor .send .btn:first-child { width: 100%; } }
 .say a { color: inherit; font-weight: 500; }
+.say button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.redo { display: grid; gap: 14px; justify-items: start; }
+.redo label { width: 100%; }
+.loc-step { display: grid; gap: 12px; }
+.loc-step h2 { margin-bottom: 0; }
+.loc-step .btn { justify-self: start; }

@@ -4,7 +4,11 @@ import '@fontsource-variable/hanken-grotesk';
 import '../../styles/global.css';
 import '../../styles/admin.css';
 import { areas } from '../../data/areas';
+import { areaLabel } from '../../lib/data';
+import { homeWords } from '../../lib/home-words.js';
+import { arabic } from '../../i18n';
 import { site } from '../../data/site';
+import { longDate } from '../../lib/util';
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -20,7 +24,9 @@ import { site } from '../../data/site';
     <main id="main">
       <div class="app" data-admin data-repo={site.repo} data-site={site.url} data-whatsapp={site.whatsapp} data-areas={JSON.stringify(areas.map((a) => [a.slug, a.name]))}
         data-quarters={JSON.stringify(areas.flatMap((a) => (a.neighbourhoods ?? []).map((n) => [n.name, a.slug])))}
-        data-places={JSON.stringify({ names: Object.fromEntries(areas.map((a) => [a.slug, a.name])), parts: Object.fromEntries(areas.map((a) => [a.slug, a.part])) })}>
+        data-words={JSON.stringify(Object.fromEntries(homeWords.map((s) => [s, arabic(s)])))}
+        data-dollar={JSON.stringify({ rate: site.dollar.rate, on: longDate(site.dollar.on) })}
+        data-places={JSON.stringify({ names: { en: Object.fromEntries(areas.map((a) => [a.slug, a.name])), ar: Object.fromEntries(areas.map((a) => [a.slug, areaLabel(a.slug, 'ar')])) }, parts: Object.fromEntries(areas.map((a) => [a.slug, a.part])), regions: Object.fromEntries(areas.map((a) => [a.slug, a.region])), near: Object.fromEntries(areas.map((a) => [a.slug, a.near.filter((n) => areas.find((x) => x.slug === n)!.region === a.region)])) })}>
         <p class="wrap">Opening the listing manager…</p>
       </div>
       <noscript><p class="wrap">The listing manager needs JavaScript.</p></noscript>

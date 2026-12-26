@@ -10,6 +10,7 @@ export const intents = [
   { id: 'interested', label: 'I’m interested', line: 'Hello Prospero, I’m interested in this home.' },
   { id: 'viewing', label: 'Book a viewing', line: 'Hello Prospero, I’d like to book a viewing of this home.' },
   { id: 'payment', label: 'Payment options', line: 'Hello Prospero, can you send me the payment options for this home?' },
+  { id: 'location', label: 'The location', line: 'Hello Prospero, can you send me the exact location of this home?' },
   { id: 'photos', label: 'More photos', line: 'Hello Prospero, can you send me more photos and a video of this home?' },
 ];
 /** "480 m² built, 720 m² land, private pool" */

@@ -11,6 +11,8 @@ export const site = {
   buyerFee: 1.5,
   /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. Shown only on the owners’ form, never where a buyer reads. */
   sellerFee: 2.5,
+  /** Pounds to one dollar. Used only when a new home comes with a price in dollars and none in pounds. */
+  dollar: { rate: 53.98, on: '2026-12-26' },
   /** Sample homes, always marked as samples and kept out of search. Set to false before launch, and only real homes are left. */
   samples: true,
   repo: 'mostafaels07/prospero-properties',

@@ -7,12 +7,13 @@ import Flip from '../../../components/Flip.astro';
 import HomeCard from '../../../components/HomeCard.astro';
 import Calculator from '../../../components/Calculator.astro';
 import { areaBySlug, areaLabel, getHomes, getPlaces, homeAreas, isIn, photo, placeUrl } from '../../../lib/data';
-import { longDate, m2, mapsUrl, openHours, outside, photoAlt, poolText, priceText, rooms, statusText, words } from '../../../lib/util';
+import { longDate, m2, openHours, outside, photoAlt, poolText, priceText, rooms, statusText, words } from '../../../lib/util';
+import { kindNames, mapUrl, routeUrl, searches, searchUrl } from '../../../lib/nearby.js';
 import { hello, homeMessage, intents, waLink } from '../../../lib/whatsapp';
 import { homeListing } from '../../../lib/schema';
 import { opening, textBlocks } from '../../../lib/listing-text.js';
 import { kinds, site } from '../../../data/site';
-import { bare, both, joined, langOf, picture, to, translator } from '../../../i18n';
+import { bare, both, joined, langOf, nameIn, ifKnown, picture, to, translator } from '../../../i18n';
 const lang = langOf(Astro.url), t = translator(lang);
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const og = picture(lang, `/og/homes/${h.slug}.jpg`);
 /* The part of town it is in, when we have facts about it. The name is translated the same way on both sides. */
 const quarter = area.neighbourhoods?.find((n) => n.name === h.neighbourhood);
 /* A small compound borrows a few places from its nearest neighbour in the same town. */
+const english = (await getHomes()).find((x) => x.slug === h.slug)!, town = `${original.name}, ${original.region}`, near = `${english.neighbourhood ? `${english.neighbourhood}, ` : ''}${town}, Egypt`;
 const own = await getPlaces(h.area, lang);
 const places = own.length < 5 && areaBySlug(area.near[0]).region === original.region ? [...own, ...(await getPlaces(area.near[0], lang))] : own;
 const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
@@ -86,8 +88,9 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
       <section class="around">
         <h2>{t('Nearby')}</h2>
         <p>{area.card} <a href={`/${area.slug}/`}>{t('Read the full {a} guide', { a: area.name })}</a></p>
-        <ul>{around.map((p) => { const o = openHours(p.hours); return <li data-open={o?.[0]} data-close={o?.[1]}><a href={placeUrl(p, lang)}>{p.name}</a><span>{joined([t(kinds[p.kind].one), p.spot], lang)}</span><span class="now" hidden></span></li>; })}</ul>
-        <p><a href={mapsUrl(`${original.name} ${original.region} Egypt`)} target="_blank" rel="noopener">{t('See {a} on the map', { a: area.name })}</a></p>
+        <ul>{h.nearby.length ? h.nearby.map((p) => { const ours = own.find((o) => o.original === p.name); return <li><a href={ours ? placeUrl(ours, lang) : p.source!.url} {...(ours ? {} : { target: '_blank', rel: 'noopener' })}>{nameIn(lang, p.name)}</a><span>{joined([t(kindNames[p.kind]), lang === 'ar' ? p.ar ?? ifKnown(lang, p.where) : p.where].filter(Boolean), lang)}</span><a class="way" href={routeUrl(h.map, near, p.name, town)} target="_blank" rel="noopener">{t('Route')}</a></li>; }) : around.map((p) => { const o = openHours(p.hours); return <li data-open={o?.[0]} data-close={o?.[1]}><a href={placeUrl(p, lang)}>{p.name}</a><span>{joined([t(kinds[p.kind].one), p.spot], lang)}</span><span class="now" hidden></span></li>; })}</ul>
+        <p class="near-more">{t('Find more near this home:')} {searches.map(([name, what]) => <a href={searchUrl(h.map, near, what)} target="_blank" rel="noopener">{t(name)}</a>)}</p>
+        <p><a class="btn line" data-map href={mapUrl(h.map, near)} target="_blank" rel="noopener"><Icon name="pin" />{t(h.map?.exact ? 'See it on the map' : 'See the area on the map')}</a></p>
       </section>
       {h.purpose === 'sale' && h.price && <section><h2>{t('Buying costs')}</h2><Calculator price={h.price} id="home" /></section>}
       <p class="note">{t('Details last updated on {d}.', { d: longDate(h.updated, lang) })} {h.sample && t('This is a sample listing, not a real home.')}</p>

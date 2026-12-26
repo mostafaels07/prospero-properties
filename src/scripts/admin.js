@@ -2,11 +2,14 @@
  * The listing manager. To add a home you need three things: the photos, a header and the text. The facts are read from the text.
  * On the website it talks only to the GitHub API: each save is one commit, and the host then rebuilds the site.
  * In the private preview it saves on the preview's own shelf instead. With neither it is a demo and saves nothing.
+ * Every new home becomes a standard listing on the way (src/lib/standard-listing.js), whatever the text looked like.
  */
 import { icons } from '../lib/icons';
 import { readListing } from '../lib/listing-text.js';
+import { brief, check as checked, mix, shortName, standard } from '../lib/standard-listing.js';
+import { checkNear, isShort, kindNames, mapUrl, nearBrief, publicMap, readMap } from '../lib/nearby.js';
 import { dragOrder } from './drag-order.js';
-import { about, homeCard, homePage, message, price as priceOf } from './home-view.js';
+import { about, homeCard, homePage, inLanguage, message, price as priceOf, setWords } from './home-view.js';
 
 const API = 'https://api.github.com';
 const KEY = 'prospero-admin-key';
@@ -143,15 +146,16 @@ class Hub {
 /* ---------- The private preview ---------- */
 /** Keeps entries and photos with the preview page, so they are there on every device of the person who owns it. */
 class Shelf {
-  constructor(db, assets) { this.db = db; this.assets = assets; this.pics = {}; }
+  constructor(db, assets) { this.db = db; this.assets = assets; this.pics = {}; this.words = {}; }
   /** Everything saved so far and not yet built into the site: { homes: { id: value or null } } */
   async load(kinds) {
     const out = {};
-    for (const k of kinds) { const q = await this.db.collection(k).get(); out[k] = Object.fromEntries(q.docs.map((d) => [d.id, d.data()]).filter(([, d]) => !d.done).map(([id, d]) => { Object.assign(this.pics, d.pics ?? {}); return [id, d.value ? structuredClone(d.value) : null]; })); }
+    for (const k of kinds) { const q = await this.db.collection(k).get(); out[k] = Object.fromEntries(q.docs.map((d) => [d.id, d.data()]).filter(([, d]) => !d.done).map(([id, d]) => { Object.assign(this.pics, d.pics ?? {}); if (d.words) this.words[id] = d.words; return [id, d.value ? structuredClone(d.value) : null]; })); }
     return out;
   }
   url(file) { return this.pics[file] && `/_blob/${this.pics[file]}`; }
-  async publish(kind, id, value, changes, tell) {
+  /** words: what the owner wrote, kept beside the listing so it can be written again. */
+  async publish(kind, id, value, changes, tell, words) {
     const pics = changes.filter((c) => c.blob), used = {};
     let next = 0, sent = 0;
     const worker = async () => {
@@ -165,7 +169,9 @@ class Shelf {
       if (pics.length) tell(`Uploading photos: 0 of ${pics.length}…`);
       await Promise.all([worker(), worker(), worker()]);
       for (const f of [...(value?.photos ?? []).map((p) => p.file), value?.plan]) if (f && this.pics[f]) used[f] = this.pics[f];
-      await this.db.doc(`${kind}/${id}`).set({ value: value ?? null, pics: used, done: false, saved: new Date().toISOString() });
+      const own = words || this.words[id] ? { ...this.words[id], ...words } : null;
+      await this.db.doc(`${kind}/${id}`).set({ value: value ?? null, pics: used, words: own, done: false, saved: new Date().toISOString() });
+      if (own) this.words[id] = own;
     } catch (e) { throw new Error(e?.code === 'quota_or_state' ? 'There is no room for more photos here. Ask Claude to move the saved homes to the website first.' : `That did not save. Check your internet and press the button again. (${e?.code ?? e?.message ?? 'unknown'})`); }
   }
 }
@@ -177,7 +183,26 @@ async function shelf() {
   return db && assets ? new Shelf(db, assets) : null;
 }
 
+/** Claude, where the page may ask. */
+const claude = () => (window.prosperoPreview && window.claude?.use ? window.claude.use('sample').catch(() => null) : null);
+
 /* ---------- Photos ---------- */
+/** The photos side by side on a few numbered sheets, small, for Claude to look at. */
+async function sheets(urls, most) {
+  const side = urls.length > most * 9 ? 4 : 3, per = side * side, w = side === 3 ? 440 : 340, tall = w * 0.75, out = [];
+  for (let at = 0; at < urls.length && out.length < most; at += per) {
+    const some = urls.slice(at, at + per), c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = w * Math.min(side, some.length); c.height = tall * Math.ceil(some.length / side); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    await Promise.all(some.map(async (url, i) => {
+      const img = new Image(); img.src = url; await img.decode();
+      const k = Math.min((w - 8) / img.naturalWidth, (tall - 8) / img.naturalHeight), a = img.naturalWidth * k, b = img.naturalHeight * k, l = (i % side) * w, t = Math.floor(i / side) * tall;
+      x.drawImage(img, l + (w - a) / 2, t + (tall - b) / 2, a, b);
+      x.fillStyle = '#06162c'; x.fillRect(l, t, 64, 48); x.fillStyle = '#fff'; x.font = '600 34px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(at + i + 1), l + 32, t + 25);
+    }));
+    out.push(await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.8)));
+  }
+  return out;
+}
 /** Turns a phone photo upright, limits it to 2000 px and drops its hidden data, including where it was taken. */
 async function prepare(file) {
   let bmp;
@@ -192,7 +217,8 @@ async function prepare(file) {
 
 /* ---------- The app ---------- */
 function start(root) {
-  const T = tabs(JSON.parse(root.dataset.areas)), names = Object.fromEntries(JSON.parse(root.dataset.areas));
+  setWords(JSON.parse(root.dataset.words));
+  const T = tabs(JSON.parse(root.dataset.areas)), names = Object.fromEntries(JSON.parse(root.dataset.areas)), around = JSON.parse(root.dataset.places), arabic = around.names.ar, dollar = JSON.parse(root.dataset.dollar);
   const s = { hub: null, shelf: null, data: { homes: {}, places: {}, news: {} }, thumbs: {}, tab: 'homes', q: '', area: '' };
   const dataUrl = root.dataset.src ?? '/admin/data.json';
   const say = (text, bad, link) => { bar.replaceChildren(text, ...(link ? [' ', h('a', { href: link }, 'See it')] : [])); bar.className = `say${bad ? ' bad' : ''}`; bar.hidden = !text; };
@@ -283,11 +309,12 @@ function start(root) {
     /** Reads the header and the text again and fills in every fact the person has not set by hand. */
     const read = () => {
       const { usd, ...found } = readListing(d.title, d.description, { places: Object.entries(names), quarters: JSON.parse(root.dataset.quarters ?? '[]') });
+      if (usd && !found.price) { const sum = usd * dollar.rate, step = 10 ** Math.max(0, Math.floor(Math.log10(sum)) - 2); found.price = Math.round(sum / step) * step; }
       for (const f of every) if (setters[f.k] && !mine.has(f.k) && !['title', 'description', 'status', 'ref', 'featured', 'sample', 'features', 'good', 'know', 'payment', 'floor', 'video'].includes(f.k) && !f.k.startsWith('ar.')) {
         const v = found[f.k] ?? (f.k === 'purpose' ? 'sale' : ['price', 'bedrooms', 'bathrooms', 'size'].includes(f.k) ? null : f.t === 'num' ? undefined : '');
         if (getPath(d, f.k) !== v) { if (v === undefined) delete d[f.k]; else d[f.k] = v; setters[f.k](v); }
       }
-      dollars.textContent = usd && !d.price ? `Your text says $${usd.toLocaleString('en-US')}. Write the price in pounds here.` : ''; dollars.hidden = !dollars.textContent;
+      dollars.textContent = usd && !mine.has('price') ? `$${usd.toLocaleString('en-US')} at ${dollar.rate} pounds to the dollar, the rate of ${dollar.on}. Change it if you want another rate.` : ''; dollars.hidden = !dollars.textContent;
     };
     const dollars = h('span', { className: 'hint', hidden: true });
 
@@ -321,8 +348,8 @@ function start(root) {
 
     /* Photos: exactly as they are, in the order of the numbers. Hold one and drag it to its place. A tap opens what else can be done with it. */
     const grid = h('ol', { className: 'pics' }), tools = h('div', { className: 'pic-tools', hidden: true }), how = h('p', { className: 'hint how' });
-    let chosen = null;
-    const move = (from, to) => { if (from !== to) { d.photos.splice(to, 0, d.photos.splice(from, 1)[0]); touch(); } drawPhotos(); };
+    let chosen = null, placed = false;
+    const move = (from, to) => { if (from !== to) { placed = true; d.photos.splice(to, 0, d.photos.splice(from, 1)[0]); touch(); } drawPhotos(); };
     const drawPhotos = () => {
       const n = d.photos.length, at = d.photos.indexOf(chosen);
       how.textContent = n > 1 ? 'Hold a photo and drag it to its place. Tap one to remove it. Photo 1 is the cover.' : n ? 'This photo is the cover and the WhatsApp picture.' : '';
@@ -331,7 +358,7 @@ function start(root) {
       if (at < 0) { tools.replaceChildren(); return; }
       const act = (text, off, run) => h('button', { type: 'button', disabled: off, onclick: run }, text);
       tools.replaceChildren(h('div', {}, h('p', {}, `Photo ${at + 1}`), act('Make it the cover', at === 0, () => move(at, 0)), act('Earlier', at === 0, () => move(at, at - 1)), act('Later', at === n - 1, () => move(at, at + 1)), act('Remove', false, () => { d.photos.splice(at, 1); chosen = null; touch(); drawPhotos(); }), act('Close', false, () => { chosen = null; drawPhotos(); })),
-        h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), h('input', { id: 'room', list: 'rooms', value: chosen.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { chosen.room = e.target.value.trim(); touch(); } })));
+        h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), h('input', { id: 'room', list: 'rooms', value: chosen.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { chosen.room = e.target.value.trim(); delete chosen.ar; touch(); } })));
     };
     dragOrder(grid, move);
     const add = async (files, to) => {
@@ -346,13 +373,70 @@ function start(root) {
     const photoGroup = isHome && h('section', { className: 'photo-step' }, h('h2', {}, 'Photos'),
       h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), how, grid, tools, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
 
+    /* The standard listing */
+    const where = () => { const quarter = d.neighbourhood ?? '', ar = inLanguage({ ...d, photos: [], neighbourhood: quarter }, 'ar', '').neighbourhood; return { en: quarter, ar, place: names[d.area], placeAr: arabic[d.area] }; };
+    /** Text as an owner or agent sends it: bars in the header, lists, shouted headings, or simply long. */
+    const rough = (x) => x.title.includes('|') || x.description.length > 750 || /^\s*[-–—•*·▪✓✔✅]\s|^[^a-z\n]*[A-Z]{4}[^a-z\n]*$/m.test(x.description);
+    let stop; // stops Claude
+    const wait = (text, skip) => { say(text); bar.append(' ', h('button', { type: 'button', onclick: () => stop.abort() }, skip)); };
+    /** Makes the standard listing out of words, the owner's own. Claude writes it where the page may ask. Without Claude it is made from the facts. Returns what the person should know. */
+    const write = async (words, wish) => {
+      const at = where(), plain = standard(words.title, words.description, d, at), n = d.photos.length, first = !id, short = 'Skip, use the short version';
+      let made = { ...plain, photos: [] }, note = '';
+      wait('Making the standard listing…', short);
+      const ask = await claude();
+      if (ask) {
+        try {
+          const room = (await ask.limits().catch(() => null))?.images, pages = room ? await sheets(d.photos.map((p) => p.url ?? thumb(p.file).src), Math.min(4, room.maxCount)).catch(() => []) : [];
+          wait(pages.length ? 'Claude is looking at your photos and your text…' : 'Claude is reading your text…', short);
+          let writing = false;
+          const answer = await ask.json(brief(words.title, words.description, d, at, plain, pages.length ? n : 0, d.photos.map((p) => p.room), wish), { modelTier: 'default', signal: stop.signal, ...(pages.length && { images: pages }), onText: () => { if (!writing) { writing = true; wait('Claude is writing the listing in English and Arabic…', short); } } });
+          made = checked(answer, words.title, words.description, d, plain, pages.length ? n : 0);
+        } catch (x) {
+          note = x?.code === 'cancelled' ? '' : ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled'].includes(x?.code) ? 'Claude was not allowed, so the text is the short version made from the facts. Reload the page to be asked again.' : 'Claude could not write it this time, so the text is the short version. To try again, open the home and press “Write it again with Claude”.';
+        }
+      }
+      for (const [k, v] of Object.entries(made.facts ?? {})) if (!mine.has(k)) d[k] = v;
+      for (const k of ['title', 'description', 'features', 'good', 'know']) if (!first || ['title', 'description'].includes(k) || !mine.has(k)) d[k] = made[k];
+      d.ar = { headline: '', ...made.ar }; d.headline = '';
+      for (const p of made.photos) { const pic = d.photos[p.n - 1]; if (!pic.room && p.room) { pic.room = p.room; if (p.ar) pic.ar = p.ar; } }
+      if (first && !placed && made.photos.length) { const best = mix(made.photos).map((p) => d.photos[p.n - 1]); d.photos = [...best, ...d.photos.filter((p) => !best.includes(p))]; }
+      return note;
+    };
+
+    /** What is closest to the home: Claude looks it up, and only places with a source or from our own guide stay. */
+    const lookAround = async () => {
+      const ask = await claude(); if (!ask) return;
+      try {
+        const search = !!(await ask.limits().catch(() => null))?.webSearch, close = [d.area, around.parts[d.area], ...(around.near[d.area] ?? [])];
+        const guide = Object.values(s.data.places ?? {}).filter((p) => close.includes(p.area) && kindNames[p.kind] && !p.status).sort((a, b) => close.indexOf(a.area) - close.indexOf(b.area) || a.order - b.order).slice(0, 70).map((p) => ({ name: p.name, kind: p.kind, spot: p.spot, at: names[p.area] }));
+        const { text, sources } = await ask(nearBrief(d, where(), around.regions[d.area], readMap(loc.text), guide, search), { signal: stop.signal, ...(search && { webSearch: true }) });
+        const found = checkNear(JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)), guide, sources);
+        if (found.length) d.nearby = found;
+      } catch (x) { console.warn('Nearby places were not found', x?.code ?? x); }
+    };
+    /* Where it is. The exact point stays with the owner's words, and the page shows only the area until the owner ticks the box. */
+    const kept = s.shelf?.words[id]?.location, loc = { text: kept?.text ?? d.map?.link ?? (d.map?.lat ? `${d.map.lat}, ${d.map.lng}` : ''), exact: kept?.exact ?? d.map?.exact ?? false }, locWas = JSON.stringify(loc);
+    const locSay = h('p', { className: 'hint', id: 'loc-h' });
+    const drawLoc = () => {
+      const p = readMap(loc.text), short = isShort(loc.text);
+      locSay.replaceChildren(...(p ? ['Found. ', h('a', { href: mapUrl({ ...p, exact: true }), target: '_blank', rel: 'noopener' }, 'Check it on the map')] : short ? ['This short link opens the map, but it hides the exact numbers. For the closest places, hold your finger on the home in Google Maps and copy the two numbers from the search box instead.'] : loc.text ? ['That is not a place on the map yet. Paste a Google Maps link, or two numbers like 27.4021, 33.6750.'] : ['In Google Maps, hold your finger on the home until a pin drops. Copy the two numbers from the search box and paste them here.']));
+    };
+    const here = document.featurePolicy?.allowsFeature?.('geolocation') !== false && navigator.geolocation && !s.shelf;
+    const locBox = h('input', { id: 'f-location', name: 'location', value: loc.text, 'aria-describedby': 'loc-h', placeholder: '27.4021, 33.6750', autocomplete: 'off', oninput: (e) => { loc.text = e.target.value.trim(); dirty = true; drawLoc(); } });
+    const locGroup = isHome && h('section', { className: 'loc-step' }, h('h2', {}, 'Where it is'), h('label', { htmlFor: 'f-location' }, h('span', {}, 'Location on the map', h('small', {}, ' optional')), locBox), locSay,
+      here && h('button', { type: 'button', className: 'btn line small', onclick: () => navigator.geolocation.getCurrentPosition((g) => { loc.text = `${g.coords.latitude.toFixed(5)}, ${g.coords.longitude.toFixed(5)}`; locBox.value = loc.text; dirty = true; drawLoc(); }, () => { locSay.textContent = 'Your phone did not share its location.'; }, { enableHighAccuracy: true, timeout: 15000 }) }, 'I am at the home now'),
+      h('label', { className: 'tick', htmlFor: 'f-exact' }, h('input', { id: 'f-exact', type: 'checkbox', checked: loc.exact, onchange: (e) => { loc.exact = e.target.checked; dirty = true; } }), 'Show buyers the exact spot'),
+      h('p', { className: 'hint' }, 'Without the tick, buyers see the area and ask you for the exact spot on WhatsApp.'));
+    if (isHome) drawLoc();
+
     /* What buyers will see */
     const peek = () => {
       if (!isHome) return;
-      const cover = d.photos[0], place = names[d.area] ?? 'Place';
+      const cover = d.photos[0], place = names[d.area] ?? 'Place', w = id || !d.type || !d.area ? d : { ...d, title: standard(d.title, d.description, d, where()).title };
       const pic = cover ? (cover.url ? h('img', { src: cover.url, alt: '' }) : thumb(cover.file)) : h('div', { className: 'no-pic' }, 'Your first photo');
-      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic, h('p', {}, h('strong', {}, `${d.title || 'Header'}, ${place}`), h('br'), about(d).join(', '), h('br'), h('span', {}, 'prosperoproperties.org'))),
-        h('p', { className: 'bubble-text' }, message(d, place))));
+      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic, h('p', {}, h('strong', {}, `${w.title || 'Header'}, ${place}`), h('br'), about(d).join(', '), h('br'), h('span', {}, 'prosperoproperties.org'))),
+        h('p', { className: 'bubble-text' }, message(w, place))));
     };
 
     const check = () => {
@@ -372,28 +456,42 @@ function start(root) {
       if (bad.length) { errors.focus(); errors.scrollIntoView({ block: 'center' }); }
       return !bad.length;
     };
-    const submit = async (e) => {
+    const submit = async (e, again, wish) => {
       e.preventDefault();
       if (!check()) return;
+      let words, note = '';
+      if (isHome && (again || !id || ((d.title !== was.title || d.description !== was.description) && rough(d)))) {
+        const same = id && d.title === was.title && d.description === was.description;
+        words = (same && s.shelf?.words[id]) || { title: d.title, description: d.description };
+        send.disabled = true; stop = new AbortController();
+        const places = wish ? null : lookAround();
+        note = await write(words, wish);
+        if (places) { if (!stop.signal.aborted) wait('The text is ready. Claude is looking up the closest places…', 'Skip this'); await places; }
+        send.disabled = false;
+      } else if (isHome && JSON.stringify(loc) !== locWas && s.shelf) { send.disabled = true; stop = new AbortController(); wait('Claude is looking up the closest places…', 'Skip this'); await lookAround(); send.disabled = false; }
+      if (isHome) { d.map = publicMap(loc.text, loc.exact); if (!d.map) delete d.map; if (loc.text || locWas !== JSON.stringify(loc)) words = { ...words, location: { ...loc } }; }
       const out = structuredClone({ ...d, photos: undefined, plan: undefined }), changes = [];
       if (out.title) out.title = out.title.trim().replace(/\s*\|\s*/g, '\u00a0| '); // no line starts with a bar
       let key = id;
-      if (!key) { const stem = tab === 'news' ? `${d.date}-${slugify(d.title)}` : tab === 'places' ? `${d.area}--${slugify(d.name)}` : `${d.area}-${slugify(d.title) || slugify(`${d.type} ${d.ref}`)}`; key = stem; for (let n = 2; s.data[tab][key]; n += 1) key = `${stem}-${n}`; }
+      if (!key) { const stem = tab === 'news' ? `${d.date}-${slugify(d.title)}` : tab === 'places' ? `${d.area}--${slugify(d.name)}` : `${d.area}-${shortName(d.title, d.area) || slugify(`${d.type} ${d.ref}`)}`; key = stem; for (let n = 2; s.data[tab][key]; n += 1) key = `${stem}-${n}`; }
       if (isHome) {
         out.updated = today();
         const stamp = Date.now().toString(36);
         const place = (p, n) => { if (!p.blob) return p.file ?? p; const file = `${key}/${stamp}-${n}.jpg`; changes.push({ path: `src/assets/homes/${file}`, blob: p.blob }); s.thumbs[file] = p.url; return file; };
-        out.photos = d.photos.map((p, i) => ({ file: place(p, String(i + 1).padStart(2, '0')), room: p.room ?? '' }));
+        out.photos = d.photos.map((p, i) => ({ file: place(p, String(i + 1).padStart(2, '0')), room: p.room ?? '', ...(p.ar && { ar: p.ar }) }));
         if (d.plan) out.plan = place(d.plan, 'plan'); else delete out.plan;
         const kept = new Set([...out.photos.map((p) => p.file), out.plan]);
         for (const f of [...(was?.photos ?? []).map((p) => p.file), was?.plan]) if (f && !kept.has(f) && !f.startsWith('samples/')) changes.push({ path: `src/assets/homes/${f}`, remove: true });
       } else { delete out.photos; delete out.plan; }
       send.disabled = true;
-      const ok = await save(tab, key, out, changes, `${id ? 'Update' : 'Add'} ${def.one}: ${out.title ?? out.name}`);
+      const ok = await save(tab, key, out, changes, `${id ? 'Update' : 'Add'} ${def.one}: ${out.title ?? out.name}`, words);
       send.disabled = false;
-      if (ok) { store.drop(DRAFT); list(); say(ok, false, s.shelf && isHome ? `#homes-${key}` : ''); }
+      if (ok) { store.drop(DRAFT); list(); say(note ? `${ok} ${note}` : ok, false, s.shelf && isHome ? `#homes-${key}` : ''); }
     };
     const send = h('button', { className: 'btn' }, id ? 'Save changes' : isHome ? 'Add this home' : `Publish this ${def.one}`);
+    const wishBox = h('textarea', { id: 'f-wish', rows: 2, placeholder: 'For example: say more about the terrace' });
+    const redo = isHome && id && !!s.shelf && h('div', { className: 'redo' }, h('label', { htmlFor: 'f-wish' }, h('span', {}, 'Tell Claude what to change', h('small', {}, ' optional')), wishBox), h('button', { type: 'button', className: 'btn line small', onclick: (e) => submit(e, true, wishBox.value.trim()) }, 'Write it again with Claude'), h('span', { className: 'hint' }, 'Claude writes the listing again from your text and the photos, in English and Arabic, and saves it. The order of the photos stays.'));
+    const how2 = isHome && !id && h('p', { className: 'hint' }, 'Paste it as you have it. Claude turns it into a standard listing in English and Arabic, puts the best photo first and finds the closest restaurants. If you drag the photos, your order stays.');
     const section = ([t, fs]) => h('section', {}, t && h('h2', {}, t), h('div', { className: 'fields' }, fs.map(field)));
     const more = isHome && h('details', { className: 'more-fields' }, h('summary', {}, 'More details, if you want them'), def.more.map(section), planBox);
     let armed = false;
@@ -407,19 +505,19 @@ function start(root) {
     const back = h('button', { type: 'button', className: 'back', onclick: () => { if (dirty && !leaving) { leaving = true; back.textContent = 'Leave without saving? Press again'; setTimeout(() => { leaving = false; back.textContent = 'Back to the list'; }, 4000); return; } store.drop(DRAFT); list(); } }, 'Back to the list');
     show(back, h('h1', {}, id ? d.title || d.name : `Add a ${def.one}`),
       h('form', { className: `editor${isHome ? ' two' : ''}`, noValidate: true, onsubmit: submit },
-        h('div', {}, errors, photoGroup, isHome && h('section', { className: 'words-step' }, def.words.map(field)),
-          isHome && h('section', {}, h('h2', {}, 'The facts'), h('p', { className: 'hint' }, 'Read from your text. Change anything that is not right.'), h('div', { className: 'fact-fields' }, facts.map(field))),
+        h('div', {}, errors, photoGroup, isHome && h('section', { className: 'words-step' }, def.words.map(field), how2, redo),
+          isHome && h('section', {}, h('h2', {}, 'The facts'), h('p', { className: 'hint' }, 'Read from your text. Change anything that is not right.'), h('div', { className: 'fact-fields' }, facts.map(field))), locGroup,
           more, groups.map(section), h('div', { className: 'send' }, send), del), isHome && side));
     if (isHome) { drawPhotos(); drawPlan(); read(); peek(); }
   }
 
   /** Saves one entry. Returns the message to show, or false when it failed. */
-  async function save(tab, id, value, extra, note) {
+  async function save(tab, id, value, extra, note, words) {
     const path = `${T[tab].dir}/${id}.json`;
     if (s.hub) {
       try { await s.hub.publish(note, [...extra, value ? { path, text: `${JSON.stringify(value, null, 2)}\n` } : { path, remove: true }], say); } catch (x) { say(x.message, true); return false; }
     } else if (s.shelf) {
-      try { await s.shelf.publish(tab, id, value, extra, say); } catch (x) { say(x.message, true); return false; }
+      try { await s.shelf.publish(tab, id, value, extra, say, words); } catch (x) { say(x.message, true); return false; }
     }
     if (value) s.data[tab][id] = value; else delete s.data[tab][id];
     if (tab === 'homes') reflect(id, value);
@@ -449,23 +547,25 @@ window.prosperoAdmin = (root = document) => { const el = root.querySelector('[da
 const mainOf = (html) => new DOMParser().parseFromString(`<main>${html}</main>`, 'text/html').querySelector('main');
 /** Puts saved homes into the preview's pages: a page of their own, and a card wherever homes are listed. */
 async function live() {
-  const { pages } = await window.prosperoPreview, plain = Object.fromEntries(Object.entries(pages).map(([k, p]) => [k, p.main])), isHome = (k) => k.startsWith('homes-');
-  const el = mainOf(plain.admin).querySelector('[data-admin]'), { names, parts } = JSON.parse(el.dataset.places), added = new Map(), large = {};
+  const { pages } = await window.prosperoPreview, plain = Object.fromEntries(Object.entries(pages).map(([k, p]) => [k, p.main]));
+  const el = mainOf(plain.admin).querySelector('[data-admin]'), { names, parts, regions } = JSON.parse(el.dataset.places), added = new Map(), large = {};
+  setWords(JSON.parse(el.dataset.words));
   const built = await (await fetch(el.dataset.src)).json();
   for (const [id, x] of Object.entries(built.homes)) if (plain[`homes-${id}`]) for (const [i, f] of [...mainOf(plain[`homes-${id}`]).querySelectorAll('.viewer-track img')].entries()) if (x.photos[i]) large[x.photos[i].file] = f.dataset.src;
   const draw = () => {
     for (const k of Object.keys(pages)) if (plain[k]) pages[k].main = plain[k]; else delete pages[k];
-    for (const [id, { home, src }] of added) {
-      const key = `homes-${id}`, before = built.homes[id], from = home ?? before, places = [...new Set([from.area, parts[from.area], before?.area, parts[before?.area]].filter(Boolean))], gone = !home || home.status === 'hidden';
-      const near = plain[key] ?? Object.entries(plain).find(([k, m]) => isHome(k) && m.includes(`href="#${from.area}-homes">`))?.[1], some = Object.keys(pages).find(isHome);
-      const ctx = { place: names[from.area], areas: places.join(' '), href: `#${key}`, path: `/homes/${id}/`, sameArea: !!near, sameHome: !!plain[key], number: el.dataset.whatsapp, site: el.dataset.site, src };
-      if (gone) delete pages[key]; else pages[key] = { body: pages[some].body, main: homePage(near ?? plain[some], home, ctx) };
-      for (const k of ['home', 'homes', ...places.flatMap((a) => [a, `${a}-homes`])]) {
+    for (const [id, { home, src }] of added) for (const lang of ['en', 'ar']) {
+      const at = lang === 'ar' ? 'ar-' : '', isOne = (k) => k.startsWith(`${at}homes-`), front = lang === 'ar' ? 'ar' : 'home';
+      const key = `${at}homes-${id}`, before = built.homes[id], from = home ?? before, places = [...new Set([from.area, parts[from.area], before?.area, parts[before?.area]].filter(Boolean))], gone = !home || home.status === 'hidden';
+      const near = plain[key] ?? Object.entries(plain).find(([k, m]) => isOne(k) && m.includes(`href="#${at}${from.area}-homes">`))?.[1], some = Object.keys(plain).find(isOne);
+      const ctx = { lang, place: names[lang][from.area], town: `${names.en[from.area]}, ${regions[from.area]}`, areas: places.join(' '), href: `#${key}`, path: `/homes/${id}/`, sameArea: !!near, sameHome: !!plain[key], number: el.dataset.whatsapp, site: el.dataset.site, src };
+      if (gone) delete pages[key]; else pages[key] = { body: pages[some]?.body ?? 'has-bar', main: homePage(near ?? plain[some], home, ctx) };
+      for (const k of [front, `${at}homes`, ...places.flatMap((a) => [`${at}${a}`, `${at}${a}-homes`])]) {
         if (!pages[k]) continue;
-        const m = mainOf(pages[k].main), like = plain[k].includes('<article class="home"') ? plain[k] : plain.homes, box = m.querySelector('[data-grid], .spread, .grid'), old = [...m.querySelectorAll('article.home')].filter((a) => a.querySelector('.strip').getAttribute('href') === `#${key}`);
+        const m = mainOf(pages[k].main), like = plain[k].includes('<article class="home"') ? plain[k] : plain[`${at}homes`], box = m.querySelector('[data-grid], .spread, .grid'), old = [...m.querySelectorAll('article.home')].filter((a) => a.querySelector('.strip').getAttribute('href') === `#${key}`);
         if (gone) for (const a of old) a.remove();
         else if (old.length) for (const a of old) a.replaceWith(homeCard(like, home, ctx));
-        else if (box) { const had = box.querySelectorAll('article.home'); box.prepend(homeCard(like, home, ctx)); if (k === 'home' && had.length > 3) had[had.length - 1].remove(); }
+        else if (box) { const had = box.querySelectorAll('article.home'); box.prepend(homeCard(like, home, ctx)); if (k === front && had.length > 3) had[had.length - 1].remove(); }
         pages[k].main = m.innerHTML;
       }
     }
@@ -473,7 +573,8 @@ async function live() {
   const put = (id, home, kept) => { added.delete(id); added.set(id, { home, src: (f) => kept?.url(f) ?? large[f] ?? built.thumbs[f] ?? '' }); draw(); };
   window.prosperoLive = { put };
   const s = await shelf().catch(() => null), kept = s ? (await s.load(['homes'])).homes : {}, all = Object.entries(kept);
-  for (const [id, v] of all) if (v || built.homes[id]) put(id, v, s);
+  /* What was found nearby since the last save is shown too. */
+  for (const [id, v] of all) if (v || built.homes[id]) put(id, v && { nearby: built.homes[id]?.nearby, ...v }, s);
   if (all.length) window.prosperoShow();
 }
 window.prosperoAdmin();

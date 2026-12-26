@@ -508,5 +508,17 @@
   "These photographs are shared by their photographers on Wikimedia Commons. We cropped them and adjusted their colours, and our versions are shared under the same licence.": "نشر المصورون هذه الصور على ويكيميديا كومنز. قصصناها وعدّلنا ألوانها، ونسخنا منشورة بالرخصة نفسها.",
   "cropped, colours adjusted": "بعد القص وتعديل الألوان",
   "{what} view": "إطلالة على {what}",
-  "About {a}": "عن {a}"
+  "About {a}": "عن {a}",
+  "Added just now.": "أضيفت الآن.",
+  "Restaurants": "مطاعم",
+  "Cafes": "كافيهات",
+  "Supermarkets": "سوبر ماركت",
+  "Pharmacies": "صيدليات",
+  "Hospitals": "مستشفيات",
+  "Route": "الطريق",
+  "See it on the map": "شاهدها على الخريطة",
+  "See the area on the map": "شاهد المنطقة على الخريطة",
+  "Find more near this home:": "ابحث بالقرب منها عن:",
+  "The location": "الموقع",
+  "Hello Prospero, can you send me the exact location of this home?": "مرحبًا بروسبيرو، أريد موقع هذه الوحدة على الخريطة."
 }

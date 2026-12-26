@@ -25,9 +25,13 @@ const homes = defineCollection({
     headline: z.string().default(''), description: z.string().default(''),
     good: z.array(z.string()).default([]), know: z.array(z.string()).default([]), features: z.array(z.string()).default([]),
     /** Files live in src/assets/homes. The first photo is the cover and the WhatsApp picture. */
-    photos: z.array(z.object({ file: z.string(), room: z.string().default('') })).min(1),
+    photos: z.array(z.object({ file: z.string(), room: z.string().default(''), ar: z.string().optional() })).min(1),
     /** The Arabic page. Without it, the title is made from the facts and the English description is shown. */
-    ar: z.object({ title: z.string().default(''), headline: z.string().default(''), description: z.string().default(''), good: z.array(z.string()).default([]), know: z.array(z.string()).default([]) }).optional(),
+    ar: z.object({ title: z.string().default(''), headline: z.string().default(''), description: z.string().default(''), good: z.array(z.string()).default([]), know: z.array(z.string()).default([]), features: z.array(z.string()).default([]) }).optional(),
+    /** A point on the map, about a kilometre wide unless exact. Without one, the name of the place is used. */
+    map: z.object({ lat: z.number().optional(), lng: z.number().optional(), link: z.url().optional(), exact: z.boolean().default(false) }).optional(),
+    /** What is closest to this home, nearest first. A place that is not in our own guide needs its source. */
+    nearby: z.array(z.object({ name: z.string(), kind: z.enum(['restaurant', 'cafe', 'shop', 'activity', 'school', 'health', 'transport']), where: z.string().default(''), ar: z.string().optional(), source: source.optional() })).default([]),
     plan: z.string().optional(), video: z.url().optional(),
     updated: day,
   }),

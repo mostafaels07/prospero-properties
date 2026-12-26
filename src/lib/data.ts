@@ -51,7 +51,8 @@ function homeIn(lang: Lang, h: Home): Home {
     headline: ar?.headline || (ar?.description ? '' : h.headline), description: ar?.description || h.description,
     good: ar?.good.length ? ar.good : h.good.map(k), know: ar?.know.length ? ar.know : h.know.map(k),
     neighbourhood: k(h.neighbourhood), view: k(h.view), floor: k(h.floor), finishing: k(h.finishing), furnished: k(h.furnished), delivery: k(h.delivery), payment: k(h.payment),
-    features: h.features.map(k), photos: h.photos.map((p) => ({ ...p, room: k(p.room) })),
+    /* Features and photo names carry their own Arabic, or take it from the list of words we know. */
+    features: ar?.features.length === h.features.length ? ar.features : h.features.map(k), photos: h.photos.map((p) => ({ ...p, room: p.ar || k(p.room) })),
   };
 }
 export async function getHomes(lang: Lang = 'en'): Promise<Home[]> {
