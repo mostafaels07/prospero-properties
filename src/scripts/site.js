@@ -149,12 +149,11 @@ function calculators(root) {
     const f = form.elements, egp = (n) => say('EGP {sum}', { sum: Math.round(n).toLocaleString('en-US') });
     const run = () => {
       const price = Number(f.price.value.replace(/[^\d]/g, '')) || 0;
-      const rate = +form.dataset.fee, own = price * rate / 100, fee = +f.fee.value;
-      $('[data-total]', form).textContent = egp(own + fee);
-      $('[data-lines]', form).replaceChildren(...[[say('Buyer’s fee, {rate}%', { rate }), egp(own)], [say('Registration, by size'), egp(fee)], [say('Paid by the seller: disposal tax, 2.5%'), egp(price * 0.025), true]].map(([label, n, other]) => {
+      const fee = price * +form.dataset.fee / 100;
+      $('[data-total]', form).textContent = egp(fee);
+      $('[data-lines]', form).replaceChildren(...[[say('Home price'), egp(price)], [say('Price and fee together'), egp(price + fee)]].map(([label, n]) => {
         const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong');
         a.textContent = label; b.textContent = n;
-        if (other) li.className = 'other';
         li.append(a, b); return li;
       }));
     };

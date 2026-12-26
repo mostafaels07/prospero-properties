@@ -22,7 +22,7 @@ It prints the facts it read and what is still missing. Run it again without `--d
 
 ## Settings
 
-- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address, the buyer’s fee (1.5%) and the seller’s fee (2.5%).
+- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address, the buyer’s fee and the owner’s fee. The owner’s fee shows only on the form at `/sell/`, never where a buyer reads.
 - `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say. `part` names the wider place around it: homes in Jefaira are also listed under the North Coast.
 - `src/content/journal/*.md`: articles. Their Arabic is in `src/content/journal-ar/`, under the same file names.
 

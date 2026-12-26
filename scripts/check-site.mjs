@@ -12,6 +12,10 @@ const ids = new Map([...pages].map(([u, h]) => [u, new Set([...h.matchAll(/\sid=
 const names = new Set(fs.readdirSync('src/content/places').map((f) => JSON.parse(fs.readFileSync(`src/content/places/${f}`, 'utf8')).name));
 const titles = new Map(), descs = new Map();
 let links = 0, open = 0, graphs = 0;
+/* What an owner pays belongs on the owners' form and nowhere else. */
+/* House rules: no registration fee, no price per metre, nothing about lawyers. */
+const never = /registration fee|رسوم? (?:ال)?تسجيل|price per (?:m²|m2|met|square)|per square met(?:re|er)|\/ ?m²|سعر المتر|للمتر المربع|دولار للمتر|جنيه للمتر|lawyer|محامٍ?ي?/i;
+const ownerPays = /(?<![\d.])2\.5 ?%|disposal tax|ضريبة التصرفات/i;
 for (const [url, html] of pages) {
   const say = (m) => bad.push(`${url}  ${m}`), pick = (re) => decode(html.match(re)?.[1] ?? '');
   const hidden = /<meta name="robots" content="noindex/.test(html), admin = url === '/admin/';
@@ -22,6 +26,8 @@ for (const [url, html] of pages) {
     if (!pages.has(to) && !files.has(to)) say(`dead link: ${u}`); else if (hash && pages.has(to) && !ids.get(to).has(hash)) say(`missing anchor: ${u}`);
   }
   const arabic = url.startsWith('/ar/');
+  if (!url.endsWith('/sell/') && ownerPays.test(html)) say('tells the reader what an owner pays');
+  if (never.test(html)) say(`says something that is not wanted on the site: ${html.match(never)[0]}`);
   if (html.includes('<html lang="ar" dir="rtl">') !== arabic) say('is marked as the wrong language');
   if (arabic) {
     for (const m of html.matchAll(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>/g)) if (!/hreflang=/.test(m[0]) && pages.has(m[1].split(/[?#]/)[0]) && !m[1].startsWith('/ar/')) say(`link leaves the Arabic pages: ${m[1]}`);
@@ -47,6 +53,7 @@ for (const [url, html] of pages) {
   if (titles.has(title)) say(`same title as ${titles.get(title)}`); titles.set(title, url);
   if (descs.has(desc)) say(`same description as ${descs.get(desc)}`); descs.set(desc, url);
 }
+for (const f of files) if (/\.(txt|xml|csv|json|js)$/.test(f) && ownerPays.test(fs.readFileSync(dist + f, 'utf8'))) bad.push(`${f}: tells the reader what an owner pays`);
 console.log(`${pages.size} pages, ${open} open to search, ${links} internal links, ${graphs} structured data blocks.`);
 if (bad.length) { console.log(`${bad.length} problems:\n${bad.join('\n')}`); process.exit(1); }
 console.log('No problems found.');

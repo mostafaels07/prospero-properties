@@ -8,7 +8,7 @@ export async function GET() {
     `Buyers pay Prospero ${site.buyerFee}% of the price. Owners can list a home for sale or rent at ${site.url}/sell/`, '', `Every page is also in Arabic: put /ar in front of the address, for example ${site.url}/ar/mivida/ for ${site.url}/mivida/`, '',
     ...areasIn('en').flatMap((a) => [`## ${a.name}`, '', a.answer, '', l(`${a.name} guide`, `/${a.slug}/`, a.card), ...a.topics.map((t) => l(t.h1, `/${a.slug}/${t.slug}/`, t.intro)), '']),
     '## Comparisons and advice', '', ...(await getJournal()).map((j) => l(j.data.title, `/journal/${j.id}/`, j.data.answer)), '',
-    '## Data and tools', '', l('Price tracker', '/prices/', 'Asking prices by place and home type, with sources. CC BY 4.0.'), l('Buying cost calculator', '/tools/buying-costs/', 'The 1.5% buyer’s fee, registration and taxes when buying a home in Egypt.'), l('What’s new', '/whats-new/', 'Openings and events, dated and sourced.'), '',
+    '## Data and tools', '', l('Price tracker', '/prices/', 'Asking prices by place and home type, with sources. CC BY 4.0.'), l('Buying cost calculator', '/tools/buying-costs/', 'The price of a home with the 1.5% buyer’s fee added.'), l('What’s new', '/whats-new/', 'Openings and events, dated and sourced.'), '',
     ...(homes.length ? ['## Homes available now', '', ...homes.map((h) => l(h.title, h.url, [...rooms(h), h.size && m2(h.size), poolText(h), priceText(h)].filter(Boolean).join(', ') + `. ${h.headline || h.description}`)), ''] : [])].join('\n');
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

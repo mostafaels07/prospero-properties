@@ -14,7 +14,7 @@ async function cards(lang: Lang) {
   const out: Record<string, Card> = {
     home: { image: house, big: t('Find the right home'), small: t('New Cairo, El Gouna and the North Coast') },
     prices: { image: area('villette'), big: t('What homes are asking'), small: t('Price tracker for New Cairo and El Gouna') },
-    'buying-costs': { image: area('north-coast'), big: t('What will buying cost?'), small: t('Fees and taxes calculator for Egypt') },
+    'buying-costs': { image: area('north-coast'), big: t('What will buying cost?'), small: t('Price and fee calculator') },
   };
   for (const h of await getHomes(lang))
     out[`homes/${h.slug}`] = { image: file(`homes/${h.photos[0].file}`), big: priceText(h, lang), small: joined([h.title, areaName(h.area, lang)], lang), facts: short(h, lang), badge: h.status !== 'available' ? t(statusText[h.status]) : h.sample ? t('Sample') : undefined };

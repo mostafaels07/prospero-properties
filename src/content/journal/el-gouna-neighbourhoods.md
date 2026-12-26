@@ -2,14 +2,14 @@
 title: "El Gouna’s neighbourhoods, explained"
 seo: "El Gouna neighbourhoods compared: marina, West Golf, Fanadir, Mangroovy"
 description: "Marina, Downtown, West Golf, Fanadir or Mangroovy? What each part of El Gouna is like and what it costs."
-answer: "Pick Abu Tig Marina if you want to walk to everything, Fanadir for quiet, dressed-up evenings, West Golf for space and gardens, Mangroovy if you kitesurf, and Downtown for the best value. Marina apartments cost roughly twice as much per square metre as Downtown."
+answer: "Pick Abu Tig Marina if you want to walk to everything, Fanadir for quiet, dressed-up evenings, West Golf for space and gardens, Mangroovy if you kitesurf, and Downtown for the best value. Marina apartments cost the most and Downtown the least."
 date: "2026-12-25"
 updated: "2026-12-26"
 areas: [el-gouna]
 image: el-gouna
 order: 5
 faqs:
-  - ["Which part of El Gouna is the cheapest?", "Of the areas we track, Downtown (Kafr El Gouna), at about $1,500 to $2,300 per square metre in the first quarter of 2026."]
+  - ["Which part of El Gouna is the cheapest?", "Of the areas we track, Downtown (Kafr El Gouna), by asking prices in the first quarter of 2026."]
   - ["Do I need a car in El Gouna?", "Not usually. Tuk-tuks, shuttle buses, boats and bicycles cover the town."]
   - ["Where should kitesurfers live?", "Near Mangroovy, where the lagoon and the kite schools are."]
 sources:
@@ -21,15 +21,15 @@ sources:
 
 ## At a glance
 
-| Area | What it is like | Asking price per m² |
+| Area | What it is like | Prices beside the others |
 |---|---|---|
-| Abu Tig Marina | Boats, boutiques and people-watching | $2,800 to 4,500 |
-| South Marina | A step back from the busiest quay | $2,400 to 3,800 |
-| West Golf | Villas and apartments around the course and lagoons | $1,900 to 2,800 |
-| Tawila and inner lagoons | Newer homes on calm water | $1,800 to 2,600 |
-| Downtown (Kafr El Gouna) | Everyday life, casual food, lower prices | $1,500 to 2,300 |
+| Abu Tig Marina | Boats, boutiques and people-watching | Highest |
+| South Marina | A step back from the busiest quay | High |
+| West Golf | Villas and apartments around the course and lagoons | Middle |
+| Tawila and inner lagoons | Newer homes on calm water | Middle |
+| Downtown (Kafr El Gouna) | Everyday life, casual food, lower prices | Lowest |
 
-These are typical asking prices for apartments in the first quarter of 2026. The [El Gouna price page](/el-gouna/prices/) has the source.
+The order follows asking prices for apartments in the first quarter of 2026. The [El Gouna price page](/el-gouna/prices/) shows what homes cost.
 
 ## Abu Tig Marina
 

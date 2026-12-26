@@ -9,7 +9,7 @@ export const site = {
   email: '',
   /** What a buyer pays Prospero, as a percentage of the price. */
   buyerFee: 1.5,
-  /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. */
+  /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. Shown only on the owners’ form, never where a buyer reads. */
   sellerFee: 2.5,
   /** Sample homes, always marked as samples and kept out of search. Set to false before launch, and only real homes are left. */
   samples: true,

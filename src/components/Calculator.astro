@@ -8,14 +8,11 @@ const { price = 20000000, id = 'calc' } = Astro.props;
 <form class="calc" data-calc data-fee={site.buyerFee}>
   <div class="calc-in">
     <label class="box" for={`${id}-price`}>{t('Home price (EGP)')}<input id={`${id}-price`} name="price" inputmode="numeric" value={price.toLocaleString('en-US')} /></label>
-    <label class="box" for={`${id}-size`}>{t('Size of the home')}
-      <select id={`${id}-size`} name="fee"><option value="500">{t('Up to 100 m²')}</option><option value="1000" selected={price <= 30000000}>{t('101 to 200 m²')}</option><option value="1500">{t('201 to 300 m²')}</option><option value="2000" selected={price > 30000000}>{t('Over 300 m²')}</option></select>
-    </label>
   </div>
   <div class="calc-out" aria-live="polite">
-    <p>{t('You pay on top of the price, about')}</p>
+    <p>{t('Buyer’s fee, {rate}%', { rate: site.buyerFee })}</p>
     <p class="big" data-total>{t('EGP 0')}</p>
     <ul data-lines></ul>
-    <p class="note">{t('An estimate, not legal advice. The developer may also charge a transfer fee, so ask before you agree the price.')}</p>
+    <p class="note">{t('An estimate. The developer may also charge a transfer fee, so ask before you agree the price.')}</p>
   </div>
 </form>
