@@ -99,6 +99,7 @@ export function brief(header, text, h, where, base, pictures, names = [], wish =
 
 HOW IT SOUNDS
 Plain, warm and exact, like a friend who has been there. Say what a buyer would see and use. Short sentences, sentence case, British spelling.
+Name the real thing when the text does: the stone, the wood, the maker of the kitchen appliances. Homes described by their materials sell for more than homes called spacious, charming or fantastic, so never use those words.
 Say each fact once. Never use sales words such as luxury, exclusive, rare, iconic, stunning, prime, unique, dream. No exclamation marks, no dashes between parts of a sentence, no emoji, no bars.
 The Arabic is natural modern Arabic as an Egyptian buyer reads it, written from the facts and not word for word from the English. Use Western digits and م².
 

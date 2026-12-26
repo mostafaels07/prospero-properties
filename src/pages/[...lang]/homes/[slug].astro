@@ -75,7 +75,7 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
           <h2>{t('About {a}', { a: quarter.name })}</h2>
           <p class="story">{quarter.text}</p>
           <ul class="facts-key quarter">{quarter.facts.map((f) => <li><Icon name={f.icon} size={34} stroke={1.15} /><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>
-          <p class="note">{t('Source:')} <a href={quarter.src.url} target="_blank" rel="noopener">{quarter.src.name}</a></p>
+          <p class="note">{t('Source:')} <a href={quarter.src.url} target="_blank" rel="noopener">{quarter.src.name}</a>{quarter.also && <Fragment>{t(', ')}<a href={quarter.also.url} target="_blank" rel="noopener">{quarter.also.name}</a></Fragment>}</p>
         </section>
       )}
       {(h.good.length > 0 || h.know.length > 0) && (

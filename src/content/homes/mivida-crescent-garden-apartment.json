@@ -1,0 +1,158 @@
+{
+  "sample": false,
+  "status": "available",
+  "ref": "PP-112",
+  "title": "Garden apartment, first row on Central Park",
+  "area": "mivida",
+  "neighbourhood": "The Crescent",
+  "type": "Apartment",
+  "purpose": "sale",
+  "price": null,
+  "bedrooms": 3,
+  "bathrooms": null,
+  "size": 234,
+  "garden": 110,
+  "view": "Park",
+  "floor": "Ground",
+  "finishing": "Fully finished",
+  "furnished": "Partly furnished",
+  "headline": "",
+  "description": "Polished marble runs from the living room to a wall of sliding glass doors, and your own 110 m² garden is on the other side. A tall hedge gives you privacy, and Mivida’s Central Park starts across the road. The kitchen has Bosch and Smeg appliances built in, the bedrooms have American oak floors, and the main bedroom has a large dressing room. The shops and restaurants of Downtown Boulevard and the Mivida Sports Club are steps away. This home is listed only with Prospero Properties.",
+  "good": [
+    "First row on Mivida’s 33-acre Central Park",
+    "A kitchen that comes complete, down to two fridges and the washing machine",
+    "5 minutes from AUC, with Repton Cairo inside Mivida"
+  ],
+  "know": [
+    "A road runs between the garden hedge and the park",
+    "The photos are from 2024 and 2025, with some building materials still in the garden"
+  ],
+  "features": [
+    "Bosch and Smeg appliances",
+    "Concealed central air conditioning",
+    "Marble living areas",
+    "American oak bedroom floors",
+    "Floor-to-ceiling wardrobes",
+    "Dressing room",
+    "Smart Grohe rain showers",
+    "Automatic security shutters",
+    "LG smart TVs",
+    "Sliding lattice door"
+  ],
+  "photos": [
+    {
+      "file": "mivida-crescent-garden-apartment/01-living-room-evening.jpg",
+      "room": "Living room and terrace in the evening",
+      "ar": "غرفة المعيشة والتراس في المساء"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/02-entrance.jpg",
+      "room": "Entrance to the building",
+      "ar": "مدخل المبنى"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/03-living-room-day.jpg",
+      "room": "Living room by day",
+      "ar": "غرفة المعيشة نهارًا"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/04-hedge-and-park.jpg",
+      "room": "The park through the garden hedge",
+      "ar": "السنترال بارك من خلال سياج الحديقة"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/05-garden.jpg",
+      "room": "Private garden and terrace",
+      "ar": "الحديقة الخاصة والتراس"
+    }
+  ],
+  "updated": "2026-12-26",
+  "featured": true,
+  "ar": {
+    "title": "شقة بحديقة في الصف الأول على السنترال بارك",
+    "description": "يمتد الرخام المصقول من غرفة المعيشة إلى واجهة من الأبواب الزجاجية المنزلقة، وخلفها حديقتك الخاصة بمساحة 110 م². يمنحك السياج النباتي العالي الخصوصية، ويبدأ السنترال بارك في ميفيدا على الجانب الآخر من الطريق. المطبخ مجهز بأجهزة بوش وسميج مدمجة، وأرضيات غرف النوم من خشب البلوط الأمريكي، ولغرفة النوم الرئيسية غرفة ملابس كبيرة. وعلى بعد خطوات محلات ومطاعم داون تاون بوليفارد ونادي ميفيدا الرياضي. هذه الشقة معروضة لدى بروسبيرو للعقارات فقط.",
+    "good": [
+      "الصف الأول على السنترال بارك في ميفيدا، ومساحته 33 فدانًا",
+      "مطبخ كامل بأجهزته، حتى الثلاجتين والغسالة",
+      "5 دقائق من الجامعة الأمريكية، ومدرسة ريبتون داخل ميفيدا"
+    ],
+    "know": [
+      "يفصل طريق بين سياج الحديقة والسنترال بارك",
+      "الصور من عامي 2024 و2025، وفيها بعض مواد البناء في الحديقة"
+    ],
+    "features": [
+      "أجهزة بوش وسميج",
+      "تكييف مركزي مخفي",
+      "رخام في مناطق المعيشة",
+      "أرضيات بلوط أمريكي في غرف النوم",
+      "خزائن ملابس حتى السقف",
+      "غرفة ملابس",
+      "دش مطري ذكي من جروهي",
+      "ستائر أمان أوتوماتيكية",
+      "شاشات LG ذكية",
+      "باب منزلق بنقش شبكي"
+    ]
+  },
+  "nearby": [
+    {
+      "name": "Apri",
+      "kind": "restaurant",
+      "where": "The Boulevard, by Gate 6 or 7",
+      "ar": "البوليفارد، من البوابة 6 أو 7"
+    },
+    {
+      "name": "JJ's",
+      "kind": "restaurant",
+      "where": "The Lake District, Gate 1",
+      "ar": "ليك ديستريكت، البوابة 1"
+    },
+    {
+      "name": "Bouchée",
+      "kind": "cafe",
+      "where": "The Boulevard",
+      "ar": "البوليفارد"
+    },
+    {
+      "name": "TBS",
+      "kind": "cafe",
+      "where": "Facing the Lake District",
+      "ar": "مقابل ليك ديستريكت"
+    },
+    {
+      "name": "Downtown Mivida",
+      "kind": "shop",
+      "where": "Inside Mivida",
+      "ar": "داخل ميفيدا"
+    },
+    {
+      "name": "Mivida Sports Club",
+      "kind": "activity",
+      "where": "Inside Mivida",
+      "ar": "داخل ميفيدا"
+    },
+    {
+      "name": "The Lake District",
+      "kind": "activity",
+      "where": "Gate 1 side",
+      "ar": "جهة البوابة 1"
+    },
+    {
+      "name": "Repton Cairo",
+      "kind": "school",
+      "where": "Inside Mivida",
+      "ar": "داخل ميفيدا"
+    },
+    {
+      "name": "Eterna Healthcare City",
+      "kind": "health",
+      "where": "Inside Mivida",
+      "ar": "داخل ميفيدا"
+    },
+    {
+      "name": "Golden Square monorail station",
+      "kind": "transport",
+      "where": "In front of Mivida",
+      "ar": "أمام ميفيدا"
+    }
+  ]
+}

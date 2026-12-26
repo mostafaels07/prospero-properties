@@ -27,7 +27,7 @@ export type Area = {
   suits: string[]; think: string[];
   prices?: { note: string; checked: string; src: Src; rows: PriceRow[]; extra?: { text: string; src: Src }[]; more?: Src[] };
   /** Parts of a town. A home that names one in `neighbourhood` shows its facts. */
-  neighbourhoods?: { name: string; text: string; facts: { icon: string; value: string; label: string }[]; src: Src }[];
+  neighbourhoods?: { name: string; text: string; facts: { icon: string; value: string; label: string }[]; src: Src; also?: Src }[];
   topics: Topic[]; faqs: [string, string][]; near: string[]; hubKinds?: string[];
 };
 
@@ -55,6 +55,8 @@ const eg: Src = { name: 'This is Egypt', url: 'https://thisis-egypt.com/guides/e
 const gr: Src = { name: 'Gouna Realty', url: 'https://gounarealty.com/guides/things-to-do-el-gouna' };
 const gv: Src = { name: 'Gouna Realty', url: 'https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada' };
 const ges: Src = { name: 'El Gouna, in Enterprise', url: 'https://enterpriseam.com/egypt/2026/12/23/from-holiday-homes-to-a-hometown/' };
+const ing: Src = { name: 'Invest-Gate, February 2017', url: 'https://invest-gate.me/news/emaar-to-launch-crescent-parkside-residences-in-new-cairo/' };
+const asg: Src = { name: 'ASGC', url: 'https://www.asgcgroup.com/projects/residential/crescent-egypt' };
 const shn: Src = { name: 'Nawy', url: 'https://www.nawy.com/compound/417-shedwan' };
 const mar: Src = { name: 'Nawy', url: 'https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp' };
 const bay: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/top-compounds-in-the-north-coast-for-your-summer-house/' };
@@ -117,8 +119,14 @@ export const areas: Area[] = [
       ['Who built Mivida?', 'Emaar Misr, the Egyptian arm of Emaar Properties, the developer of Burj Khalifa and Dubai Mall.'],
       ['Where is Mivida?', 'On Road 90 in the Fifth Settlement, New Cairo, beside the American University in Cairo.'],
       ['How much does a home in Mivida cost?', 'Asking prices in November 2026 ran from about EGP 12 million for an apartment to EGP 120 million for a large villa.'],
+      ['What is The Crescent in Mivida?', 'The Crescent is a group of 13 apartment buildings by Emaar Misr, set in a crescent along Mivida’s 33-acre Central Park. It was launched in 2017 as Crescent Parkside Residences, with homes of 205 to 244 m².'],
       ['Is Mivida good for families?', 'Yes. It has two international schools, a sports club, three clubhouses, a lake with open lawns and places to eat, all inside the gates.'],
     ],
+    neighbourhoods: [{
+      name: 'The Crescent', src: ing, also: asg,
+      text: 'Apartment buildings in a crescent along Mivida’s Central Park, close to Downtown Boulevard, the Lake District and the sports club. Emaar Misr launched it as Crescent Parkside Residences.',
+      facts: [{ icon: 'garden', value: '33 acres', label: 'Central Park' }, { icon: 'building', value: '13', label: 'Buildings' }, { icon: 'area', value: '205–244 m²', label: 'Homes at launch' }, { icon: 'key', value: '2017', label: 'Launched' }],
+    }],
     near: ['eastown', 'katameya-dunes', 'cairo-festival-city'],
   },
   {
