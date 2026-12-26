@@ -103,7 +103,7 @@ function finder(root) {
   const run = (e) => {
     if (!e || e.target.name === 'purpose') limits(max, form.elements.purpose.value);
     const v = Object.fromEntries(new FormData(form));
-    const n = homes.filter(([area, purpose, beds, price]) => purpose === v.purpose && (!v.area || area === v.area) && bedsFit(beds, v.beds) && (!v.max || (price && price <= +v.max))).length;
+    const n = homes.filter(([areas, purpose, beds, price]) => purpose === v.purpose && (!v.area || areas.includes(v.area)) && bedsFit(beds, v.beds) && (!v.max || (price && price <= +v.max))).length;
     found.textContent = n ? say('Show {n} home|Show {n} homes', { n }) : say('No match yet, see all');
     form.dataset.none = n ? '' : '1';
   };
@@ -126,7 +126,7 @@ function filters(root) {
     let shown = 0;
     for (const c of cards) {
       const d = c.dataset;
-      const ok = (!v.area || d.area === v.area) && (!v.purpose || d.purpose === v.purpose) && (!v.type || d.type === v.type) && bedsFit(+d.beds, v.beds) && (!v.max || (+d.price && +d.price <= +v.max));
+      const ok = (!v.area || d.area.split(' ').includes(v.area)) && (!v.purpose || d.purpose === v.purpose) && (!v.type || d.type === v.type) && bedsFit(+d.beds, v.beds) && (!v.max || (+d.price && +d.price <= +v.max));
       c.hidden = !ok; shown += ok;
     }
     const by = { new: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated), low: (a, b) => (+a.dataset.price || Infinity) - (+b.dataset.price || Infinity), high: (a, b) => b.dataset.price - a.dataset.price, big: (a, b) => b.dataset.size - a.dataset.size }[v.sort];
@@ -234,7 +234,7 @@ function showPhoto(dlg) {
   $('[data-viewer-label]', dlg).textContent = [say('{i} of {n}', { i: i + 1, n: figs.length }), figs[i].dataset.room].filter(Boolean).join(say(', '));
   $('[data-viewer-prev]', dlg).disabled = i === 0; $('[data-viewer-next]', dlg).disabled = i === figs.length - 1;
 }
-function move(dlg, by) { const t = $('.viewer-track', dlg); t.focus({ preventScroll: true }); t.scrollTo({ left: way() * (photoAt(dlg) + by) * t.clientWidth, behavior }); }
+function move(dlg, by) { const t = $('.viewer-track', dlg); t.focus({ preventScroll: true }); $$('figure', dlg)[photoAt(dlg) + by]?.scrollIntoView({ behavior, inline: 'start', block: 'nearest' }); }
 
 /* ---------- Clicks ---------- */
 document.addEventListener('click', async (e) => {

@@ -2,7 +2,7 @@
 /** The search on the home page. It counts the matching homes while people choose, and opens /homes/ with the same choices. */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { areaLabel, areaPhoto, type Home } from '../lib/data';
+import { areaLabel, areaPhoto, homeAreas, type Home } from '../lib/data';
 import { bedSteps, priceSteps } from '../lib/util';
 import house from '../assets/house.jpg';
 import { langOf, to, translator } from '../i18n';
@@ -11,7 +11,7 @@ interface Props { homes: Home[]; places: { slug: string }[] }
 const { homes, places } = Astro.props;
 const prices = priceSteps(lang);
 const open = homes.filter((h) => h.status === 'available');
-const data = open.map((h) => [h.area, h.purpose, h.bedrooms, h.price ?? 0]);
+const data = open.map((h) => [homeAreas(h), h.purpose, h.bedrooms, h.price ?? 0]);
 const windows = [{ slug: '', name: t('All places'), src: house }, ...places.map(({ slug }) => ({ slug, name: areaLabel(slug, lang), src: areaPhoto(slug) }))];
 ---
 <form class="finder" action="/homes/" method="get" data-finder data-homes={JSON.stringify(data)}>

@@ -11,6 +11,8 @@ export const site = {
   buyerFee: 1.5,
   /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. */
   sellerFee: 2.5,
+  /** Sample homes, always marked as samples and kept out of search. Set to false before launch, and only real homes are left. */
+  samples: true,
   repo: 'mostafaels07/prospero-properties',
   description: 'Prospero Properties helps you find the right home in New Cairo, El Gouna and the North Coast, with honest local guides to every place we work.',
 };

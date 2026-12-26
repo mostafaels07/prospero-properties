@@ -8,13 +8,13 @@ Open `/admin/` on the live site to add or edit homes, places and news from a pho
 
 - The first photo of a home is its cover and its WhatsApp picture.
 - Built area, land, garden, terrace, pool, bedrooms, bathrooms and parking show as icons. Leave a field empty and its icon is left out.
-- Sample homes disappear by themselves as soon as one real home is published.
+- Sample homes stay on the site, marked as samples and after the real ones, while `samples` is `true` in `src/data/site.ts`. Set it to `false` before launch.
 - Sample homes, `/admin/` and the embed are never shown to search engines.
 
 ## Settings
 
 - `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address, the buyer’s fee (1.5%) and the seller’s fee (2.5%).
-- `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
+- `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say. `part` names the wider place around it: homes in Jefaira are also listed under the North Coast.
 - `src/content/journal/*.md`: articles. Their Arabic is in `src/content/journal-ar/`, under the same file names.
 
 ## Two languages
@@ -36,6 +36,7 @@ English is at `/` and Arabic at `/ar/`, with the same addresses after that. Ever
 - Icons are thin lines on one grid, in `src/lib/icons.ts`. Facts go in icons, numbers and short lists, not in sentences.
 - Owners are asked to list their home on the first screen, in the bar at the top of every page, in the list of homes and at `/sell/`, which writes the WhatsApp message for them.
 - `public/light/` holds one house in 18 lights from dawn to night, tall (`p`), wide (`l`) and sky only (`s`). `src/scripts/light.js` picks the one that matches the sun in Cairo now, and keeps the last light of sunset through the night.
+- A place whose pictures are photographs has `photos` in `src/data/areas.ts`, with the photographer and licence where one is needed. Without it, the page says that its pictures are illustrations.
 - Each place has three pictures in `src/assets/areas/`: `mivida.jpg` (tall, with clear sky at the top for the title), `mivida-wide.jpg` and `mivida-late.jpg`. Keep the names and shapes when real photos replace them.
 
 ## Work on it

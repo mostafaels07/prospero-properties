@@ -8,9 +8,10 @@ import Faq from '../../../components/Faq.astro';
 import NewsItem from '../../../components/NewsItem.astro';
 import PlaceItem from '../../../components/PlaceItem.astro';
 import HomeCard from '../../../components/HomeCard.astro';
+import Credit from '../../../components/Credit.astro';
 import CoastTable from '../../../components/CoastTable.astro';
 import AreaCover from '../../../components/AreaCover.astro';
-import { areaBySlug, areaPhoto, areasIn, getHomes, getJournal, getNews, getPlaces, topicPlaces } from '../../../lib/data';
+import { areaBySlug, areaPhoto, areasIn, getHomes, getJournal, getNews, getPlaces, isIn, topicPlaces } from '../../../lib/data';
 import { areaPlace, article, eventItem, faqPage } from '../../../lib/schema';
 import { longDate, openHours } from '../../../lib/util';
 import { hello } from '../../../lib/whatsapp';
@@ -21,7 +22,7 @@ export const getStaticPaths = () => both(areasIn('en').map((a) => ({ params: { a
 const a = areaBySlug(Astro.params.area!, lang);
 const places = await getPlaces(a.slug, lang);
 const news = await getNews(a.slug, lang);
-const homes = (await getHomes(lang)).filter((h) => h.area === a.slug);
+const homes = (await getHomes(lang)).filter((h) => isIn(h, a.slug));
 const reads = (await getJournal(lang)).filter((j) => j.data.areas.includes(a.slug as any));
 const picks = a.topics.filter((x) => x.kinds).map((topic) => ({ topic, all: topicPlaces(topic, places) })).filter((x) => x.all.length);
 const listed = new Set(a.topics.flatMap((x) => x.kinds ?? []));
@@ -75,7 +76,7 @@ const schema = [areaPlace(a, lang), article({ lang, headline: a.h1, description:
 
   {news.length > 0 && <section class="band"><div class="wrap"><div class="head-row"><h2>{t('New in {a}', { a: a.name })}</h2><a class="more" href="/whats-new/">{t('All local news')}</a></div><ul class="news-list">{news.slice(0, 6).map((n) => <NewsItem item={n} showArea={false} />)}</ul></div></section>}
 
-  <figure class="pause"><Image src={areaPhoto(a.slug, 'late')} alt={t('{a} late in the day, illustration', { a: a.name })} widths={[828, 1200, 1620]} sizes="(max-width: 700px) 150vw, 100vw" /></figure>
+  <figure class="pause"><Image src={areaPhoto(a.slug, 'late')} alt={t(a.photos ? '{a} late in the day' : '{a} late in the day, illustration', { a: a.name })} widths={[828, 1200, 1620]} sizes="(max-width: 700px) 150vw, 100vw" /></figure>
 
   {a.prices && (
     <section class="band"><div class="wrap split">
@@ -101,7 +102,7 @@ const schema = [areaPlace(a, lang), article({ lang, headline: a.h1, description:
         {reads.map((j) => <li><a href={`/journal/${j.id}/`}><h3>{j.data.title}</h3><p>{j.data.description}</p></a></li>)}
         {a.near.map((s) => areaBySlug(s, lang)).map((n) => <li><a href={`/${n.slug}/`}><h3>{t('{a} guide', { a: n.name })}</h3><p>{n.card}</p></a></li>)}
       </ul>
-      <p class="note">{t('Places checked {d} from published sources. Main sources:', { d: longDate(checked, lang) })} {sources.map((s, i) => <>{i > 0 && t(', ')}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}. <Fragment set:html={t('<a href="/how-we-check/">How we check our guides</a>. Seen a mistake? <a href="{url}" target="_blank" rel="noopener">Tell us on WhatsApp</a>. The pictures are illustrations.', { url: hello(lang, 'I’d like to suggest a change to the {a} guide:', { a: a.name }) })} /></p>
+      <p class="note">{t('Places checked {d} from published sources. Main sources:', { d: longDate(checked, lang) })} {sources.map((s, i) => <>{i > 0 && t(', ')}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}. <Fragment set:html={t('<a href="/how-we-check/">How we check our guides</a>. Seen a mistake? <a href="{url}" target="_blank" rel="noopener">Tell us on WhatsApp</a>.', { url: hello(lang, 'I’d like to suggest a change to the {a} guide:', { a: a.name }) })} /> <Credit area={a} /></p>
     </div>
   </section>
 </Base>

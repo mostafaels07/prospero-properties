@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { areas as english, coast, type Area, type Topic } from '../data/areas';
+import { site } from '../data/site';
 import { ifKnown, nameIn, to, translator, type Lang } from '../i18n';
 
 export type Home = CollectionEntry<'homes'>['data'] & { slug: string; url: string };
@@ -34,6 +35,9 @@ export const areaBySlug = (slug: string, lang: Lang = 'en') => areasIn(lang).fin
 export const areaName = (slug: string, lang: Lang = 'en') => areaBySlug(slug, lang).name;
 /** The name for menus, cards and choices: "The Westin, Katameya Dunes" where a place has two names. */
 export const areaLabel = (slug: string, lang: Lang = 'en') => areaBySlug(slug, lang).label ?? areaName(slug, lang);
+/** The places a home belongs to: its own, and the wider one around it. */
+export const homeAreas = (h: { area: string }) => [h.area, areaBySlug(h.area).part].filter((s): s is string => !!s);
+export const isIn = (h: { area: string }, slug: string) => homeAreas(h).includes(slug);
 export const coastIn = (lang: Lang) => (lang === 'ar' ? translated(coast) : coast);
 
 const rank = { available: 0, reserved: 1, sold: 2, hidden: 3 };
@@ -53,9 +57,9 @@ function homeIn(lang: Lang, h: Home): Home {
 export async function getHomes(lang: Lang = 'en'): Promise<Home[]> {
   const all = (await getCollection('homes')).filter((h) => h.data.status !== 'hidden');
   const real = all.filter((h) => !h.data.sample);
-  // Samples disappear by themselves as soon as one real home is on the site.
-  return (real.length ? real : all).map((h) => ({ ...h.data, slug: h.id, url: `/homes/${h.id}/` }))
-    .sort((a, b) => rank[a.status] - rank[b.status] || Number(b.featured) - Number(a.featured) || b.updated.localeCompare(a.updated) || a.ref.localeCompare(b.ref))
+  /* Real homes always come before samples. */
+  return (real.length && !site.samples ? real : all).map((h) => ({ ...h.data, slug: h.id, url: `/homes/${h.id}/` }))
+    .sort((a, b) => Number(a.sample) - Number(b.sample) || rank[a.status] - rank[b.status] || Number(b.featured) - Number(a.featured) || b.updated.localeCompare(a.updated) || a.ref.localeCompare(b.ref))
     .map((h) => homeIn(lang, h));
 }
 export async function getPlaces(area?: string, lang: Lang = 'en'): Promise<Place[]> {

@@ -1,0 +1,86 @@
+{
+  "sample": false,
+  "status": "available",
+  "ref": "PP-110",
+  "title": "Standalone villa with sea views",
+  "area": "jefaira",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": null,
+  "bedrooms": 5,
+  "bathrooms": 5,
+  "size": 247,
+  "land": 516,
+  "view": "Sea",
+  "finishing": "Core and shell",
+  "headline": "",
+  "description": "White walls, wide arches and a pale blue front door, with the sea in view from the ground floor and the upper terrace. The outside is built and the inside is left for you, so you choose every floor, kitchen and bathroom. A 516 m² plot leaves room for a pool, a terrace and a garden.",
+  "good": [
+    "Sea views from two levels",
+    "A large plot for a 247 m² house",
+    "Every finish is your own choice"
+  ],
+  "know": [
+    "Core and shell: the inside still needs finishing, so add that to your budget",
+    "The photos were taken in August 2025, while building was still going on nearby"
+  ],
+  "features": [
+    "Sea view",
+    "Upper terrace",
+    "Arched ground-floor terrace",
+    "Room for a pool and garden"
+  ],
+  "photos": [
+    {
+      "file": "jefaira-sea-view-villa/01-beach.jpg",
+      "room": "The beach at Jefaira"
+    },
+    {
+      "file": "jefaira-sea-view-villa/02-view-from-upper-terrace.jpg",
+      "room": "View from the upper terrace"
+    },
+    {
+      "file": "jefaira-sea-view-villa/03-palms.jpg",
+      "room": "The way to the beach"
+    },
+    {
+      "file": "jefaira-sea-view-villa/04-arches.jpg",
+      "room": "The sea through the arches"
+    },
+    {
+      "file": "jefaira-sea-view-villa/05-avenue.jpg",
+      "room": "The avenue down to the sea"
+    },
+    {
+      "file": "jefaira-sea-view-villa/06-view-from-the-ground.jpg",
+      "room": "View from the ground floor"
+    },
+    {
+      "file": "jefaira-sea-view-villa/07-upper-terrace.jpg",
+      "room": "Upper terrace"
+    },
+    {
+      "file": "jefaira-sea-view-villa/08-front-door.jpg",
+      "room": "Front door"
+    },
+    {
+      "file": "jefaira-sea-view-villa/09-street.jpg",
+      "room": "The street"
+    }
+  ],
+  "updated": "2026-12-26",
+  "featured": true,
+  "ar": {
+    "title": "فيلا مستقلة بإطلالة على البحر",
+    "description": "جدران بيضاء وأقواس واسعة وباب أزرق فاتح، والبحر يظهر من الدور الأرضي ومن التراس العلوي. البناء من الخارج قائم، والداخل متروك لك لتختار الأرضيات والمطبخ والحمامات كما تحب. وتترك الأرض، ومساحتها 516 م²، مكانًا لحمام سباحة وتراس وحديقة.",
+    "good": [
+      "إطلالة على البحر من مستويين",
+      "أرض واسعة لبيت مساحته 247 م²",
+      "كل التشطيبات من اختيارك"
+    ],
+    "know": [
+      "الفيلا بدون تشطيب داخلي، فأضف تكلفته إلى ميزانيتك",
+      "التُقطت الصور في أغسطس 2025، وكان البناء مستمرًا في الجوار"
+    ]
+  }
+}

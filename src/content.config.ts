@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const area = z.enum(['mivida', 'cairo-festival-city', 'el-gouna', 'villette', 'eastown', 'katameya-dunes', 'north-coast']);
+const area = z.enum(['mivida', 'cairo-festival-city', 'el-gouna', 'villette', 'eastown', 'katameya-dunes', 'north-coast', 'jefaira']);
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const source = z.object({ name: z.string(), url: z.url() });
 const json = (name: string) => glob({ pattern: '*.json', base: `./src/content/${name}` });

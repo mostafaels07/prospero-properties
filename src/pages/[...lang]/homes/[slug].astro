@@ -5,7 +5,7 @@ import Icon from '../../../components/Icon.astro';
 import Facts from '../../../components/Facts.astro';
 import HomeCard from '../../../components/HomeCard.astro';
 import Calculator from '../../../components/Calculator.astro';
-import { areaBySlug, areaLabel, getHomes, getPlaces, photo, placeUrl } from '../../../lib/data';
+import { areaBySlug, areaLabel, getHomes, getPlaces, homeAreas, isIn, photo, placeUrl } from '../../../lib/data';
 import { baths, beds, longDate, m2, mapsUrl, openHours, outside, poolText, priceText, statusText, words } from '../../../lib/util';
 import { hello, homeMessage, intents, waLink } from '../../../lib/whatsapp';
 import { homeListing } from '../../../lib/schema';
@@ -18,15 +18,16 @@ export async function getStaticPaths() {
   return both(homes.map((h) => ({ params: { slug: h.slug } })));
 }
 const homes = await getHomes(lang), h = homes.find((x) => x.slug === Astro.params.slug)!;
-const others = homes.filter((o) => o.slug !== h.slug && o.status === 'available');
+/* A real home is never followed by samples. */
+const others = homes.filter((o) => o.slug !== h.slug && o.status === 'available' && (h.sample || !o.sample));
 const area = areaBySlug(h.area, lang), original = areaBySlug(h.area);
 const og = picture(lang, `/og/homes/${h.slug}.jpg`);
-/* A small compound borrows a few places from its nearest neighbour. */
+/* A small compound borrows a few places from its nearest neighbour in the same town. */
 const own = await getPlaces(h.area, lang);
-const places = own.length < 5 ? [...own, ...(await getPlaces(area.near[0], lang))] : own;
+const places = own.length < 5 && areaBySlug(area.near[0]).region === original.region ? [...own, ...(await getPlaces(area.near[0], lang))] : own;
 const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
-const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1)];
-const similar = others.map((o) => ({ o, s: (o.area === h.area ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
+const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1), ...pick('health', 1)].slice(0, 6);
+const similar = others.map((o) => ({ o, s: (homeAreas(o).some((s) => isIn(h, s)) ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
 const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file), width: Math.min(1800, photo(p.file).width), format: 'webp' })));
 const spec = joined([beds(h.bedrooms, lang), baths(h.bathrooms, lang), m2(h.size, lang), outside(h, lang), poolText(h, lang).toLowerCase()].filter(Boolean), lang);
 const intro = `${spec}. ${priceText(h, lang)}`;

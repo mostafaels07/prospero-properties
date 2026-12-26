@@ -11,6 +11,10 @@ export type Area = {
   slug: string; name: string; ar: string; region: string; lat: number; lng: number; developer: string;
   /** A longer name for menus and cards, when people know the place by something else too. */
   label?: string;
+  /** The wider place it lies in, by slug. Its homes are listed there too. */
+  part?: string;
+  /** Set when the three pictures are photographs, not illustrations, with the credit their licence asks for. */
+  photos?: { by?: string; licence?: string; url?: string };
   /** The position is close enough for sunset times but has no published source, so search engines are not told it. */
   roughly?: boolean;
   title: string; description: string; h1: string; answer: string; alt: string; card: string;
@@ -46,6 +50,10 @@ const gr: Src = { name: 'Gouna Realty', url: 'https://gounarealty.com/guides/thi
 const gv: Src = { name: 'Gouna Realty', url: 'https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada' };
 const mar: Src = { name: 'Nawy', url: 'https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp' };
 const bay: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/top-compounds-in-the-north-coast-for-your-summer-house/' };
+const jna: Src = { name: 'Nawy', url: 'https://www.nawy.com/compound/165-jefaira' };
+const jpf: Src = { name: 'Property Finder', url: 'https://www.propertyfinder.eg/en/new-projects/inertia/jefaira-by-inertia' };
+const jdn: Src = { name: 'Daily News Egypt', url: 'https://www.dailynewsegypt.com/2024/09/02/inertia-egypt-to-deliver-500-units-in-2024/' };
+const jre: Src = { name: 'Realestate.eg', url: 'https://realestate.eg/en/186-vacation-in-north-coast-jefaira-resort-compound' };
 const bnc: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/north-coast-egypt/' };
 
 export const areas: Area[] = [
@@ -339,12 +347,48 @@ export const areas: Area[] = [
       ['How far is Marassi from Cairo?', 'About two to three hours by car, depending on where you start and the traffic. It is at kilometre 125 on the Alexandria–Marsa Matrouh road.'],
       ['Which compound is best for families?', 'Marassi has the widest choice, with a water park, golf, a marina and several beaches.'],
     ],
-    near: ['el-gouna', 'cairo-festival-city'],
+    near: ['jefaira', 'el-gouna'],
+  },
+  {
+    slug: 'jefaira', name: 'Jefaira', ar: 'جيفيرا', region: 'Ras El Hekma, North Coast', part: 'north-coast', lat: 31.1, lng: 28.0, roughly: true, developer: 'Inertia', photos: {},
+    title: 'Jefaira, North Coast: beaches, prices, homes and how to get there',
+    description: 'A guide to Jefaira by Inertia in Ras El Hekma, on Egypt’s North Coast: the beach, what is open now, home prices and how far it is from Cairo.',
+    h1: 'Jefaira, Ras El Hekma',
+    answer: 'Jefaira is a seaside town that Inertia is building on Ras El Hekma Bay, on Egypt’s North Coast. The plan covers 5.5 million m² and 3.6 km of beach. Homes have been handed over since 2024 and the beach is open, while other parts are still being built.',
+    alt: 'The beach at Jefaira, with clear sea and a straw umbrella',
+    card: 'A new white town on 3.6 km of beach.',
+    facts: [
+      { label: 'Size', value: '5.5 million m²', src: jna }, { label: 'Beach', value: '3.6 km', src: jna }, { label: 'On the coast road', value: 'Km 200', src: jpf },
+      { label: 'From Cairo', value: 'About 300 km', src: jna }, { label: 'El Alamein airport', value: 'About 30 min', src: jna }, { label: 'Beach opened', value: 'Summer 2024', src: jdn },
+    ],
+    why: [
+      { head: 'Five beaches', text: 'Park Beach, Marina, Terrace Beach, Central Beach and Cove Beach share 3.6 km of coast.' },
+      { head: 'White walls, blue doors', text: 'The houses near the sea have thick white walls, curved steps, arches and pale blue front doors.' },
+      { head: 'Planned for all year', text: 'Inertia wants a town that stays open after summer, with a central park of 140,000 m², a school, medical centres and a convention centre.' },
+    ],
+    suits: ['Families who spend whole summers at the sea', 'Buyers who want a new house close to the beach', 'People who like to finish a home their own way'],
+    think: ['Building is still going on, so visit before you choose a street', 'Much of the town centre is planned, not open yet. Ask what is running today', 'Cairo is about 300 km away, so it suits long stays better than day trips'],
+    prices: {
+      note: 'Starting prices from listings.', checked: 'first half of 2026', src: jre,
+      rows: [{ type: 'Studio', size: '35–40 m²', price: 'From EGP 8.3M' }, { type: 'Chalet', size: '55–203 m²', price: 'From EGP 8.3M' }, { type: 'Apartment', size: '105 m²', price: 'From EGP 14.5M' }, { type: 'Twin house', size: '166–251 m²', price: 'From EGP 23.0M' }, { type: 'Villa', size: '427–510 m²', price: 'From EGP 66.2M' }],
+      extra: [{ text: 'A three-bedroom villa of 149 m² on 169 m² of land, due in 2029, was listed at EGP 15.0 million in December 2026.', src: { name: 'Bayut Egypt', url: 'https://www.bayut.eg/en/property/details-502406375.html' } }],
+    },
+    topics: [
+      { hold: true, slug: 'prices', label: 'Prices', h1: 'Jefaira home prices', title: 'Jefaira prices 2026: chalets, apartments, twin houses and villas', description: 'What homes cost in Jefaira, Ras El Hekma: studios, chalets, apartments, twin houses and villas, with size, source and date.', intro: 'Chalets in Jefaira started from about EGP 8.3 million in the first half of 2026, and large villas from about EGP 66 million.' },
+    ],
+    faqs: [
+      ['Where is Jefaira?', 'On Ras El Hekma Bay, at about kilometre 200 of the Alexandria–Marsa Matrouh road. It is about 300 km from Cairo and about 30 minutes from El Alamein airport.'],
+      ['Is Jefaira finished?', 'No. Inertia began handing over homes in 2024 and opened the beach that summer, but building continues in other parts.'],
+      ['How long is the beach?', 'About 3.6 km, planned as five beaches.'],
+      ['Who is building Jefaira?', 'Inertia, an Egyptian developer founded in 2007. The master plan is by the architects 10 Design.'],
+      ['How much does a villa in Jefaira cost?', 'Villas of 427 to 510 m² started from about EGP 66 million in the first half of 2026. A smaller villa, due in 2029, was listed at about EGP 15 million.'],
+    ],
+    near: ['north-coast', 'el-gouna'],
   },
 ];
 export const areaBySlug = (s: string) => areas.find((a) => a.slug === s)!;
 
-/** North Coast compounds, east to west. Kilometre marks as published by Bayut Egypt and Nawy. */
+/** North Coast compounds, east to west. Kilometre marks as published by Bayut Egypt, Nawy and Property Finder. */
 export const coast = [
   { name: 'Marassi', dev: 'Emaar Misr', where: 'Sidi Abdel Rahman', km: 125, size: '1,544 acres', known: 'Marina, golf course, hotels and several beaches' },
   { name: 'Amwaj', dev: 'Al Ahly Sabbour', where: 'Sidi Abdel Rahman', km: 136, size: 'Size not published', known: '1.5 km of beachfront and an active summer community' },
@@ -352,8 +396,9 @@ export const coast = [
   { name: 'Salt', dev: 'Tatweer Misr', where: 'Ras El Hekma', km: 185, size: '294 acres', known: 'Lagoons, restaurants and a clubhouse' },
   { name: 'June', dev: 'SODIC', where: 'Ras El Hekma', km: 193, size: 'Size not published', known: 'Club S clubhouse, pools and wellness' },
   { name: 'Solare', dev: 'Misr Italia Properties', where: 'Ras El Hekma', km: 199, size: '386 acres', known: 'Boutique hotels, shops and 18 pools' },
+  { name: 'Jefaira', dev: 'Inertia', where: 'Ras El Hekma', km: 200, size: '5.5 million m²', known: 'Five beaches along 3.6 km of coast' },
   { name: 'Mountain View', dev: 'Mountain View', where: 'Ras El Hekma', km: 200, size: 'Size not published', known: 'Beachfront hotel, clubhouse and a ladies’ beach' },
   { name: 'Silversands', dev: 'Ora Developers', where: 'Sidi Heneish', km: 247, size: '506 acres', known: 'Open-air cinema, sports, spa and clinics' },
   { name: 'Almaza Bay', dev: 'Travco Properties', where: 'Near Marsa Matrouh', km: 250, size: '6.5 million m²', known: 'A sheltered bay and some of the coast’s best dining' },
 ];
-export const coastSrc: Src[] = [bay, mar];
+export const coastSrc: Src[] = [bay, mar, jpf];

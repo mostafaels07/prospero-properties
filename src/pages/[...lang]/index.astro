@@ -16,7 +16,7 @@ const lang = langOf(Astro.url), t = translator(lang);
 const homes = await getHomes(lang);
 const news = await getNews(undefined, lang);
 const journal = await getJournal(lang);
-const order = ['mivida', 'cairo-festival-city', 'el-gouna', 'north-coast', 'katameya-dunes', 'eastown', 'villette'].map((s) => areaBySlug(s, lang));
+const order = ['mivida', 'cairo-festival-city', 'el-gouna', 'north-coast', 'jefaira', 'katameya-dunes', 'eastown', 'villette'].map((s) => areaBySlug(s, lang));
 const [lead, ...rest] = order;
 const shown = homes.filter((h) => h.featured).slice(0, 4);
 ---

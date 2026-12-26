@@ -10,5 +10,17 @@
  "Living room": "غرفة المعيشة", "Kitchen": "المطبخ", "Dining room": "السفرة", "Main bedroom": "غرفة النوم الرئيسية", "Bedroom": "غرفة نوم", "Bathroom": "الحمام", "Terrace": "التراس", "Roof terrace": "الروف", "View": "الإطلالة", "Front of the house": "واجهة المنزل", "Entrance": "المدخل", "Office": "المكتب", "Parking": "الجراج", "Building": "المبنى", "Evening": "المساء",
  "Balconies": "البلكونات", "The green walk": "الممشى الأخضر", "Evening on the lagoon": "المساء على البحيرة", "Pool terrace": "تراس حمام السباحة", "Evening from the lake": "المساء من البحيرة", "Evening on the lake": "المساء على البحيرة", "Terrace and pool": "التراس وحمام السباحة", "Sunset from the terrace": "الغروب من التراس",
  "Balcony": "بلكونة", "Lake front": "على البحيرة", "Lagoon front": "على البحيرة مباشرة", "Golf front": "على ملعب الجولف", "Corner plot": "ناصية", "Fitted kitchen": "مطبخ مجهز", "Central air conditioning": "تكييف مركزي", "Air conditioning": "تكييف", "Staff room": "غرفة للعاملين", "Maid’s room": "غرفة مربية", "Storage": "غرفة تخزين", "Lift": "أسانسير", "Covered parking": "جراج مغطى", "Underground parking": "جراج تحت الأرض", "Security": "أمن", "Solar panels": "ألواح شمسية", "Smart home": "منزل ذكي", "Pets welcome": "يسمح بالحيوانات الأليفة",
- "Private jetty": "مرسى خاص", "Pergola": "برجولا", "Infinity pool": "حمام سباحة ممتد", "Outdoor kitchen": "مطبخ خارجي", "Shaded terrace": "تراس مظلل"
+ "Private jetty": "مرسى خاص", "Pergola": "برجولا", "Infinity pool": "حمام سباحة ممتد", "Outdoor kitchen": "مطبخ خارجي", "Shaded terrace": "تراس مظلل",
+ "The beach at Jefaira": "شاطئ جيفيرا",
+ "View from the upper terrace": "الإطلالة من التراس العلوي",
+ "The way to the beach": "الطريق إلى الشاطئ",
+ "The sea through the arches": "البحر من خلال الأقواس",
+ "The avenue down to the sea": "الطريق النازل إلى البحر",
+ "View from the ground floor": "الإطلالة من الدور الأرضي",
+ "Upper terrace": "تراس علوي",
+ "Front door": "الباب الأمامي",
+ "The street": "الشارع",
+ "Sea view": "إطلالة على البحر",
+ "Arched ground-floor terrace": "تراس أرضي بأقواس",
+ "Room for a pool and garden": "مساحة لحمام سباحة وحديقة"
 }

@@ -19,7 +19,7 @@ const n = (await getPlaces()).length;
     <h2>{t('Nobody pays to be listed')}</h2>
     <p>{t('Places are not charged for an entry, a “best” label or a badge. If that ever changes, paid entries will be marked.')}</p>
     <h2>{t('Pictures')}</h2>
-    <p>{t('The area pictures are illustrations inspired by each place, not photographs of it.')}</p>
+    <p>{t('Where we have no photograph of an area yet, its picture is an illustration inspired by the place.')}</p>
     <h2>{t('Corrections')}</h2>
     <p set:html={t('Hours change, kitchens close and chefs move. <a href="{url}" target="_blank" rel="noopener">Tell us on WhatsApp</a> and we will check it again.', { url: hello(lang, 'I’d like to correct something in your guide:') })} />
   </div>

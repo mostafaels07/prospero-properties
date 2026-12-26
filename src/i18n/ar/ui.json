@@ -30,7 +30,7 @@
   "For restaurants and venues": "للمطاعم والأماكن",
   "Press and logo": "الصحافة والشعار",
   "Privacy": "الخصوصية",
-  "Pictures of places are illustrations.": "صور الأماكن رسوم توضيحية.",
+  "Some pictures of places are illustrations.": "بعض صور الأماكن رسوم توضيحية.",
   "{a} guide": "دليل {a}",
 
   "Prospero Properties helps you find the right home in New Cairo, El Gouna and the North Coast, with honest local guides to every place we work.": "تساعدك بروسبيرو للعقارات على إيجاد البيت المناسب في القاهرة الجديدة والجونة والساحل الشمالي، مع أدلة محلية صادقة لكل مكان نعمل فيه.",
@@ -134,7 +134,7 @@
 
   "Homes for sale and rent in New Cairo, El Gouna and the North Coast": "وحدات للبيع والإيجار في القاهرة الجديدة والجونة والساحل",
   "Villas, townhouses, apartments and seaside homes in Mivida, Katameya Dunes, Eastown, Villette, El Gouna and the North Coast, with clear prices.": "فيلات وتاون هاوس وشقق وبيوت على البحر في ميفيدا وقطامية ديونز وإيستاون وفيليت والجونة والساحل الشمالي، بأسعار واضحة.",
-  "These are sample homes with illustrated pictures, shown until the first real listings go live.": "هذه وحدات نموذجية بصور مرسومة، نعرضها إلى أن تنزل أول وحدات حقيقية.",
+  "Homes marked “sample” are examples with illustrated pictures.": "الوحدات المكتوب عليها «نموذج» أمثلة بصور توضيحية.",
   "Buy or rent": "شراء أم إيجار",
   "Both": "الكل",
   "Place": "المكان",
@@ -210,7 +210,6 @@
   "Homes for sale and rent in {a}": "وحدات للبيع والإيجار في {a}",
   "{what} in {a}, {region}, with clear prices, honest notes and a full local guide.": "{what} في {a}، {region}، بأسعار واضحة وملاحظات صادقة ودليل محلي كامل عن المكان.",
   "See prices in detail": "شاهد الأسعار بالتفصيل",
-  "Sample homes with illustrated pictures, shown until the first real listings go live.": "وحدات نموذجية بصور مرسومة، نعرضها إلى أن تنزل أول وحدات حقيقية.",
   "Sample homes with illustrated pictures.": "وحدات نموذجية بصور مرسومة.",
   "Looking for something else in {a}?": "تبحث عن شيء آخر في {a}؟",
   "Tell us the size, budget and what matters most to you.": "قل لنا المساحة والميزانية وأهم ما تريده.",
@@ -240,7 +239,7 @@
   "Questions people ask": "أسئلة شائعة",
   "Keep reading": "اقرأ أيضًا",
   "Places checked {d} from published sources. Main sources:": "راجعنا الأماكن في {d} من مصادر منشورة. أهم المصادر:",
-  "<a href=\"/how-we-check/\">How we check our guides</a>. Seen a mistake? <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Tell us on WhatsApp</a>. The pictures are illustrations.": "<a href=\"/how-we-check/\">كيف نراجع أدلتنا</a>. وجدت خطأ؟ <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">أخبرنا على واتساب</a>. الصور رسوم توضيحية.",
+  "<a href=\"/how-we-check/\">How we check our guides</a>. Seen a mistake? <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Tell us on WhatsApp</a>.": "<a href=\"/how-we-check/\">كيف نراجع أدلتنا</a>. وجدت خطأ؟ <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">أخبرنا على واتساب</a>.",
 
   "Restaurant": "مطعم",
   "Cafe": "كافيه",
@@ -466,7 +465,7 @@
   "Nobody pays to be listed": "لا أحد يدفع ليظهر هنا",
   "Places are not charged for an entry, a “best” label or a badge. If that ever changes, paid entries will be marked.": "لا نتقاضى مالًا مقابل الإدراج أو وصف «الأفضل» أو الشارة. وإن تغير ذلك يومًا فسنميز الأماكن المدفوعة.",
   "Pictures": "الصور",
-  "The area pictures are illustrations inspired by each place, not photographs of it.": "صور المناطق رسوم مستوحاة من كل مكان، وليست صورًا فوتوغرافية له.",
+  "Where we have no photograph of an area yet, its picture is an illustration inspired by the place.": "إذا لم تكن لدينا صورة فوتوغرافية لمنطقة ما بعد، فصورتها رسم مستوحى من المكان.",
   "Corrections": "التصحيحات",
   "Hours change, kitchens close and chefs move. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Tell us on WhatsApp</a> and we will check it again.": "تتغير المواعيد وتغلق مطاعم وينتقل الطهاة. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">أخبرنا على واتساب</a> وسنراجع المعلومة من جديد.",
 
@@ -508,5 +507,9 @@
   "The local guide": "الدليل المحلي",
   "Prospero local guide": "دليل بروسبيرو المحلي",
   "Prospero journal": "مقالات بروسبيرو",
-  "Sample": "نموذج"
+  "Sample": "نموذج",
+  "The pictures are illustrations.": "الصور رسوم توضيحية.",
+  "Photographs:": "الصور الفوتوغرافية:",
+  "The pictures are photographs taken in {a}.": "الصور فوتوغرافية التُقطت في {a}.",
+  "{a} late in the day": "{a} في آخر النهار"
 }

@@ -1,0 +1,9 @@
+---
+/** One line about a guide's pictures: whether they are photographs, and whose. */
+import type { Area } from '../lib/data';
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
+interface Props { area: Area }
+const { photos: p } = Astro.props.area;
+---
+{!p ? t('The pictures are illustrations.') : p.by ? <>{t('Photographs:')} <a href={p.url} target="_blank" rel="noopener">{[p.by, p.licence].filter(Boolean).join(', ')}</a>.</> : t('The pictures are photographs taken in {a}.', { a: Astro.props.area.name })}

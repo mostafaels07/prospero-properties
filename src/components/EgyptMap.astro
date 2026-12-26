@@ -8,7 +8,7 @@ const [gx, gy] = map.pts['el-gouna'];
 const [nx, ny] = map.pts['north-coast'];
 const pc = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 const areas = areasIn(lang);
-const cairo = areas.filter((a) => !['el-gouna', 'north-coast'].includes(a.slug));
+const cairo = areas.filter((a) => a.region === areas[0].region), coast = areas.filter((a) => a.part === 'north-coast');
 ---
 <div class="map">
   <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label={t('Map of Egypt showing the North Coast, New Cairo and El Gouna')}>
@@ -16,7 +16,7 @@ const cairo = areas.filter((a) => !['el-gouna', 'north-coast'].includes(a.slug))
     <text x="300" y="26">{t('Mediterranean Sea')}</text><text x="752" y="530" text-anchor="end">{t('Red Sea')}</text>
     {[[cx, cy], [gx, gy], [nx, ny]].map(([x, y]) => <g><circle class="ring" cx={x} cy={y} r="15" /><circle class="dot" cx={x} cy={y} r="7" /></g>)}
   </svg>
-  <a class="pin" style={`left:${pc(nx, map.w)};top:${pc(ny, map.h)}`} href="/north-coast/">{t('North Coast')}</a>
+  <div class="pin" style={`left:${pc(nx, map.w)};top:${pc(ny, map.h)}`}><a href="/north-coast/">{t('North Coast')}</a>{coast.map((a) => <a class="small" href={`/${a.slug}/`}>{a.name}</a>)}</div>
   <div class="pin many" style={`left:${pc(cx, map.w)};top:${pc(cy, map.h)}`}><strong>{t('New Cairo')}</strong>{cairo.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
   <a class="pin before" style={`left:${pc(gx, map.w)};top:${pc(gy, map.h)}`} href="/el-gouna/">{t('El Gouna')}</a>
 </div>

@@ -15,9 +15,9 @@ const real = homes.filter((h) => !h.sample);
 const types = [...new Set(homes.map((h) => h.type))].sort();
 const list = { '@type': 'ItemList', name: t('Homes'), itemListElement: real.map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + h.url })) };
 ---
-<Base title={t('Homes for sale and rent in New Cairo, El Gouna and the North Coast')} description={t('Villas, townhouses, apartments and seaside homes in Mivida, Katameya Dunes, Eastown, Villette, El Gouna and the North Coast, with clear prices.')} crumbs={[[t('Homes'), '/homes/']]} noindex={!real.length} schema={real.length ? [list] : []}>
+<Base title={t('Homes for sale and rent in New Cairo, El Gouna and the North Coast')} description={t('Villas, townhouses, apartments and seaside homes in Mivida, Katameya Dunes, Eastown, Villette, El Gouna and the North Coast, with clear prices.')} crumbs={[[t('Homes'), '/homes/']]} noindex={samples || !real.length} schema={real.length ? [list] : []}>
   <header slot="head"><h1>{t('Homes for sale and rent')}</h1>
-    {samples && <p class="note">{t('These are sample homes with illustrated pictures, shown until the first real listings go live.')}</p>}
+    {samples && <p class="note">{t('Homes marked “sample” are examples with illustrated pictures.')}</p>}
   </header>
   <form class="filters" data-filters>
     <div class="wrap">

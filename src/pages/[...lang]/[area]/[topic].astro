@@ -8,7 +8,7 @@ import HomeCard from '../../../components/HomeCard.astro';
 import NewsItem from '../../../components/NewsItem.astro';
 import CoastTable from '../../../components/CoastTable.astro';
 import Live from '../../../components/Live.astro';
-import { areaBySlug, areasIn, getHomes, getNews, getPlaces, topicPlaces } from '../../../lib/data';
+import { areaBySlug, areasIn, getHomes, getNews, getPlaces, isIn, topicPlaces } from '../../../lib/data';
 import { article, faqPage, placeList } from '../../../lib/schema';
 import { longDate, openHours } from '../../../lib/util';
 import { hello } from '../../../lib/whatsapp';
@@ -21,7 +21,7 @@ const areas = areasIn(lang), a = areaBySlug(Astro.params.area!, lang), topic = a
 const all = await getPlaces(a.slug, lang);
 const places = topicPlaces(topic, all);
 const groups = (topic.kinds ?? []).map((k) => ({ k, items: places.filter((p) => p.kind === k) })).filter((g) => g.items.length);
-const homes = (await getHomes(lang)).filter((h) => h.area === a.slug).slice(0, 2);
+const homes = (await getHomes(lang)).filter((h) => isIn(h, a.slug)).slice(0, 2);
 const news = (await getNews(a.slug, lang)).filter((n) => ['opening', 'coming', 'event', 'transport'].includes(n.type)).slice(0, 3);
 const checked = places.map((p) => p.checked).sort().pop() ?? '2026-12-25';
 const url = `/${a.slug}/${topic.slug}/`;

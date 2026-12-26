@@ -1,0 +1,17 @@
+{
+  "name": "Jefaira hospital",
+  "area": "jefaira",
+  "kind": "health",
+  "type": "Emergency unit",
+  "spot": "Inside Jefaira",
+  "what": "Its emergency unit opened in 2024 with medical care around the clock.",
+  "ar": {
+    "what": "افتُتحت وحدة الطوارئ في 2024 لتقديم الرعاية الطبية على مدار الساعة."
+  },
+  "source": {
+    "name": "Daily News Egypt",
+    "url": "https://www.dailynewsegypt.com/2024/09/02/inertia-egypt-to-deliver-500-units-in-2024/"
+  },
+  "checked": "2026-12-26",
+  "order": 2
+}

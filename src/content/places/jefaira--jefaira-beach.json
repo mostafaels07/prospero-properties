@@ -1,0 +1,18 @@
+{
+  "name": "Jefaira beach",
+  "area": "jefaira",
+  "kind": "activity",
+  "type": "Beach",
+  "spot": "Seafront",
+  "what": "Sand, straw umbrellas and clear water. It opened in summer 2024, so buyers could swim before their homes were ready.",
+  "ar": {
+    "what": "رمل ومظلات من القش وماء صافٍ. افتُتح في صيف 2024 ليستمتع به المشترون قبل استلام وحداتهم."
+  },
+  "featured": true,
+  "source": {
+    "name": "Daily News Egypt",
+    "url": "https://www.dailynewsegypt.com/2024/09/02/inertia-egypt-to-deliver-500-units-in-2024/"
+  },
+  "checked": "2026-12-26",
+  "order": 1
+}
