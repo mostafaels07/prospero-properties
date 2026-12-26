@@ -13,7 +13,7 @@ Open `/admin/` on the live site to add or edit homes, places and news from a pho
 
 ## Settings
 
-- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address and the buyer’s fee (1.5%).
+- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address, the buyer’s fee (1.5%) and the seller’s fee (2.5%).
 - `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
 - `src/content/journal/*.md`: articles.
 

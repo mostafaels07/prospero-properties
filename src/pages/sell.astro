@@ -27,11 +27,12 @@ const send: [string, string, string][] = [
       <label class="box" for="l-beds"><Icon name="bed" />Bedrooms<select id="l-beds" name="beds">{['Studio', '1', '2', '3', '4', '5', '6', '7 or more'].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
       <label class="box" for="l-baths"><Icon name="bath" />Bathrooms<select id="l-baths" name="baths">{['1', '2', '3', '4', '5', '6', '7 or more'].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
       <label class="box full" for="l-price"><Icon name="tag" />Your price, EGP<input id="l-price" name="price" inputmode="numeric" autocomplete="off" placeholder="Leave empty to ask us" /></label>
+      <p class="terms">Our fee for selling is {site.sellerFee}% of the price. The 2.5% real estate tax on the sale is separate.</p>
       <a class="btn full" data-lister-link href={waLink('Hello Prospero, I’d like to list my home.')} target="_blank" rel="noopener"><Icon name="chat" />Send on WhatsApp</a>
     </form>
     <details class="see-message"><summary>See the message before you send it</summary><p class="bubble-text" data-lister-text></p></details>
   </div></section>
   <section class="band"><div class="wrap"><h2>What to send with it</h2>
     <ul class="how">{send.map(([icon, head, text]) => <li><Icon name={icon} size={34} stroke={1.15} /><h3>{head}</h3><p>{text}</p></li>)}</ul></div></section>
-  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>What is your home worth?</h2><p>See what similar homes are asking. By law the seller pays a 2.5% disposal tax, so count it in before you set your price.</p></div><a class="btn line" href="/prices/">See asking prices</a></div></div></section>
+  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>What is your home worth?</h2><p>See what similar homes are asking before you set your price.</p></div><a class="btn line" href="/prices/">See asking prices</a></div></div></section>
 </Base>

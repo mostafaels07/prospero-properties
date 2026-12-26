@@ -544,6 +544,9 @@ legend { padding: 0; font: 400 clamp(1.6rem, 1.4rem + .8vw, 2.1rem)/1.2 var(--he
 @media (max-width: 599px) { .lister .box:not(.full) { padding-inline: 12px 6px; } .lister .box:not(.full) select, .lister .box:not(.full) input { padding-inline: 12px 26px; background-position: right 10px bottom 22px; } }
 .lister .btn { min-height: 62px; font-size: 1.0938rem; }
 @media (min-width: 1000px) { .lister { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.lister .terms { grid-column: 1 / -1; color: var(--mute); font-size: .875rem; line-height: 1.5; }
+.lister:has([value="rent out"]:checked) .terms { display: none; }
+@media (min-width: 1000px) { .lister .terms { order: 1; } }
 .see-message { margin-top: 26px; }
 .see-message summary { cursor: pointer; width: fit-content; padding-block: 8px; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .see-message p { max-width: 40em; border-inline-start: 1px solid var(--line); padding-inline-start: 20px; }

@@ -7,6 +7,8 @@ export const site = {
   email: '',
   /** What a buyer pays Prospero, as a percentage of the price. There are no lawyer fees. */
   buyerFee: 1.5,
+  /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. */
+  sellerFee: 2.5,
   repo: 'mostafaels07/prospero-properties',
   description: 'Prospero Properties helps you find the right home in New Cairo, El Gouna and the North Coast, with honest local guides to every place we work.',
 };
