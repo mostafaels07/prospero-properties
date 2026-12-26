@@ -8,9 +8,10 @@
   "type": "Villa",
   "purpose": "sale",
   "price": 67500000,
-  "bedrooms": null,
-  "bathrooms": null,
-  "size": null,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "size": 167,
+  "land": 970,
   "pool": "private",
   "view": "Lake",
   "finishing": "Fully finished",
@@ -24,7 +25,6 @@
     "8 minutes from Abu Tig Marina"
   ],
   "know": [
-    "Ask us for the number of bedrooms, the built area and the plot size",
     "A stretch of open sand lies between the garden and the lake",
     "The photos were taken in June 2026, before the mattresses were unwrapped"
   ],
@@ -135,7 +135,6 @@
       "8 دقائق من أبو تيج مارينا"
     ],
     "know": [
-      "اسألنا عن عدد غرف النوم ومساحة البناء ومساحة الأرض",
       "تفصل مساحة رملية مفتوحة بين الحديقة والبحيرة",
       "التُقطت الصور في يونيو 2026 قبل إزالة تغليف المراتب"
     ]
