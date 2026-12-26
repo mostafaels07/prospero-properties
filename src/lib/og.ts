@@ -25,12 +25,11 @@ type Layer = { input: Buffer; left: number; top: number };
 
 /** A full picture with the words at its foot, where a soft shade keeps them readable. */
 export async function card(o: Card) {
-  const rtl = o.lang === 'ar';
-  const mark = await sharp(path.join(root, 'public/brand/prospero-logo-gold.png')).resize({ height: 76 }).png().toBuffer({ resolveWithObject: true });
+  const mark = await sharp(path.join(root, 'public/brand/prospero-logo-gold.png')).resize({ height: 76 }).png().toBuffer();
   const photo = await sharp(o.image).resize(W, H, { fit: 'cover', position: 'centre' }).toBuffer();
   return sharp(photo).composite([
-    ...(rtl ? await arabicWords(o) : await englishWords(o)),
-    { input: mark.data, left: rtl ? EDGE : W - EDGE - mark.info.width, top: 48 },
+    ...(o.lang === 'ar' ? await arabicWords(o) : await englishWords(o)),
+    { input: mark, left: EDGE, top: 48 },
   ]).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
 }
 

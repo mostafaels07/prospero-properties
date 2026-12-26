@@ -1,9 +1,9 @@
 ---
-/** One line about a guide's pictures: whether they are photographs, and whose. */
-import type { Area } from '../lib/data';
+/** The photographer's name on a picture, as its licence asks. Nothing for our own photographs. */
+import { licence, type Shot } from '../data/areas';
 import { langOf, translator } from '../i18n';
 const t = translator(langOf(Astro.url));
-interface Props { area: Area }
-const { photos: p } = Astro.props.area;
+interface Props { shot?: Shot }
+const { shot } = Astro.props;
 ---
-{!p ? t('The pictures are illustrations.') : p.by ? <>{t('Photographs:')} <a href={p.url} target="_blank" rel="noopener">{[p.by, p.licence].filter(Boolean).join(', ')}</a>.</> : t('The pictures are photographs taken in {a}.', { a: Astro.props.area.name })}
+{shot?.by && <span class="credit">{t('Photo:')} <a href={shot.url} target="_blank" rel="noopener">{shot.by}</a>{t(', ')}<a href={licence.url} target="_blank" rel="license noopener">{licence.name}</a></span>}

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { areaPhoto, areasIn } from '../../lib/data';
+import { licence } from '../../data/areas';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const shots = areasIn(lang).flatMap((a) => a.photos ? [{ ...a.photos.cover, alt: a.alt, src: areaPhoto(a.slug, 'wide') }, { ...a.photos.late, src: areaPhoto(a.slug, 'late') }] : []).filter((s) => s.by);
+---
+<Base title={t('Photo credits')} description={t('Who took the photographs of places on this site, where each one comes from, and the licence it is shared under.')} crumbs={[[t('Photo credits'), '/photo-credits/']]} noindex>
+  <header slot="head"><h1>{t('Photo credits')}</h1><p class="answer">{t('These photographs are shared by their photographers on Wikimedia Commons. We cropped them and adjusted their colours, and our versions are shared under the same licence.')}</p></header>
+  <section class="band"><div class="wrap"><ul class="credits">
+    {shots.map((s) => <li><Image src={s.src} alt={s.alt} widths={[480, 828]} sizes="(max-width:760px) 100vw, 44vw" /><p>{s.alt}</p><p class="note">{t('Photo:')} <a href={s.url} target="_blank" rel="noopener">{s.by}</a>{t(', ')}<a href={licence.url} target="_blank" rel="license noopener">{licence.name}</a>{t(', ')}{t('cropped, colours adjusted')}</p></li>)}
+  </ul></div></section>
+</Base>

@@ -7,14 +7,18 @@ export type Topic = {
   /** Open to visitors but kept out of Google until it has more to say than the area page. Remove to release it. */
   hold?: boolean;
 };
+/** Photographs of a place: the cover, and the second view in its guide. Those from Wikimedia Commons are CC BY-SA 4.0, which asks for the photographer, the source and the licence to be named. Ours have no credit, only where they were taken. */
+export type Shot = { by?: string; url?: string };
+export type Photos = { at?: string; cover: Shot; late: Shot & { alt: string } };
+export const licence = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 export type Area = {
   slug: string; name: string; ar: string; region: string; lat: number; lng: number; developer: string;
   /** A longer name for menus and cards, when people know the place by something else too. */
   label?: string;
   /** The wider place it lies in, by slug. Its homes are listed there too. */
   part?: string;
-  /** Set when the three pictures are photographs, not illustrations, with the credit their licence asks for. */
-  photos?: { by?: string; licence?: string; url?: string };
+  /** Set when the three pictures are photographs, not illustrations. */
+  photos?: Photos;
   /** The position is close enough for sunset times but has no published source, so search engines are not told it. */
   roughly?: boolean;
   title: string; description: string; h1: string; answer: string; alt: string; card: string;
@@ -160,7 +164,8 @@ export const areas: Area[] = [
     description: 'A local guide to El Gouna on the Red Sea: where to eat, beach clubs, kitesurfing, golf, schools, neighbourhoods, prices and what is on.',
     h1: 'El Gouna',
     answer: 'El Gouna is a Red Sea town built across lagoons and islands about 25 km north of Hurghada Airport. Orascom Development started it in 1989. Today it has its own school, a 24-hour hospital, three marinas, two 18-hole golf courses and more than 100 restaurants and bars, which is why many people live here all year.',
-    alt: 'Illustration of domed houses, palms and small boats on a turquoise lagoon, inspired by El Gouna',
+    alt: 'Homes along a lagoon in El Gouna, with a fishing boat at the jetty',
+    photos: { cover: { by: 'Marc Ryckaert', url: 'https://commons.wikimedia.org/wiki/File:El_Gouna_R38.jpg' }, late: { alt: 'The waterfront walk at the New Marina in El Gouna', by: 'Marc Ryckaert', url: 'https://commons.wikimedia.org/wiki/File:El_Gouna_New_Marina_R13.jpg' } },
     card: 'Lagoons, kites and a town that stays awake all year.',
     facts: [
       { label: 'Founded', value: '1989', src: gv }, { label: 'From the airport', value: '25 km', src: gr }, { label: 'Marinas', value: '3', src: eg },
@@ -281,7 +286,8 @@ export const areas: Area[] = [
     description: 'A local guide to Katameya Dunes and The Westin Cairo, opposite Mivida: 27 holes of golf, restaurants, the spa and what villas cost.',
     h1: 'The Westin and Katameya Dunes',
     answer: 'Katameya Dunes is a 170-acre golf community on Road 90 in New Cairo, opposite Mivida, and home to The Westin Cairo hotel. About 80% of it is greenery and water. Its homes are villas, twin houses and town houses around a 27-hole course designed by Sir Nick Faldo.',
-    alt: 'Illustration of a golf course with a lake, palms and a modern villa, inspired by Katameya Dunes',
+    alt: 'The golf course at The Westin in Katameya Dunes, with a lake and tall palms',
+    photos: { cover: { by: 'Slyronit', url: 'https://commons.wikimedia.org/wiki/File:Golf_Course_of_The_Westin_Cairo_Golf_Resort,_Katameya_Dunes.jpg' }, late: { alt: 'Palms at dusk at The Westin in Katameya Dunes', by: 'Slyronit', url: 'https://commons.wikimedia.org/wiki/File:Dusk_at_Westin_Cairo_Golf_Resort,_Katameya_Dunes.jpg' } },
     card: 'Golf villas around The Westin, right across from Mivida.',
     facts: [
       { label: 'Size', value: '170 acres', src: kdn }, { label: 'Green and water', value: '80%', src: kdn }, { label: 'Golf', value: '27 holes', src: kdc },
@@ -324,7 +330,8 @@ export const areas: Area[] = [
     description: 'A guide to Egypt’s North Coast: Marassi, Hacienda, Almaza Bay and Ras El Hekma compared, plus restaurants, beach clubs and things to do.',
     h1: 'The North Coast',
     answer: 'The North Coast, known as Sahel, is Egypt’s Mediterranean summer shoreline, running west from Alexandria past New Alamein to Ras El Hekma. The season is June to September, when Cairo’s restaurants move to the sea. Sidi Abdel Rahman is the established centre, and Ras El Hekma is where much of the new building is.',
-    alt: 'Illustration of a white terrace and pool above a pale Mediterranean beach, inspired by the North Coast',
+    alt: 'Waves on the beach at Jefaira, on the North Coast',
+    photos: { at: 'Jefaira', cover: {}, late: { alt: 'White villas at Jefaira with the sea behind them' } },
     card: 'White sand, summer restaurants and the places everyone returns to.',
     facts: [
       { label: 'Season', value: 'Jun–Sep', src: bnc }, { label: 'Summer days', value: '26–32°C', src: bnc }, { label: 'Marassi', value: 'Km 125', src: mar },
@@ -350,12 +357,13 @@ export const areas: Area[] = [
     near: ['jefaira', 'el-gouna'],
   },
   {
-    slug: 'jefaira', name: 'Jefaira', ar: 'جيفيرا', region: 'Ras El Hekma, North Coast', part: 'north-coast', lat: 31.1, lng: 28.0, roughly: true, developer: 'Inertia', photos: {},
+    slug: 'jefaira', name: 'Jefaira', ar: 'جيفيرا', region: 'Ras El Hekma, North Coast', part: 'north-coast', lat: 31.1, lng: 28.0, roughly: true, developer: 'Inertia',
     title: 'Jefaira, North Coast: beaches, prices, homes and how to get there',
     description: 'A guide to Jefaira by Inertia in Ras El Hekma, on Egypt’s North Coast: the beach, what is open now, home prices and how far it is from Cairo.',
     h1: 'Jefaira, Ras El Hekma',
     answer: 'Jefaira is a seaside town that Inertia is building on Ras El Hekma Bay, on Egypt’s North Coast. The plan covers 5.5 million m² and 3.6 km of beach. Homes have been handed over since 2024 and the beach is open, while other parts are still being built.',
     alt: 'The beach at Jefaira, with clear sea and a straw umbrella',
+    photos: { at: 'Jefaira', cover: {}, late: { alt: 'Palms on the way to the beach at Jefaira' } },
     card: 'A new white town on 3.6 km of beach.',
     facts: [
       { label: 'Size', value: '5.5 million m²', src: jna }, { label: 'Beach', value: '3.6 km', src: jna }, { label: 'On the coast road', value: 'Km 200', src: jpf },

@@ -509,7 +509,11 @@
   "Prospero journal": "مقالات بروسبيرو",
   "Sample": "نموذج",
   "The pictures are illustrations.": "الصور رسوم توضيحية.",
-  "Photographs:": "الصور الفوتوغرافية:",
   "The pictures are photographs taken in {a}.": "الصور فوتوغرافية التُقطت في {a}.",
-  "{a} late in the day": "{a} في آخر النهار"
+  "Photo:": "تصوير:",
+  "Photo credits": "مصادر الصور",
+  "The pictures are photographs. <a href=\"/photo-credits/\">Photo credits</a>.": "الصور فوتوغرافية. <a href=\"/photo-credits/\">مصادر الصور</a>.",
+  "Who took the photographs of places on this site, where each one comes from, and the licence it is shared under.": "من التقط صور الأماكن في هذا الموقع، ومصدر كل صورة، والرخصة المنشورة بها.",
+  "These photographs are shared by their photographers on Wikimedia Commons. We cropped them and adjusted their colours, and our versions are shared under the same licence.": "نشر المصورون هذه الصور على ويكيميديا كومنز. قصصناها وعدّلنا ألوانها، ونسخنا منشورة بالرخصة نفسها.",
+  "cropped, colours adjusted": "بعد القص وتعديل الألوان"
 }

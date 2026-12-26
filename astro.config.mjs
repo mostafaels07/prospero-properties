@@ -9,7 +9,7 @@ import { site } from './src/data/site.ts';
 const dir = new URL('./src/content/homes/', import.meta.url);
 const homes = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ slug: f.slice(0, -5), ...JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')) }));
 const live = homes.filter((h) => !h.sample);
-const hidden = [/\/admin\//, /\/embed\//, /\/404/, ...homes.filter((h) => h.sample).map((h) => new RegExp(`/homes/${h.slug}/$`))];
+const hidden = [/\/admin\//, /\/embed\//, /\/404/, /\/photo-credits\//, ...homes.filter((h) => h.sample).map((h) => new RegExp(`/homes/${h.slug}/$`))];
 /* A list that still shows a sample stays out of search too. */
 const shown = live.length && !site.samples ? live : homes;
 const closed = (list) => !list.length || list.some((h) => h.sample);

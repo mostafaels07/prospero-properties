@@ -36,7 +36,7 @@ English is at `/` and Arabic at `/ar/`, with the same addresses after that. Ever
 - Icons are thin lines on one grid, in `src/lib/icons.ts`. Facts go in icons, numbers and short lists, not in sentences.
 - Owners are asked to list their home on the first screen, in the bar at the top of every page, in the list of homes and at `/sell/`, which writes the WhatsApp message for them.
 - `public/light/` holds one house in 18 lights from dawn to night, tall (`p`), wide (`l`) and sky only (`s`). `src/scripts/light.js` picks the one that matches the sun in Cairo now, and keeps the last light of sunset through the night.
-- A place whose pictures are photographs has `photos` in `src/data/areas.ts`, with the photographer and licence where one is needed. Without it, the page says that its pictures are illustrations.
+- A place whose pictures are photographs has `photos` in `src/data/areas.ts`. Without it, the page says that its pictures are illustrations. Photographs from Wikimedia Commons (CC BY-SA 4.0) name the photographer there: the name then shows on the picture and on `/photo-credits/`. Use only photographs that are ours, or that a licence or a written permission allows.
 - Each place has three pictures in `src/assets/areas/`: `mivida.jpg` (tall, with clear sky at the top for the title), `mivida-wide.jpg` and `mivida-late.jpg`. Keep the names and shapes when real photos replace them.
 
 ## Work on it
