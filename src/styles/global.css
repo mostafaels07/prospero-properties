@@ -226,9 +226,12 @@ body:has(.menu[open]) { overflow: hidden; }
 /* ------------------------------------------------------------------ Homes */
 .home { position: relative; }
 .home .shot { position: relative; z-index: 1; display: block; background: var(--wash); aspect-ratio: 4 / 3; }
-/* A home's photos, side by side: swipe, or use the arrows. Every photo shows whole, never cut. */
-.strip { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
-.strip img { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
+/* A home's photos, side by side: swipe, or use the arrows. All are as high as the frame, so a tall photo shows whole with the next one beside it, and never with bars. */
+.strip { display: flex; justify-content: safe center; gap: 3px; background: #fff; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip img { flex: 0 0 auto; width: auto; height: 100%; max-width: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
+.strip img:only-child { width: 100%; }
+/* A photo that was just added has no size written beside it. Until it has loaded it keeps the place of a wide one. */
+.strip img:not([width]), .frames img:not([width]) { aspect-ratio: auto 4 / 3; }
 .flip { position: absolute; z-index: 2; inset-block-end: 0; inset-inline-end: 0; display: flex; align-items: center; background: rgb(6 22 44 / .72); color: #fff; font-size: 1rem; }
 .flip > * { min-height: 46px; }
 .flip > span { display: grid; place-items: center; }
@@ -501,11 +504,12 @@ h2 + .reads { margin-top: clamp(26px, 3vw, 44px); }
 
 /* ------------------------------------------------------------------ One home */
 .gallery { position: relative; background: var(--night); }
-.frames { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.frames button { flex: 0 0 100%; min-width: 0; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; cursor: zoom-in; }
-.frames img { width: 100%; height: 75vw; object-fit: contain; }
+.frames { display: flex; justify-content: safe center; gap: 3px; background: #fff; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.frames button { flex: 0 0 auto; padding: 0; border: 0; background: var(--night); scroll-snap-align: center; scroll-snap-stop: always; cursor: zoom-in; }
+.frames img { width: auto; height: 75vw; max-width: 100vw; object-fit: cover; }
+.frames button:only-child img { width: 100vw; }
 .gallery::before { content: ''; position: absolute; inset: 0 0 auto; height: 170px; background: linear-gradient(rgb(6 22 44 / .55), transparent); z-index: 1; pointer-events: none; }
-@media (min-width: 900px) { .frames { gap: 6px; } .frames button { flex: 0 0 auto; } .frames img { width: auto; height: min(56vw, 82svh); } }
+@media (min-width: 900px) { .frames { gap: 5px; } .frames img { height: min(56vw, 82svh); } }
 .listing-body { display: grid; gap: 56px clamp(40px, 7vw, 120px); padding-block: clamp(22px, 4vw, 64px) calc(var(--gap) / 2); }
 @media (max-width: 699px) { .listing-main header .crumbs { display: none; } }
 @media (min-width: 1000px) { .listing-body { grid-template-columns: minmax(0, 1fr) 400px; } .ask { position: sticky; top: 96px; align-self: start; } }
@@ -568,7 +572,11 @@ h2 + .reads { margin-top: clamp(26px, 3vw, 44px); }
 .viewer button:disabled { opacity: .3; }
 .viewer-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; outline: 0; }
 .viewer figure { flex: 0 0 100%; width: 100%; min-width: 0; grid-template-columns: 100%; overflow: hidden; scroll-snap-align: start; display: grid; place-items: center; min-height: 0; padding-bottom: 60px; }
-.viewer figure img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.viewer figure img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+/* Our name lies over every full-size photo, so a screenshot carries it. The photo files themselves stay as they are. */
+.viewer figure::after { content: ''; grid-area: 1 / 1; z-index: 1; width: 100%; height: 100%; background: url('/brand/prospero-logo-white.svg') center / min(46%, 420px) auto no-repeat; opacity: .5; filter: drop-shadow(0 1px 3px rgb(6 22 44 / .55)); }
+/* Holding a finger on a photo does not offer to save it. */
+.strip img, .frames img { pointer-events: none; }
 .viewer-prev, .viewer-next { position: absolute; bottom: 8px; }
 .viewer-prev { inset-inline-start: calc(50% - 60px); }
 .viewer-next { inset-inline-end: calc(50% - 60px); }

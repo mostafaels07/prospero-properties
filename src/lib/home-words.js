@@ -58,6 +58,8 @@ export const homeWords = [
   '{n} bathroom|{n} bathrooms',
   '{n} bedroom|{n} bedrooms',
   '{price} a month',
+  'Size on request',
+  'garden',
   '{size} built',
   '{size} garden',
   '{size} land',

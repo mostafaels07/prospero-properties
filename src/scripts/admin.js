@@ -54,12 +54,14 @@ const tabs = (areas) => ({
       { k: 'area', label: 'Place', icon: 'pin', t: 'select', opts: [['', 'Choose'], ...areas], req: true }, { k: 'type', label: 'Type', icon: 'home', t: 'select', opts: [['', 'Choose'], ...types.map((x) => [x, x])], req: true },
       { k: 'bedrooms', label: 'Bedrooms', icon: 'bed', t: 'num' }, { k: 'bathrooms', label: 'Bathrooms', icon: 'bath', t: 'num' },
       { k: 'size', label: 'Built area in m²', icon: 'area', t: 'num', min: 10 }, { k: 'land', label: 'Land in m²', icon: 'land', t: 'num', min: 1 },
-      { k: 'pool', label: 'Pool', icon: 'pool', t: 'select', opts: [['', 'No pool'], ['private', 'Private'], ['shared', 'Shared']] }, { k: 'view', label: 'View', icon: 'view', t: 'text', opts: ['Sea', 'Lake', 'Lagoon', 'Golf course', 'Garden', 'Park', 'Pool', 'Marina', 'Street'] },
+      { k: 'pool', label: 'Pool', icon: 'pool', t: 'select', opts: [['', 'No pool'], ['private', 'Private'], ['shared', 'Shared']] },
+      { k: 'garden', label: 'Garden', icon: 'garden', t: 'yard' },
+      { k: 'view', label: 'View', icon: 'view', t: 'text', opts: ['Sea', 'Lake', 'Lagoon', 'Golf course', 'Garden', 'Park', 'Pool', 'Marina', 'Street'] },
       { k: 'furnished', label: 'Furniture', icon: 'sofa', t: 'text', opts: ['Furnished', 'Unfurnished', 'Partly furnished'] }, { k: 'finishing', label: 'Finishing', icon: 'finishing', t: 'text', opts: ['Fully finished', 'Semi-finished', 'Core and shell'] },
     ],
     more: [
       ['', [
-        { k: 'neighbourhood', label: 'Neighbourhood or phase', t: 'text' }, { k: 'garden', label: 'Garden in m²', t: 'num', min: 1 }, { k: 'terrace', label: 'Terrace in m²', t: 'num', min: 1 }, { k: 'parking', label: 'Parking spaces', t: 'num' },
+        { k: 'neighbourhood', label: 'Neighbourhood or phase', t: 'text' }, { k: 'terrace', label: 'Terrace in m²', t: 'num', min: 1 }, { k: 'parking', label: 'Parking spaces', t: 'num' },
         { k: 'delivery', label: 'Handover', t: 'text', opts: ['Ready to move'] }, { k: 'payment', label: 'Payment', t: 'text' }, { k: 'floor', label: 'Floor', t: 'text' }, { k: 'video', label: 'Video link', t: 'url' },
         { k: 'status', label: 'Status', t: 'select', opts: [['available', 'Available'], ['reserved', 'Reserved'], ['sold', 'Sold'], ['hidden', 'Hidden from the site']], req: true }, { k: 'ref', label: 'Reference', t: 'text', req: true },
         { k: 'featured', label: 'Show on the home page', t: 'check' }, { k: 'sample', label: 'This is a sample, not a real home', t: 'check' },
@@ -219,7 +221,7 @@ async function prepare(file) {
 function start(root) {
   setWords(JSON.parse(root.dataset.words));
   const T = tabs(JSON.parse(root.dataset.areas)), names = Object.fromEntries(JSON.parse(root.dataset.areas)), around = JSON.parse(root.dataset.places), arabic = around.names.ar, dollar = JSON.parse(root.dataset.dollar);
-  const s = { hub: null, shelf: null, data: { homes: {}, places: {}, news: {} }, thumbs: {}, tab: 'homes', q: '', area: '' };
+  const s = { hub: null, shelf: null, data: { homes: {}, places: {}, news: {} }, thumbs: {}, large: {}, tab: 'homes', q: '', area: '' };
   const dataUrl = root.dataset.src ?? '/admin/data.json';
   const say = (text, bad, link) => { bar.replaceChildren(text, ...(link ? [' ', h('a', { href: link }, 'See it')] : [])); bar.className = `say${bad ? ' bad' : ''}`; bar.hidden = !text; };
   const bar = h('p', { className: 'say', role: 'status', hidden: true });
@@ -232,6 +234,9 @@ function start(root) {
     else if (s.hub) s.hub.file(`src/assets/homes/${file}`).then((b) => { s.thumbs[file] = URL.createObjectURL(b); img.src = s.thumbs[file]; }).catch(() => {});
     return img;
   };
+
+  /** The largest copy there is of a photo. */
+  const fullSize = async (p) => p.url ?? s.shelf?.url(p.file) ?? window.prosperoLive?.large(p.file) ?? (s.hub ? (s.large[p.file] ??= URL.createObjectURL(await s.hub.file(`src/assets/homes/${p.file}`))) : null);
 
   function top() {
     return h('header', { className: 'admin-top' }, h('div', { className: 'wrap' },
@@ -311,7 +316,7 @@ function start(root) {
       const { usd, ...found } = readListing(d.title, d.description, { places: Object.entries(names), quarters: JSON.parse(root.dataset.quarters ?? '[]') });
       if (usd && !found.price) { const sum = usd * dollar.rate, step = 10 ** Math.max(0, Math.floor(Math.log10(sum)) - 2); found.price = Math.round(sum / step) * step; }
       for (const f of every) if (setters[f.k] && !mine.has(f.k) && !['title', 'description', 'status', 'ref', 'featured', 'sample', 'features', 'good', 'know', 'payment', 'floor', 'video'].includes(f.k) && !f.k.startsWith('ar.')) {
-        const v = found[f.k] ?? (f.k === 'purpose' ? 'sale' : ['price', 'bedrooms', 'bathrooms', 'size'].includes(f.k) ? null : f.t === 'num' ? undefined : '');
+        const v = found[f.k] ?? (f.k === 'purpose' ? 'sale' : ['price', 'bedrooms', 'bathrooms', 'size'].includes(f.k) ? null : ['num', 'yard'].includes(f.t) ? undefined : '');
         if (getPath(d, f.k) !== v) { if (v === undefined) delete d[f.k]; else d[f.k] = v; setters[f.k](v); }
       }
       dollars.textContent = usd && !mine.has('price') ? `$${usd.toLocaleString('en-US')} at ${dollar.rate} pounds to the dollar, the rate of ${dollar.on}. Change it if you want another rate.` : ''; dollars.hidden = !dollars.textContent;
@@ -335,6 +340,15 @@ function start(root) {
         const paint = () => box.replaceChildren(...[...new Set([...f.opts, ...have])].map((x) => h('button', { type: 'button', ariaPressed: String(have.has(x)), onclick: () => { have.has(x) ? have.delete(x) : have.add(x); put([...have]); paint(); } }, x)));
         paint(); return h('div', { className: 'wide' }, h('label', { htmlFor: fid }, label), box, extra);
       }
+      /* A garden and its size. A size says that there is one, and there can be one before its size is known. */
+      if (f.t === 'yard') {
+        const has = h('select', { ...common, onchange: () => { if (!has.value) size.value = ''; put(has.value ? true : undefined); } }, h('option', { value: '' }, 'No garden'), h('option', { value: 'yes' }, 'Has a garden'));
+        const size = h('input', { id: `${fid}-size`, name: `${f.k}-size`, inputMode: 'numeric', placeholder: 'If you know it', oninput: () => { const x = Number(size.value.replace(/[^\d]/g, '')); if (x) has.value = 'yes'; put(x || (has.value ? true : undefined)); }, onblur: () => setters[f.k](getPath(d, f.k)) });
+        setters[f.k] = (x) => { has.value = x ? 'yes' : ''; size.value = x > 0 && x !== true ? Number(x).toLocaleString('en-US') : ''; };
+        setters[f.k](v);
+        const both = document.createDocumentFragment(); both.append(h('label', { htmlFor: fid }, label, has), h('label', { htmlFor: size.id }, h('span', {}, sign(f.icon), 'Garden size in m²'), size));
+        return both;
+      }
       if (f.t === 'money' || f.t === 'num') {
         const inp = h('input', { ...common, inputMode: 'numeric', value: v || v === 0 ? Number(v).toLocaleString('en-US') : '', oninput: () => { const x = inp.value.replace(/[^\d]/g, ''); put(x === '' ? (f.k === 'price' ? null : undefined) : Number(x)); }, onblur: () => { const x = getPath(d, f.k); inp.value = x || x === 0 ? Number(x).toLocaleString('en-US') : ''; } });
         setters[f.k] = (x) => { inp.value = x || x === 0 ? Number(x).toLocaleString('en-US') : ''; };
@@ -346,19 +360,51 @@ function start(root) {
       return h('label', { className: f.k === 'title' ? 'wide' : '', htmlFor: fid }, label, box, f.opts && h('datalist', { id: lid }, f.opts.map((o) => h('option', { value: o }))), hint);
     };
 
-    /* Photos: exactly as they are, in the order of the numbers. Hold one and drag it to its place. A tap opens what else can be done with it. */
-    const grid = h('ol', { className: 'pics' }), tools = h('div', { className: 'pic-tools', hidden: true }), how = h('p', { className: 'hint how' });
-    let chosen = null, placed = false;
+    /* Photos: exactly as they are, in the order of the numbers. Hold one and drag it to its place. A tap opens it as large as the screen, with what can be done with it. */
+    const grid = h('ol', { className: 'pics' }), how = h('p', { className: 'hint how' });
+    let placed = false;
     const move = (from, to) => { if (from !== to) { placed = true; d.photos.splice(to, 0, d.photos.splice(from, 1)[0]); touch(); } drawPhotos(); };
     const drawPhotos = () => {
-      const n = d.photos.length, at = d.photos.indexOf(chosen);
-      how.textContent = n > 1 ? 'Hold a photo and drag it to its place. Tap one to remove it. Photo 1 is the cover.' : n ? 'This photo is the cover and the WhatsApp picture.' : '';
-      grid.replaceChildren(...d.photos.map((p, i) => h('li', {}, h('button', { type: 'button', ariaPressed: String(at === i), ariaLabel: `Photo ${i + 1} of ${n}${p.room ? `, ${p.room}` : ''}. Arrow keys move it.`, onclick: () => { chosen = chosen === p ? null : p; drawPhotos(); } }, p.url ? h('img', { src: p.url, alt: '', draggable: false }) : thumb(p.file), h('b', {}, String(i + 1))))));
-      tools.hidden = at < 0;
-      if (at < 0) { tools.replaceChildren(); return; }
-      const act = (text, off, run) => h('button', { type: 'button', disabled: off, onclick: run }, text);
-      tools.replaceChildren(h('div', {}, h('p', {}, `Photo ${at + 1}`), act('Make it the cover', at === 0, () => move(at, 0)), act('Earlier', at === 0, () => move(at, at - 1)), act('Later', at === n - 1, () => move(at, at + 1)), act('Remove', false, () => { d.photos.splice(at, 1); chosen = null; touch(); drawPhotos(); }), act('Close', false, () => { chosen = null; drawPhotos(); })),
-        h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), h('input', { id: 'room', list: 'rooms', value: chosen.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { chosen.room = e.target.value.trim(); delete chosen.ar; touch(); } })));
+      const n = d.photos.length;
+      how.textContent = n > 1 ? 'Tap a photo to see it full size, name it or remove it. Hold one and drag it to change the order. Photo 1 is the cover.' : n ? 'This photo is the cover and the WhatsApp picture. Tap it to see it full size.' : '';
+      grid.replaceChildren(...d.photos.map((p, i) => h('li', {}, h('button', { type: 'button', ariaLabel: `Photo ${i + 1} of ${n}${p.room ? `, ${p.room}` : ''}. Open it full size. Arrow keys move it.`, onclick: () => open(i) }, p.url ? h('img', { src: p.url, alt: '', draggable: false }) : thumb(p.file), h('b', {}, String(i + 1))))));
+    };
+    /** One photo as large as the screen. Swipe for the next one, tap to look closer. Everything here acts on the photo that shows. */
+    const open = (first) => {
+      let removed = null;
+      const track = h('div', { className: 'viewer-track', tabIndex: 0 }), label = h('span', { ariaLive: 'polite' }), at = () => Math.min(d.photos.length - 1, Math.round(Math.abs(track.scrollLeft) / track.clientWidth) || 0);
+      const go = (i, behavior = 'instant') => track.scrollTo({ left: i * track.clientWidth, behavior });
+      const near = new IntersectionObserver((seen) => { for (const { isIntersecting, target } of seen) if (isIntersecting) { near.unobserve(target); fullSize(target.photo).then((src) => { if (src) target.querySelector('img').src = src; }).catch(() => {}); } }, { root: track, rootMargin: '0px 40%' });
+      const closer = (fig, e) => {
+        const img = fig.querySelector('img'), box = img.getBoundingClientRect();
+        if (fig.classList.toggle('near')) {
+          const ratio = img.naturalWidth / img.naturalHeight, wide = Math.min(box.width, box.height * ratio), to = Math.max(wide * 1.5, Math.min(img.naturalWidth, wide * 3));
+          const x = (e.clientX - box.left - (box.width - wide) / 2) / wide, y = (e.clientY - box.top - (box.height - wide / ratio) / 2) / (wide / ratio);
+          img.style.width = `${to}px`; fig.scrollTo(x * to - fig.clientWidth / 2, y * (to / ratio) - fig.clientHeight / 2);
+        } else img.style.width = '';
+      };
+      const figure = (p) => { const f = h('figure', {}, p.url ? h('img', { src: p.url, alt: p.room ?? '' }) : thumb(p.file)); f.photo = p; f.addEventListener('click', (e) => { if (e.target.matches('img')) closer(f, e); }); near.observe(f); return f; };
+      const act = (text, run) => h('button', { type: 'button', onclick: run }, text);
+      const shift = (to) => { const from = at(), fig = track.children[from]; move(from, to); fig.remove(); track.insertBefore(fig, track.children[to] ?? null); go(to); show(); };
+      const cover = act('Make it the cover', () => shift(0)), sooner = act('Move earlier', () => shift(at() - 1)), later = act('Move later', () => shift(at() + 1));
+      const away = act('Remove', () => { const i = at(); removed = [d.photos.splice(i, 1)[0], i]; track.children[i].remove(); touch(); drawPhotos(); if (!d.photos.length) { dlg.close(); return; } go(Math.min(i, d.photos.length - 1)); show(); });
+      const undo = act('Put it back', () => { const [p, i] = removed; removed = null; d.photos.splice(i, 0, p); track.insertBefore(figure(p), track.children[i] ?? null); touch(); drawPhotos(); go(i); show(); });
+      const room = h('input', { id: 'room', list: 'rooms', placeholder: 'For example, Kitchen', oninput: () => { const p = d.photos[at()]; p.room = room.value.trim(); delete p.ar; touch(); } });
+      const flat = (name, text, run) => { const b = h('button', { type: 'button', ariaLabel: text, onclick: run }); b.innerHTML = `<svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`; return b; };
+      const back = flat('back', 'Previous photo', () => go(at() - 1, 'smooth')), on = flat('arrow', 'Next photo', () => go(at() + 1, 'smooth')), shut = flat('close', 'Close', () => dlg.close());
+      shut.dataset.close = '';
+      const show = () => {
+        const i = at(), n = d.photos.length;
+        label.textContent = `Photo ${i + 1} of ${n}${i ? '' : ', cover'}`; back.disabled = !i; on.disabled = i === n - 1; cover.disabled = sooner.disabled = !i; later.disabled = i === n - 1; undo.hidden = !removed;
+        if (document.activeElement !== room) room.value = d.photos[i].room ?? '';
+        for (const [k, f] of [...track.children].entries()) if (k !== i && f.classList.contains('near')) { f.classList.remove('near'); f.querySelector('img').style.width = ''; }
+      };
+      const dlg = h('dialog', { className: 'viewer edit', ariaLabel: 'Photos of this home', onclose: () => { const i = at(); near.disconnect(); dlg.remove(); drawPhotos(); grid.children[i]?.querySelector('button').focus(); } },
+        h('div', { className: 'viewer-top' }, back, label, on, shut), track,
+        h('div', { className: 'look-tools' }, h('div', {}, cover, sooner, later, away, undo), h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), room)));
+      dlg.addEventListener('keydown', (e) => { if (e.target !== room && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(at() + (e.key === 'ArrowRight' ? 1 : -1), 'smooth'); } });
+      track.addEventListener('scroll', () => { if (dlg.open) show(); }, { passive: true });
+      track.append(...d.photos.map(figure)); root.append(dlg); dlg.showModal(); go(first); show(); track.focus();
     };
     dragOrder(grid, move);
     const add = async (files, to) => {
@@ -371,7 +417,7 @@ function start(root) {
     const drawPlan = () => planBox.replaceChildren(d.plan ? h('div', { className: 'plan-row' }, d.plan.url ? h('img', { src: d.plan.url, alt: 'Floor plan' }) : thumb(d.plan), h('button', { type: 'button', className: 'btn line small', onclick: () => { delete d.plan; touch(); drawPlan(); } }, 'Remove the floor plan'))
       : h('label', { className: 'btn line file' }, 'Add a floor plan', h('input', { type: 'file', accept: 'image/*', onchange: (e) => add([...e.target.files], (p) => { d.plan = p; drawPlan(); }) })));
     const photoGroup = isHome && h('section', { className: 'photo-step' }, h('h2', {}, 'Photos'),
-      h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), how, grid, tools, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
+      h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), how, grid, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
 
     /* The standard listing */
     const where = () => { const quarter = d.neighbourhood ?? '', ar = inLanguage({ ...d, photos: [], neighbourhood: quarter }, 'ar', '').neighbourhood; return { en: quarter, ar, place: names[d.area], placeAr: arabic[d.area] }; };
@@ -551,14 +597,14 @@ async function live() {
   const el = mainOf(plain.admin).querySelector('[data-admin]'), { names, parts, regions } = JSON.parse(el.dataset.places), added = new Map(), large = {};
   setWords(JSON.parse(el.dataset.words));
   const built = await (await fetch(el.dataset.src)).json();
-  for (const [id, x] of Object.entries(built.homes)) if (plain[`homes-${id}`]) for (const [i, f] of [...mainOf(plain[`homes-${id}`]).querySelectorAll('.viewer-track img')].entries()) if (x.photos[i]) large[x.photos[i].file] = f.dataset.src;
+  for (const [id, x] of Object.entries(built.homes)) if (plain[`homes-${id}`]) for (const [i, f] of [...mainOf(plain[`homes-${id}`]).querySelectorAll('.viewer-track img')].entries()) if (x.photos[i]) large[x.photos[i].file] = { src: f.dataset.src, w: f.getAttribute('width'), h: f.getAttribute('height') };
   const draw = () => {
     for (const k of Object.keys(pages)) if (plain[k]) pages[k].main = plain[k]; else delete pages[k];
     for (const [id, { home, src }] of added) for (const lang of ['en', 'ar']) {
       const at = lang === 'ar' ? 'ar-' : '', isOne = (k) => k.startsWith(`${at}homes-`), front = lang === 'ar' ? 'ar' : 'home';
       const key = `${at}homes-${id}`, before = built.homes[id], from = home ?? before, places = [...new Set([from.area, parts[from.area], before?.area, parts[before?.area]].filter(Boolean))], gone = !home || home.status === 'hidden';
       const near = plain[key] ?? Object.entries(plain).find(([k, m]) => isOne(k) && m.includes(`href="#${at}${from.area}-homes">`))?.[1], some = Object.keys(plain).find(isOne);
-      const ctx = { lang, place: names[lang][from.area], town: `${names.en[from.area]}, ${regions[from.area]}`, areas: places.join(' '), href: `#${key}`, path: `/homes/${id}/`, sameArea: !!near, sameHome: !!plain[key], number: el.dataset.whatsapp, site: el.dataset.site, src };
+      const ctx = { lang, place: names[lang][from.area], town: `${names.en[from.area]}, ${regions[from.area]}`, areas: places.join(' '), href: `#${key}`, path: `/homes/${id}/`, sameArea: !!near, sameHome: !!plain[key], number: el.dataset.whatsapp, site: el.dataset.site, src, dims: (f) => large[f] };
       if (gone) delete pages[key]; else pages[key] = { body: pages[some]?.body ?? 'has-bar', main: homePage(near ?? plain[some], home, ctx) };
       for (const k of [front, `${at}homes`, ...places.flatMap((a) => [`${at}${a}`, `${at}${a}-homes`])]) {
         if (!pages[k]) continue;
@@ -570,8 +616,8 @@ async function live() {
       }
     }
   };
-  const put = (id, home, kept) => { added.delete(id); added.set(id, { home, src: (f) => kept?.url(f) ?? large[f] ?? built.thumbs[f] ?? '' }); draw(); };
-  window.prosperoLive = { put };
+  const put = (id, home, kept) => { added.delete(id); added.set(id, { home, src: (f) => kept?.url(f) ?? large[f]?.src ?? built.thumbs[f] ?? '' }); draw(); };
+  window.prosperoLive = { put, large: (f) => large[f]?.src };
   const s = await shelf().catch(() => null), kept = s ? (await s.load(['homes'])).homes : {}, all = Object.entries(kept);
   /* What was found nearby since the last save is shown too. */
   for (const [id, v] of all) if (v || built.homes[id]) put(id, v && { nearby: built.homes[id]?.nearby, ...v }, s);

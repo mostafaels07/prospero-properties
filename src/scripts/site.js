@@ -216,22 +216,24 @@ function badges(root) {
 }
 
 /* ---------- Gallery and photo viewer ---------- */
-/* A strip of photos, side by side. Which one is at its starting edge, and how far away each one is. */
-const edge = (el) => { const b = el.getBoundingClientRect(); return way() > 0 ? b.left : -b.right; };
-const gaps = (strip) => [...strip.children].map((c) => edge(c) - edge(strip));
-const nearest = (g) => g.reduce((best, x, i) => (Math.abs(x) < Math.abs(g[best]) ? i : best), 0);
-const atEnd = (strip) => Math.abs(strip.scrollLeft) + strip.clientWidth > strip.scrollWidth - 3;
-const photoIn = (strip) => (atEnd(strip) && strip.scrollLeft ? strip.children.length - 1 : nearest(gaps(strip)));
+/* A strip of photos, side by side, some wide and some tall. How far it has to scroll to bring each one to the middle, as far as it can go. */
+const at = (strip) => Math.abs(strip.scrollLeft);
+const atEnd = (strip) => at(strip) + strip.clientWidth > strip.scrollWidth - 3;
+function stops(strip) {
+  const box = strip.getBoundingClientRect(), end = strip.scrollWidth - strip.clientWidth;
+  return [...strip.children].map((c) => { const b = c.getBoundingClientRect(); return Math.max(0, Math.min(end, at(strip) + (way() > 0 ? b.left - box.left : box.right - b.right) - (box.width - b.width) / 2)); });
+}
+const photoIn = (strip) => { const now = at(strip), all = stops(strip); return atEnd(strip) && now ? all.length - 1 : all.reduce((best, x, i) => (Math.abs(x - now) < Math.abs(all[best] - now) ? i : best), 0); };
 function count(strip) {
   const bar = $('[data-flip]', strip.parentElement);
   if (!bar) return;
   $('[data-counter]', bar).textContent = say('{i} of {n}', { i: photoIn(strip) + 1, n: strip.children.length });
   const [back, on] = $$('[data-flip-by]', bar);
-  back.disabled = Math.abs(strip.scrollLeft) < 3; on.disabled = atEnd(strip);
+  back.disabled = at(strip) < 3; on.disabled = atEnd(strip);
 }
 function flip(strip, by) {
-  const g = gaps(strip);
-  strip.scrollBy({ left: way() * (g[nearest(g) + by] ?? 0), behavior });
+  const now = at(strip), next = by > 0 ? stops(strip).find((x) => x > now + 3) : stops(strip).reverse().find((x) => x < now - 3);
+  if (next !== undefined) strip.scrollTo({ left: way() * next, behavior });
 }
 function gallery(root) {
   for (const strip of $$('[data-strip]', root)) { let wait; strip.addEventListener('scroll', () => { wait ||= requestAnimationFrame(() => { wait = 0; count(strip); }); }, { passive: true }); }

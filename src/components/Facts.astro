@@ -17,7 +17,7 @@ const more: Fact[] = ([['floor', h.floor, t('Floor')], ['view', h.size && h.view
 {row ? (
   <ul class="facts-row">
     {(bar ? inRow.slice(0, known.length || 2) : [...new Set([...inRow, plot, pool])]).filter((f) => !!f).map((f) => (
-      <li title={`${f.value} ${f.label.toLowerCase()}`}><Icon name={f.icon} size={bar ? 17 : 22} /><span class="vh">{['area', 'bed', 'bath'].includes(f.icon) ? `${f.label}: ` : ''}</span>{f.icon === 'pool' ? f.label : f.icon === 'view' ? t('{what} view', { what: f.value }) : f === plot ? t(`{size} ${f.icon}`, { size: f.value }) : f.value}</li>
+      <li title={`${f.value} ${f.label.toLowerCase()}`}><Icon name={f.icon} size={bar ? 17 : 22} /><span class="vh">{['area', 'bed', 'bath'].includes(f.icon) ? `${f.label}: ` : ''}</span>{f.icon === 'pool' ? f.label : f.icon === 'view' ? t('{what} view', { what: f.value }) : f === plot && !(f.icon === 'garden' && h.garden === true) ? t(`{size} ${f.icon}`, { size: f.value }) : f.value}</li>
     ))}
   </ul>
 ) : (

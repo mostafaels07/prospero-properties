@@ -17,7 +17,8 @@ const homes = defineCollection({
     purpose: z.enum(['sale', 'rent']), price: z.number().positive().nullable().default(null),
     /** Empty means not known yet. The page then leads with the pool, the view and the furniture. */
     bedrooms: z.number().int().min(0).nullable().default(null), bathrooms: z.number().int().min(0).nullable().default(null),
-    size: z.number().positive().nullable().default(null), land: z.number().positive().optional(), garden: z.number().positive().optional(), terrace: z.number().positive().optional(),
+    size: z.number().positive().nullable().default(null), land: z.number().positive().optional(), /** Its size in m², or true when there is one and its size is not known yet. */
+    garden: z.union([z.number().positive(), z.literal(true)]).optional(), terrace: z.number().positive().optional(),
     pool: z.enum(['', 'private', 'shared']).default(''), view: z.string().default(''),
     floor: z.string().default(''), parking: z.number().int().default(0),
     finishing: z.string().default(''), furnished: z.string().default(''), delivery: z.string().default(''), payment: z.string().default(''),

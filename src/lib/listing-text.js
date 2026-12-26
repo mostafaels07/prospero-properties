@@ -73,6 +73,7 @@ export function readListing(header = '', text = '', { places = [], quarters = []
   out.land = first(all, [`(?:plot|land)(?:\\s+(?:size|area))?\\s*(?::|=|–|-|of|is)?\\s*${N}${M2}`, `${N}${M2}\\s*(?:of\\s+)?(?:seafront |lakefront |corner |private )?(?:plot|land)`, `مساحة الأرض\\s*:?\\s*${N}`], area);
   out.size = first(all, [`(?:built[\\s-]*up(?:\\s+area)?|bua|built(?:\\s+area)?|internal area|unit (?:size|area)|living area)\\s*(?::|=|–|-|of|is)?\\s*${N}${M2}`, `${N}${M2}\\s*(?:built|bua|of living)`, `مساحة (?:المباني|البناء)\\s*:?\\s*${N}`], area);
   out.garden = first(all, [`garden(?:\\s+(?:size|area))?\\s*(?::|=|–|-|of)?\\s*${N}${M2}`, `${N}${M2}\\s*(?:private |landscaped )?garden`], area);
+  if (!out.garden && /\b(?:private|own|landscaped)\s+(?:\w+\s+)?garden\b(?!\s+views?)|\bgarden\s+(?:apartment|apt|flat|duplex)\b|\bwith (?:a |its )?garden\b(?!\s+views?)|حديقة خاصة|بحديقة/i.test(real)) out.garden = true;
   out.terrace = first(all, [`(?:roof|terrace)(?:\\s+(?:size|area))?\\s*(?::|=|–|-|of)?\\s*${N}${M2}`, `${N}${M2}\\s*(?:private |open )?(?:roof|terrace)`], area);
   /* One figure in the header with no word beside it: the plot of a house, the inside of a flat. */
   const lone = first(head, [`${N}${M2}`], area);

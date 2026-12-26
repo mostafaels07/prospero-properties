@@ -67,7 +67,7 @@ export function standard(header, text, h, where) {
 
   /* About */
   const inside = [h.bedrooms && `${h.bedrooms} bedroom${h.bedrooms > 1 ? 's' : ''}`, h.bathrooms && `${h.bathrooms} bathroom${h.bathrooms > 1 ? 's' : ''}`].filter(Boolean), insideAr = [h.bedrooms && count(h.bedrooms, ['غرفة نوم واحدة', 'غرفتا نوم', '# غرف نوم', '# غرفة نوم']), h.bathrooms && count(h.bathrooms, ['حمام واحد', 'حمامان', '# حمامات', '# حمامًا'])].filter(Boolean);
-  const measure = [h.size && `a built area of ${m2(h.size, 'm²')}`, h.land && `${m2(h.land, 'm²')} of land`, h.garden && `a ${m2(h.garden, 'm²')} garden`, h.terrace && `a ${m2(h.terrace, 'm²')} terrace`].filter(Boolean), measureAr = [h.size && `مساحة مبنية ${m2(h.size, 'م²')}`, h.land && `أرض ${m2(h.land, 'م²')}`, h.garden && `حديقة ${m2(h.garden, 'م²')}`, h.terrace && `تراس ${m2(h.terrace, 'م²')}`].filter(Boolean);
+  const measure = [h.size && `a built area of ${m2(h.size, 'm²')}`, h.land && `${m2(h.land, 'm²')} of land`, h.garden && (h.garden === true ? 'a garden' : `a ${m2(h.garden, 'm²')} garden`), h.terrace && `a ${m2(h.terrace, 'm²')} terrace`].filter(Boolean), measureAr = [h.size && `مساحة مبنية ${m2(h.size, 'م²')}`, h.land && `أرض ${m2(h.land, 'م²')}`, h.garden && (h.garden === true ? 'حديقة' : `حديقة ${m2(h.garden, 'م²')}`), h.terrace && `تراس ${m2(h.terrace, 'م²')}`].filter(Boolean);
   const plus = [h.pool && `a ${h.pool} pool`, see].filter(Boolean), plusAr = [h.pool && (h.pool === 'private' ? 'حمام سباحة خاص' : 'حمام سباحة مشترك'), seeAr && `إطلالة على ${seeAr}`].filter(Boolean);
   const near = where.en ? `in ${where.en}, ${where.place}` : at, nearAr = where.ar ? `${where.ar}، ${where.placeAr}` : where.placeAr;
   const lead = `${furnished ? 'furnished ' : ''}${noun}`;

@@ -12,7 +12,7 @@ export const m2 = (n: number, lang: Lang = 'en') => translator(lang)('{size} m²
 
 /** The numbers people look for first, each with its icon. Used on the home's page, its card, its link picture and in the message. */
 export type Fact = { icon: string; value: string; label: string };
-type Sized = { bedrooms: number | null; bathrooms: number | null; size: number | null; land?: number; garden?: number; terrace?: number; pool: string; parking: number; view: string; furnished: string; delivery: string };
+type Sized = { bedrooms: number | null; bathrooms: number | null; size: number | null; land?: number; garden?: number | true; terrace?: number; pool: string; parking: number; view: string; furnished: string; delivery: string };
 export function keyFacts(h: Sized, lang: Lang = 'en'): Fact[] {
   const t = translator(lang);
   const list: (Fact | false | undefined | null | 0 | '')[] = [
@@ -20,7 +20,7 @@ export function keyFacts(h: Sized, lang: Lang = 'en'): Fact[] {
     h.bedrooms !== null && { icon: 'bed', value: h.bedrooms ? String(h.bedrooms) : t('Studio'), label: t('Bedroom|Bedrooms', { n: h.bedrooms || 1 }) },
     h.bathrooms !== null && { icon: 'bath', value: String(h.bathrooms), label: t('Bathroom|Bathrooms', { n: h.bathrooms }) },
     h.land && { icon: 'land', value: m2(h.land, lang), label: t('Land') },
-    h.garden && { icon: 'garden', value: m2(h.garden, lang), label: t('Garden') },
+    h.garden && (h.garden === true ? { icon: 'garden', value: t('Garden'), label: t('Size on request') } : { icon: 'garden', value: m2(h.garden, lang), label: t('Garden') }),
     h.terrace && { icon: 'terrace', value: m2(h.terrace, lang), label: t('Terrace') },
     h.pool && { icon: 'pool', value: h.pool === 'private' ? t('Private') : t('Shared'), label: t('Pool') },
     h.parking && { icon: 'parking', value: String(h.parking), label: t('Parking space|Parking spaces', { n: h.parking }) },
@@ -34,7 +34,7 @@ export function keyFacts(h: Sized, lang: Lang = 'en'): Fact[] {
 /** The outside space that matters most: land for a house, else a garden, else a terrace. */
 export function outside(h: Sized, lang: Lang = 'en') {
   const t = translator(lang);
-  return h.land ? t('{size} land', { size: m2(h.land, lang) }) : h.garden ? t('{size} garden', { size: m2(h.garden, lang) }) : h.terrace ? t('{size} terrace', { size: m2(h.terrace, lang) }) : '';
+  return h.land ? t('{size} land', { size: m2(h.land, lang) }) : h.garden === true ? t('garden') : h.garden ? t('{size} garden', { size: m2(h.garden, lang) }) : h.terrace ? t('{size} terrace', { size: m2(h.terrace, lang) }) : '';
 }
 export const poolText = (h: Sized, lang: Lang = 'en') => (h.pool ? translator(lang)(h.pool === 'private' ? 'Private pool' : 'Shared pool') : '');
 /** What a photo shows, for people who cannot see it: "Furnished villa in Shedwan, the villa and the pool" */

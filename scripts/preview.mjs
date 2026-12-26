@@ -51,7 +51,7 @@ for (const f of walk(dist)) {
   if (!/^(_astro|brand|badge|light|og\/homes|og\/ar\/homes)\//.test(r) && r !== 'favicon.svg') continue;
   const to = path.join(out, plain(r));
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  if (r.endsWith('.css')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
+  if (r.endsWith('.css')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url(').replace(/url\((['"]?)\/brand\//g, 'url($1../brand/'));
   else fs.copyFileSync(f, to);
 }
 const data = JSON.parse(fs.readFileSync(`${dist}/admin/data.json`, 'utf8'));

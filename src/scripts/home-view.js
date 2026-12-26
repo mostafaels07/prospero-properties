@@ -37,7 +37,7 @@ export function price(h, lang = 'en') {
   const t = speak(lang), sum = h.price && t('EGP {sum}', { sum: Number(h.price).toLocaleString('en-US') });
   return !sum ? t('Price on request') : h.purpose === 'rent' ? t('{price} a month', { price: sum }) : sum;
 }
-const outside = (h, lang) => { const t = speak(lang), k = ['land', 'garden', 'terrace'].find((x) => h[x]); return k ? t(`{size} ${k}`, { size: m2(h[k], lang) }) : ''; };
+const outside = (h, lang) => { const t = speak(lang), k = ['land', 'garden', 'terrace'].find((x) => h[x]); return k ? (h[k] === true ? t('garden') : t(`{size} ${k}`, { size: m2(h[k], lang) })) : ''; };
 const rooms = (h, lang) => { const t = speak(lang); return join([has(h.bedrooms) && (h.bedrooms ? t('{n} bedroom|{n} bedrooms', { n: h.bedrooms }) : t('Studio')), has(h.bathrooms) && t('{n} bathroom|{n} bathrooms', { n: h.bathrooms })], lang); };
 const pool = (h, lang) => (h.pool ? speak(lang)(h.pool === 'private' ? 'Private pool' : 'Shared pool') : '');
 const sizes = (h, lang) => { const t = speak(lang); return cap(join([h.size && t('{size} built', { size: m2(h.size, lang) }), outside(h, lang), pool(h, lang).toLowerCase(), !h.size && h.view && t('{what} view', { what: h.view }).toLowerCase(), !h.size && h.furnished?.toLowerCase()], lang)); };
@@ -52,7 +52,7 @@ function facts(h, lang) {
   const t = speak(lang);
   return [
     h.size && ['area', m2(h.size, lang), t('Built area')], has(h.bedrooms) && ['bed', h.bedrooms || t('Studio'), t('Bedroom|Bedrooms', { n: h.bedrooms || 1 })], has(h.bathrooms) && ['bath', h.bathrooms, t('Bathroom|Bathrooms', { n: h.bathrooms })],
-    h.land && ['land', m2(h.land, lang), t('Land')], h.garden && ['garden', m2(h.garden, lang), t('Garden')], h.terrace && ['terrace', m2(h.terrace, lang), t('Terrace')], h.pool && ['pool', t(cap(h.pool)), t('Pool')], h.parking && ['parking', h.parking, t('Parking space|Parking spaces', { n: h.parking })],
+    h.land && ['land', m2(h.land, lang), t('Land')], h.garden && ['garden', h.garden === true ? t('Garden') : m2(h.garden, lang), t(h.garden === true ? 'Size on request' : 'Garden')], h.terrace && ['terrace', m2(h.terrace, lang), t('Terrace')], h.pool && ['pool', t(cap(h.pool)), t('Pool')], h.parking && ['parking', h.parking, t('Parking space|Parking spaces', { n: h.parking })],
     !h.size && h.view && ['view', h.view, t('View')], !h.size && h.furnished && ['sofa', h.furnished, t('Furniture')], !h.size && h.delivery && ['key', h.delivery, t('Handover')],
   ].filter(Boolean);
 }
@@ -63,7 +63,7 @@ function extra(h, lang) {
 function row(h, lang, size = 22, max = 9) {
   const t = speak(lang), all = facts(h, lang), sure = all.filter(([i]) => ['area', 'bed', 'bath'].includes(i)), out = all.find(([i]) => ['land', 'garden', 'terrace'].includes(i));
   const short = [...new Set([...(sure.length ? sure : all.filter(([i]) => ['pool', 'view', 'sofa'].includes(i))), out, all.find(([i]) => i === 'pool')])].filter(Boolean);
-  return short.slice(0, max).map(([i, v, l]) => `<li>${icon(i, size)}${esc(i === 'pool' ? l : i === 'view' ? t('{what} view', { what: v }) : ['land', 'garden', 'terrace'].includes(i) ? t(`{size} ${i}`, { size: v }) : v)}</li>`).join('');
+  return short.slice(0, max).map(([i, v, l]) => `<li>${icon(i, size)}${esc(i === 'pool' ? l : i === 'view' ? t('{what} view', { what: v }) : ['land', 'garden', 'terrace'].includes(i) && h[i] !== true ? t(`{size} ${i}`, { size: v }) : v)}</li>`).join('');
 }
 
 /** The text of a home: headings, paragraphs and lists, in the order they were written. */
@@ -71,6 +71,8 @@ export const story = (text) => textBlocks(text).map((b) => (b.head ? `<h3>${esc(
 
 const parse = (html) => new DOMParser().parseFromString(`<main>${html}</main>`, 'text/html').querySelector('main');
 const alt = (h, p, lang) => join([h.title, p.room && p.room.charAt(0).toLowerCase() + p.room.slice(1)], lang);
+/** Written beside a photo where it is known, so the page does not move while photos load. */
+const shape = (ctx, p) => { const d = ctx.dims?.(p.file); return d?.w ? ` width="${d.w}" height="${d.h}"` : ''; };
 const wa = (number, text) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 function setFlip(box, total, t) {
   const bar = box.querySelector('[data-flip]');
@@ -82,7 +84,7 @@ function setFlip(box, total, t) {
 export function homePage(html, home, ctx) {
   const { lang } = ctx, t = speak(lang), h = inLanguage(home, lang, ctx.place), at = lang === 'ar' ? 'ar-' : '';
   const m = parse(html), $ = (s) => m.querySelector(s), pics = h.photos.map((p) => [ctx.src(p.file), p]), link = `${ctx.site}${lang === 'ar' ? '/ar' : ''}${ctx.path}`, text = message(h, ctx.place, link, lang), name = join([h.title, ctx.place], lang);
-  $('.frames').innerHTML = pics.map(([src, p], i) => `<button type="button" data-open-photo="${i}" aria-label="${esc(p.room ? t('Open photo {i} of {n}: {room}', { i: i + 1, n: pics.length, room: p.room }) : t('Open photo {i} of {n}', { i: i + 1, n: pics.length }))}"><img src="${esc(src)}" alt="${esc(alt(h, p, lang))}" loading="${i > 1 ? 'lazy' : 'eager'}"></button>`).join('');
+  $('.frames').innerHTML = pics.map(([src, p], i) => `<button type="button" data-open-photo="${i}" aria-label="${esc(p.room ? t('Open photo {i} of {n}: {room}', { i: i + 1, n: pics.length, room: p.room }) : t('Open photo {i} of {n}', { i: i + 1, n: pics.length }))}"><img src="${esc(src)}"${shape(ctx, p)} alt="${esc(alt(h, p, lang))}" loading="${i > 1 ? 'lazy' : 'eager'}"></button>`).join('');
   $('.viewer-track').innerHTML = pics.map(([src, p]) => `<figure data-room="${esc(p.room)}"><img data-src="${esc(src)}" alt="${esc(alt(h, p, lang))}"></figure>`).join('');
   setFlip($('.gallery'), pics.length, t);
   const crumb = [...m.querySelectorAll('.crumbs a')].at(-1); crumb.textContent = ctx.place; crumb.setAttribute('href', `#${at}${h.area}-homes`);
@@ -127,7 +129,7 @@ export function homeCard(html, home, ctx) {
   const a = parse(html).querySelector('article.home').cloneNode(true), $ = (s) => a.querySelector(s);
   Object.assign(a.dataset, { area: ctx.areas, purpose: h.purpose, type: h.type ?? '', beds: h.bedrooms ?? '', price: h.price ?? 0, size: h.size ?? 0, updated: h.updated, added: '' });
   const strip = $('.strip'); strip.setAttribute('href', ctx.href); strip.setAttribute('aria-label', t('Photos of {home}', { home: h.title }));
-  strip.innerHTML = h.photos.map((p, i) => `<img src="${esc(ctx.src(p.file))}" alt="${esc(alt(h, p, lang))}" loading="${i ? 'lazy' : 'eager'}">`).join('');
+  strip.innerHTML = h.photos.map((p, i) => `<img src="${esc(ctx.src(p.file))}"${shape(ctx, p)} alt="${esc(alt(h, p, lang))}" loading="${i ? 'lazy' : 'eager'}">`).join('');
   setFlip($('.shot'), h.photos.length, t);
   $('.price').innerHTML = `${esc(price(h, lang))}<span>${esc(t(h.status !== 'available' ? cap(h.status) : h.purpose === 'rent' ? 'For rent' : 'For sale'))}</span>`;
   const link = $('.cap :is(h2, h3) a'); link.setAttribute('href', ctx.href); link.textContent = h.title;
