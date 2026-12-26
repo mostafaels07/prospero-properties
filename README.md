@@ -6,10 +6,19 @@ The website for prosperoproperties.org. It is a static Astro site: no database, 
 
 Open `/admin/` on the live site to add or edit homes, places and news from a phone. Each save is one commit to `main`, and the host rebuilds the site.
 
-- The first photo of a home is its cover and its WhatsApp picture.
+- A home needs three things: photos, a header and a text. The price, place, bedrooms, sizes, pool and view are read from the text (`src/lib/listing-text.js`) and can be changed by hand. The facts a text does not give are left out.
+- The first photo of a home is its cover and its WhatsApp picture. Photos are shown whole, as they were sent. They are never cropped.
 - Built area, land, garden, terrace, pool, bedrooms, bathrooms and parking show as icons. Leave a field empty and its icon is left out.
 - Sample homes stay on the site, marked as samples and after the real ones, while `samples` is `true` in `src/data/site.ts`. Set it to `false` before launch.
 - Sample homes, `/admin/` and the embed are never shown to search engines.
+
+### The same from a computer
+
+Put the photos in a folder with a `text.txt`: the header on the first line, the text below it. Then:
+
+    node scripts/add-home.mjs path/to/folder --dry
+
+It prints the facts it read and what is still missing. Run it again without `--dry` to add the home. Photos keep the order of their file names, or of an `order.txt` with one file name a line. Any fact can be given by hand, such as `--price 35000000`, `--bedrooms 5` or `--area jefaira`. A price in dollars needs the day's rate: `--rate 53.98`.
 
 ## Settings
 

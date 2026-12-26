@@ -60,27 +60,26 @@ fs.writeFileSync(`${out}/admin-data.json`, plain(JSON.stringify(data)));
 /** The bar at the top and the foot of the page, which change with the language. */
 const top = (h) => relative(part(h, /<header class="top"[\s\S]*?<\/header>/));
 const foot = (h, note) => relative(part(h, /<footer class="foot[^"]*"[\s\S]*<\/footer>/)).replace('</footer>', `<p class="wrap"><a href="#admin">${note}</a></p></footer>`);
-const frame = { en: { top: top(home), foot: foot(home, 'Preview only: try the listing manager') }, ar: { top: top(arabic), foot: foot(arabic, 'للمعاينة فقط: جرّب إدارة الوحدات') } };
+const frame = { en: { top: top(home), foot: foot(home, 'Add or edit your homes') }, ar: { top: top(arabic), foot: foot(arabic, 'أضف وحداتك أو عدّلها') } };
 fs.writeFileSync(`${out}/pages.json`, plain(JSON.stringify({ pages, frame })));
 
 const router = `
 {
-  window.prosperoPreview = true;
   window.prosperoQuery = '';
   const main = document.getElementById('main'), root = document.documentElement;
   const key = (p) => p.replace(/^\\/|\\/$/g, '').replace(/\\//g, '-') || 'home';
-  const load = fetch('pages.json').then((r) => r.json());
+  const load = window.prosperoPreview = fetch('pages.json').then((r) => r.json());
   let now = 'home', at = '';
   /** The same page in the other language: "mivida-prices" and "ar-mivida-prices", "home" and "ar". */
   const twin = (k) => (k === 'ar' ? 'home' : k === 'home' ? 'ar' : k.startsWith('ar-') ? k.slice(3) : 'ar-' + k);
-  const speak = (frame) => {
+  const speak = (frame, pages) => {
     const lang = now === 'ar' || now.startsWith('ar-') ? 'ar' : 'en';
     if (root.lang !== lang) {
       root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.querySelector('.top').outerHTML = frame[lang].top;
       document.querySelector('.foot').outerHTML = frame[lang].foot;
     }
-    for (const a of document.querySelectorAll('a.lang')) a.setAttribute('href', '#' + (now === 'admin' ? 'ar' : twin(now)));
+    for (const a of document.querySelectorAll('a.lang')) a.setAttribute('href', '#' + (now === 'admin' || !pages[twin(now)] ? 'ar' : twin(now)));
   };
   const mark = () => {
     for (const a of document.querySelectorAll('.top .links a')) {
@@ -98,7 +97,7 @@ const router = `
       document.body.className = p.body;
       for (const l of document.querySelectorAll('[data-admin-css]')) l.media = want === 'admin' ? 'all' : 'not all';
       now = want;
-      speak(frame);
+      speak(frame, pages);
       mark();
       if (window.prosperoInit) window.prosperoInit(main);
       if (window.prosperoAdmin) window.prosperoAdmin(main);
@@ -109,6 +108,8 @@ const router = `
     if (spot) { spot.style.background = 'var(--wash)'; spot.scrollIntoView({ block: 'center', behavior: 'instant' }); }
     else scrollTo({ top: 0, behavior: 'instant' });
   };
+  /** Draws the open page again, after a home was added to it. */
+  window.prosperoShow = async () => { const { pages } = await load; if (now === 'admin' || !pages[now]) return; const y = scrollY; main.innerHTML = pages[now].main; if (window.prosperoInit) window.prosperoInit(main); scrollTo({ top: y, behavior: 'instant' }); };
   addEventListener('hashchange', show);
   addEventListener('load', () => { if (location.hash.length > 1) show(); });
   document.addEventListener('click', (e) => {
@@ -132,7 +133,7 @@ fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Prospero Properties preview</title>
-<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to seven places in Egypt, a price tracker, a buying cost calculator, articles, and a form for owners to list a home, and a listing manager demo. In English and Arabic. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
+<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to eight places in Egypt, a price tracker, a buying cost calculator, articles, and a form for owners to list a home, and a page to add homes with photos, a header and a text. In English and Arabic. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}

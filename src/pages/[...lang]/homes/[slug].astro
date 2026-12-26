@@ -7,9 +7,10 @@ import Flip from '../../../components/Flip.astro';
 import HomeCard from '../../../components/HomeCard.astro';
 import Calculator from '../../../components/Calculator.astro';
 import { areaBySlug, areaLabel, getHomes, getPlaces, homeAreas, isIn, photo, placeUrl } from '../../../lib/data';
-import { longDate, m2, mapsUrl, openHours, outside, poolText, priceText, rooms, statusText, words } from '../../../lib/util';
+import { longDate, m2, mapsUrl, openHours, outside, photoAlt, poolText, priceText, rooms, statusText, words } from '../../../lib/util';
 import { hello, homeMessage, intents, waLink } from '../../../lib/whatsapp';
 import { homeListing } from '../../../lib/schema';
+import { opening, textBlocks } from '../../../lib/listing-text.js';
 import { kinds, site } from '../../../data/site';
 import { bare, both, joined, langOf, picture, to, translator } from '../../../i18n';
 const lang = langOf(Astro.url), t = translator(lang);
@@ -35,18 +36,19 @@ const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file)
 const spec = joined([...rooms(h, lang), h.size ? m2(h.size, lang) : '', outside(h, lang), poolText(h, lang), ...(h.size ? [] : [h.view && t('{what} view', { what: h.view }), h.furnished])].filter(Boolean).map((x, i) => (i ? x.toLowerCase() : x)), lang);
 const intro = `${spec}. ${priceText(h, lang)}`;
 const offer = t(h.purpose === 'rent' ? '{type} for rent' : '{type} for sale', { type: t(h.type) });
-const desc = words(`${t('{what} in {a}', { what: offer, a: area.name })}: ${intro}. ${h.headline || h.description}`, 155);
+const desc = words(`${t('{what} in {a}', { what: offer, a: area.name })}: ${intro}. ${h.headline || opening(h.description)}`, 155);
+const story = textBlocks(h.description);
 const name = joined([h.title, area.name], lang);
 /* A description with no Arabic yet is shown as it was written. */
 const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined : 'ltr';
 ---
-<Base title={name} description={desc} og={og} ogTitle={name} ogDescription={intro} ogAlt={joined([h.title, h.photos[0].room.toLowerCase()], lang)}
+<Base title={name} description={desc} og={og} ogTitle={name} ogDescription={intro} ogAlt={photoAlt(h.title, h.photos[0].room, lang)}
   noindex={h.sample} schema={h.sample ? [] : [homeListing(h, area, [og, ...full.map((f) => f.src)], lang)]} crumbs={[[t('Homes'), '/homes/'], [area.name, `/${area.slug}/homes/`], [h.title, bare(h.url)]]} bodyClass="has-bar" ask={hello(lang, 'I have a question about {home} ({ref}). {url}', { home: h.title, ref: h.ref, url: site.url + h.url })}>
   <div slot="hero" class="gallery">
     <div class="frames" data-strip tabindex="0" role="group" aria-label={t('Photos')}>
       {h.photos.map((p, i) => (
-        <button type="button" data-open-photo={i} aria-label={t('Open photo {i} of {n}: {room}', { i: i + 1, n: h.photos.length, room: p.room })}>
-          <Image src={photo(p.file)} alt={joined([h.title, p.room.toLowerCase()], lang)} widths={[828, 1200, 1620]} sizes="(max-width:899px) 100vw, 1100px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+        <button type="button" data-open-photo={i} aria-label={p.room ? t('Open photo {i} of {n}: {room}', { i: i + 1, n: h.photos.length, room: p.room }) : t('Open photo {i} of {n}', { i: i + 1, n: h.photos.length })}>
+          <Image src={photo(p.file)} alt={photoAlt(h.title, p.room, lang)} widths={[828, 1200, 1620]} sizes="(max-width:899px) 100vw, 1100px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
         </button>
       ))}
     </div>
@@ -65,7 +67,7 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
         <p class="note tag">{joined([offer, h.status !== 'available' ? t(statusText[h.status]) : '', h.sample ? t('sample home with illustrated pictures') : '', t('ref {ref}', { ref: h.ref })].filter(Boolean), lang)}</p>
       </header>
       {h.features.length > 0 && <section><h2>{t('What it has')}</h2><ul class="ticks">{h.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>}
-      {(h.headline || h.description || h.video) && <section><h2>{t('About this home')}</h2>{h.headline && <p class="lead">{h.headline}</p>}<p class="story" dir={dir}>{h.description}</p>{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">{t('Watch the video tour')}</a></p>}</section>}
+      {(h.headline || h.description || h.video) && <section><h2>{t('About this home')}</h2>{h.headline && <p class="lead">{h.headline}</p>}{story.length > 0 && <div class="story" dir={dir}>{story.map((b) => (b.head ? <h3>{b.head}</h3> : b.list ? <ul class="points">{b.list.map((x: string) => <li>{x}</li>)}</ul> : <p>{b.text}</p>))}</div>}{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">{t('Watch the video tour')}</a></p>}</section>}
       {quarter && (
         <section>
           <h2>{t('About {a}', { a: quarter.name })}</h2>
@@ -112,7 +114,7 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
 
   <dialog class="viewer" data-viewer aria-label={t('Photos of {home}', { home: h.title })}>
     <div class="viewer-top"><span data-viewer-label></span><button type="button" data-viewer-close aria-label={t('Close photos')}><Icon name="close" size={26} /></button></div>
-    <div class="viewer-track" tabindex="0">{h.photos.map((p, i) => <figure data-room={p.room}><img data-src={full[i].src} width={full[i].attributes.width} height={full[i].attributes.height} alt={joined([h.title, p.room.toLowerCase()], lang)} /></figure>)}</div>
+    <div class="viewer-track" tabindex="0">{h.photos.map((p, i) => <figure data-room={p.room}><img data-src={full[i].src} width={full[i].attributes.width} height={full[i].attributes.height} alt={photoAlt(h.title, p.room, lang)} /></figure>)}</div>
     <button type="button" class="viewer-prev" data-viewer-prev aria-label={t('Previous photo')}><Icon name="back" size={26} /></button>
     <button type="button" class="viewer-next" data-viewer-next aria-label={t('Next photo')}><Icon name="arrow" size={26} /></button>
   </dialog>

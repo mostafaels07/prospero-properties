@@ -522,6 +522,12 @@ h2 + .reads { margin-top: clamp(26px, 3vw, 44px); }
 .listing-main .tag { margin-top: 6px; }
 .listing-main .lead { font-weight: 500; margin-bottom: 8px; }
 .listing-main .story { max-width: 42em; }
+.story > * + * { margin-top: 1em; }
+.story h3 { margin-top: 1.5em; font-size: 1.35rem; }
+.story h3 + * { margin-top: .5em; }
+.points { display: grid; gap: 8px; }
+.points li { position: relative; padding-inline-start: 22px; }
+.points li::before { content: ''; position: absolute; inset-inline-start: 0; top: .72em; width: 10px; border-top: 1px solid currentColor; }
 .around ul { border-bottom: 1px solid var(--line); margin-block: 22px; }
 .around li { display: grid; grid-template-columns: 1fr auto; gap: 1px 16px; border-top: 1px solid var(--line); padding-block: 14px; }
 .around li span:not(.now) { grid-column: 1; color: var(--mute); font-size: 1rem; }

@@ -2,6 +2,7 @@ import { site, kinds } from '../data/site';
 import type { Area, Home, News, Place } from './data';
 import { areaName } from './data';
 import { picture, to, type Lang } from '../i18n';
+import { opening } from './listing-text.js';
 
 const abs = (p: string) => new URL(p, site.url).href;
 export const orgId = `${site.url}/#company`;
@@ -45,7 +46,7 @@ export const eventItem = (n: News, a: Area) => ({
   location: { '@type': 'Place', name: a.name, address: { '@type': 'PostalAddress', addressLocality: a.name, addressCountry: 'EG' } },
 });
 export const homeListing = (h: Home, a: Area, images: string[], lang: Lang = 'en') => ({
-  '@type': 'RealEstateListing', name: h.title, description: h.description || h.headline || h.title, url: abs(h.url), inLanguage: lang, image: images.map(abs), dateModified: h.updated,
+  '@type': 'RealEstateListing', name: h.title, description: opening(h.description) || h.headline || h.title, url: abs(h.url), inLanguage: lang, image: images.map(abs), dateModified: h.updated,
   mainEntity: {
     '@type': ['Villa', 'Townhouse', 'Twin house'].includes(h.type) ? 'SingleFamilyResidence' : 'Apartment', name: h.title,
     ...(h.bedrooms !== null && { numberOfBedrooms: h.bedrooms }), ...(h.bathrooms !== null && { numberOfBathroomsTotal: h.bathrooms }), ...(h.size && { floorSize: { '@type': 'QuantitativeValue', value: h.size, unitCode: 'MTK' } }),

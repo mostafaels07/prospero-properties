@@ -1,4 +1,4 @@
-import { ifKnown, translator, type Lang } from '../i18n';
+import { ifKnown, joined, translator, type Lang } from '../i18n';
 
 export const money = (n: number, lang: Lang = 'en') => translator(lang)('EGP {sum}', { sum: n.toLocaleString('en-US') });
 export function priceText(h: { price: number | null; purpose: string }, lang: Lang = 'en') {
@@ -37,6 +37,8 @@ export function outside(h: Sized, lang: Lang = 'en') {
   return h.land ? t('{size} land', { size: m2(h.land, lang) }) : h.garden ? t('{size} garden', { size: m2(h.garden, lang) }) : h.terrace ? t('{size} terrace', { size: m2(h.terrace, lang) }) : '';
 }
 export const poolText = (h: Sized, lang: Lang = 'en') => (h.pool ? translator(lang)(h.pool === 'private' ? 'Private pool' : 'Shared pool') : '');
+/** What a photo shows, for people who cannot see it: "Furnished villa in Shedwan, the villa and the pool" */
+export const photoAlt = (title: string, room: string, lang: Lang = 'en') => joined([title, room && room.charAt(0).toLowerCase() + room.slice(1)].filter(Boolean), lang);
 /** "4 bedrooms, 5 bathrooms", with only what is known. */
 export const rooms = (h: Sized, lang: Lang = 'en') => [h.bedrooms !== null && beds(h.bedrooms, lang), h.bathrooms !== null && baths(h.bathrooms, lang)].filter((x): x is string => !!x);
 export const statusText: Record<string, string> = { available: 'Available', reserved: 'Reserved', sold: 'Sold', hidden: 'Hidden' };

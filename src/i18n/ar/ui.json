@@ -155,6 +155,7 @@
   "{type} in {place}": "{type} في {place}",
   "Photos": "الصور",
   "Open photo {i} of {n}: {room}": "افتح الصورة {i} من {n}: {room}",
+  "Open photo {i} of {n}": "افتح الصورة {i} من {n}",
   "{n} photo|{n} photos": "صورة واحدة|صورتان|{n} صور|{n} صورة",
   "Buyer’s fee {fee}%": "عمولة المشتري {fee}%",
   "sample home with illustrated pictures": "وحدة نموذجية بصور مرسومة",
