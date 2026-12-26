@@ -5,6 +5,7 @@
  */
 import { icons } from '../lib/icons';
 import { readListing } from '../lib/listing-text.js';
+import { dragOrder } from './drag-order.js';
 import { about, homeCard, homePage, message, price as priceOf } from './home-view.js';
 
 const API = 'https://api.github.com';
@@ -318,29 +319,21 @@ function start(root) {
       return h('label', { className: f.k === 'title' ? 'wide' : '', htmlFor: fid }, label, box, f.opts && h('datalist', { id: lid }, f.opts.map((o) => h('option', { value: o }))), hint);
     };
 
-    /* Photos: exactly as they are, in the order of the numbers. Tap one to move or remove it. */
-    const grid = h('ol', { className: 'pics' }), tools = h('div', { className: 'pic-tools', hidden: true });
-    let at = -1, order = null;
+    /* Photos: exactly as they are, in the order of the numbers. Hold one and drag it to its place. A tap opens what else can be done with it. */
+    const grid = h('ol', { className: 'pics' }), tools = h('div', { className: 'pic-tools', hidden: true }), how = h('p', { className: 'hint how' });
+    let chosen = null;
+    const move = (from, to) => { if (from !== to) { d.photos.splice(to, 0, d.photos.splice(from, 1)[0]); touch(); } drawPhotos(); };
     const drawPhotos = () => {
-      const pick = (i) => {
-        if (!order) { at = at === i ? -1 : i; drawPhotos(); return; }
-        const k = order.indexOf(d.photos[i]); if (k < 0) order.push(d.photos[i]); else order.splice(k, 1);
-        drawPhotos();
-      };
-      grid.replaceChildren(...d.photos.map((p, i) => {
-        const nth = order ? order.indexOf(p) + 1 : i + 1;
-        return h('li', {}, h('button', { type: 'button', className: order && !nth ? 'dim' : '', ariaPressed: String(order ? nth > 0 : at === i), ariaLabel: `Photo ${i + 1}${p.room ? `, ${p.room}` : ''}`, onclick: () => pick(i) }, p.url ? h('img', { src: p.url, alt: '' }) : thumb(p.file), nth > 0 && h('b', {}, String(nth))));
-      }));
-      sort.hidden = d.photos.length < 2; sort.textContent = order ? 'Done' : 'Change the order';
-      tools.hidden = !d.photos.length;
-      if (order) { tools.replaceChildren(h('p', {}, order.length ? `${order.length} chosen. Tap the next one, or press Done.` : 'Tap the photos in the order you want. The first one becomes the cover.')); return; }
-      if (at < 0 || at >= d.photos.length) { tools.replaceChildren(h('p', { className: 'hint' }, d.photos.length ? 'Photo 1 is the cover and the WhatsApp picture. Tap a photo to move or remove it.' : '')); return; }
-      const p = d.photos[at], go = (to) => { d.photos.splice(to, 0, d.photos.splice(at, 1)[0]); at = to; touch(); drawPhotos(); };
-      tools.replaceChildren(h('p', {}, `Photo ${at + 1} of ${d.photos.length}`),
-        h('div', {}, h('button', { type: 'button', disabled: at === 0, onclick: () => go(0) }, 'Make it the cover'), h('button', { type: 'button', disabled: at === 0, onclick: () => go(at - 1) }, 'Earlier'), h('button', { type: 'button', disabled: at === d.photos.length - 1, onclick: () => go(at + 1) }, 'Later'), h('button', { type: 'button', onclick: () => { d.photos.splice(at, 1); at = -1; touch(); drawPhotos(); } }, 'Remove')),
-        h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), h('input', { id: 'room', list: 'rooms', value: p.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { p.room = e.target.value.trim(); touch(); } })));
+      const n = d.photos.length, at = d.photos.indexOf(chosen);
+      how.textContent = n > 1 ? 'Hold a photo and drag it to its place. Tap one to remove it. Photo 1 is the cover.' : n ? 'This photo is the cover and the WhatsApp picture.' : '';
+      grid.replaceChildren(...d.photos.map((p, i) => h('li', {}, h('button', { type: 'button', ariaPressed: String(at === i), ariaLabel: `Photo ${i + 1} of ${n}${p.room ? `, ${p.room}` : ''}. Arrow keys move it.`, onclick: () => { chosen = chosen === p ? null : p; drawPhotos(); } }, p.url ? h('img', { src: p.url, alt: '', draggable: false }) : thumb(p.file), h('b', {}, String(i + 1))))));
+      tools.hidden = at < 0;
+      if (at < 0) { tools.replaceChildren(); return; }
+      const act = (text, off, run) => h('button', { type: 'button', disabled: off, onclick: run }, text);
+      tools.replaceChildren(h('div', {}, h('p', {}, `Photo ${at + 1}`), act('Make it the cover', at === 0, () => move(at, 0)), act('Earlier', at === 0, () => move(at, at - 1)), act('Later', at === n - 1, () => move(at, at + 1)), act('Remove', false, () => { d.photos.splice(at, 1); chosen = null; touch(); drawPhotos(); }), act('Close', false, () => { chosen = null; drawPhotos(); })),
+        h('label', { htmlFor: 'room' }, h('span', {}, 'What it shows', h('small', {}, ' optional')), h('input', { id: 'room', list: 'rooms', value: chosen.room ?? '', placeholder: 'For example, Kitchen', oninput: (e) => { chosen.room = e.target.value.trim(); touch(); } })));
     };
-    const sort = h('button', { type: 'button', className: 'back sort', onclick: () => { if (order) { d.photos = [...order, ...d.photos.filter((p) => !order.includes(p))]; order = null; at = -1; touch(); } else { order = []; at = -1; } drawPhotos(); } }, 'Change the order');
+    dragOrder(grid, move);
     const add = async (files, to) => {
       let small = 0;
       for (const [i, f] of files.entries()) { say(`Opening photo ${i + 1} of ${files.length}…`); try { const p = await prepare(f); small += p.small; to({ ...p, room: '' }); drawPhotos(); } catch (x) { say(x.message, true); return; } }
@@ -351,7 +344,7 @@ function start(root) {
     const drawPlan = () => planBox.replaceChildren(d.plan ? h('div', { className: 'plan-row' }, d.plan.url ? h('img', { src: d.plan.url, alt: 'Floor plan' }) : thumb(d.plan), h('button', { type: 'button', className: 'btn line small', onclick: () => { delete d.plan; touch(); drawPlan(); } }, 'Remove the floor plan'))
       : h('label', { className: 'btn line file' }, 'Add a floor plan', h('input', { type: 'file', accept: 'image/*', onchange: (e) => add([...e.target.files], (p) => { d.plan = p; drawPlan(); }) })));
     const photoGroup = isHome && h('section', { className: 'photo-step' }, h('h2', {}, 'Photos'),
-      h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), grid, tools, sort, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
+      h('label', { className: 'btn file' }, 'Choose photos', h('input', { id: 'photos', type: 'file', accept: 'image/*', multiple: true, onchange: (e) => { const list = [...e.target.files]; e.target.value = ''; add(list, (p) => d.photos.push(p)); } })), how, grid, tools, h('datalist', { id: 'rooms' }, rooms.map((r) => h('option', { value: r }))));
 
     /* What buyers will see */
     const peek = () => {
@@ -416,7 +409,7 @@ function start(root) {
       h('form', { className: `editor${isHome ? ' two' : ''}`, noValidate: true, onsubmit: submit },
         h('div', {}, errors, photoGroup, isHome && h('section', { className: 'words-step' }, def.words.map(field)),
           isHome && h('section', {}, h('h2', {}, 'The facts'), h('p', { className: 'hint' }, 'Read from your text. Change anything that is not right.'), h('div', { className: 'fact-fields' }, facts.map(field))),
-          more, groups.map(section), h('div', { className: 'send' }, send, del)), isHome && side));
+          more, groups.map(section), h('div', { className: 'send' }, send), del), isHome && side));
     if (isHome) { drawPhotos(); drawPlan(); read(); peek(); }
   }
 
