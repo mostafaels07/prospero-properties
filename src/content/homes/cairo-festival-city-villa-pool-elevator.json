@@ -1,0 +1,175 @@
+{
+  "sample": false,
+  "status": "available",
+  "ref": "PP-113",
+  "title": "Villa with marble floors, a pool and an elevator",
+  "area": "cairo-festival-city",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 85000000,
+  "bedrooms": null,
+  "bathrooms": null,
+  "size": 589,
+  "land": 677,
+  "pool": "private",
+  "finishing": "Semi-finished",
+  "headline": "",
+  "description": "The big installations are already in: marble floors, a private elevator, central air conditioning by Carrier and a tiled pool with a glass side. The living room opens to that pool through two wide doorways, and a marble staircase rises from a hall patterned in grey and white. The walls, the lighting and the garden are left for you to design. More than 300 stores and 95 places to eat are in the same development, at Cairo Festival City Mall.",
+  "good": [
+    "Marble, elevator, pool and central air conditioning are already installed",
+    "The living room opens straight to the pool side",
+    "Cairo Festival City Mall and Dwight School Cairo are in the same development"
+  ],
+  "know": [
+    "Semi-finished: walls, lighting and garden still need doing, so add that to your budget",
+    "The photos are from April to September 2026. In August one room had no floor yet and some windows were still missing"
+  ],
+  "features": [
+    "Private pool with a glass side",
+    "Private elevator",
+    "Marble floors",
+    "Marble staircase",
+    "Central air conditioning by Carrier",
+    "Wide sliding doors",
+    "Balconies",
+    "Security day and night"
+  ],
+  "photos": [
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/01-pool.jpg",
+      "room": "The private pool",
+      "ar": "حمام السباحة الخاص"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/02-living-room-and-pool.jpg",
+      "room": "Living room open to the pool",
+      "ar": "غرفة المعيشة المفتوحة على حمام السباحة"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/03-front.jpg",
+      "room": "Front of the villa",
+      "ar": "واجهة الفيلا"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/04-living-room-sliding-doors.jpg",
+      "room": "Living room with wide sliding doors",
+      "ar": "غرفة المعيشة بأبواب منزلقة واسعة"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/05-pool-glass-side.jpg",
+      "room": "The pool with its glass side",
+      "ar": "حمام السباحة وجانبه الزجاجي"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/06-staircase-and-hall.jpg",
+      "room": "Marble staircase and entrance hall",
+      "ar": "السلم الرخامي وبهو المدخل"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/07-back.jpg",
+      "room": "The villa from the pool",
+      "ar": "الفيلا من جهة حمام السباحة"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/08-elevator-door.jpg",
+      "room": "Elevator door in glass and steel",
+      "ar": "باب الأسانسير من الزجاج والحديد"
+    },
+    {
+      "file": "cairo-festival-city-villa-pool-elevator/09-elevator-cabin.jpg",
+      "room": "Elevator cabin with a wood finish",
+      "ar": "كابينة الأسانسير بتشطيب خشبي"
+    }
+  ],
+  "updated": "2026-12-26",
+  "featured": true,
+  "ar": {
+    "title": "فيلا بأرضيات رخام وحمام سباحة وأسانسير",
+    "description": "التركيبات الكبيرة موجودة بالفعل: أرضيات رخام وأسانسير خاص وتكييف مركزي من كاريير وحمام سباحة مبلّط بجانب زجاجي. تنفتح غرفة المعيشة على حمام السباحة من فتحتين واسعتين، ويصعد سلم رخامي من بهو أرضيته منقوشة بالرمادي والأبيض. أما الحوائط والإضاءة والحديقة فمتروكة لك لتصممها على ذوقك. وفي المشروع نفسه مول كايرو فيستيفال سيتي، وفيه أكثر من 300 متجر و95 مطعمًا ومقهى.",
+    "good": [
+      "الرخام والأسانسير وحمام السباحة والتكييف المركزي مركّبة بالفعل",
+      "غرفة المعيشة مفتوحة مباشرة على حمام السباحة",
+      "مول كايرو فيستيفال سيتي ومدرسة دوايت في المشروع نفسه"
+    ],
+    "know": [
+      "نصف تشطيب: الحوائط والإضاءة والحديقة تحتاج إلى استكمال، فأضف تكلفتها إلى ميزانيتك",
+      "الصور من أبريل إلى سبتمبر 2026. في أغسطس كانت غرفة بلا أرضية وبعض النوافذ لم تُركّب بعد"
+    ],
+    "features": [
+      "حمام سباحة خاص بجانب زجاجي",
+      "أسانسير خاص",
+      "أرضيات رخام",
+      "سلم رخامي",
+      "تكييف مركزي من كاريير",
+      "أبواب منزلقة واسعة",
+      "بلكونات",
+      "أمن على مدار الساعة"
+    ]
+  },
+  "nearby": [
+    {
+      "name": "Julia’s Kitchen",
+      "kind": "restaurant",
+      "where": "The Village, facing the fountain",
+      "ar": "ذا فيليدج، مقابل النافورة"
+    },
+    {
+      "name": "Stove",
+      "kind": "restaurant",
+      "where": "The Village, second floor",
+      "ar": "ذا فيليدج، الطابق الثاني"
+    },
+    {
+      "name": "illy Caffè",
+      "kind": "cafe",
+      "where": "Cairo Festival City Mall",
+      "ar": "مول كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "Espresso Lab",
+      "kind": "cafe",
+      "where": "Cairo Festival City Mall",
+      "ar": "مول كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "IKEA",
+      "kind": "shop",
+      "where": "Cairo Festival City Mall",
+      "ar": "مول كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "Carrefour",
+      "kind": "shop",
+      "where": "Cairo Festival City Mall",
+      "ar": "مول كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "The dancing fountain",
+      "kind": "activity",
+      "where": "The Village",
+      "ar": "ذا فيليدج"
+    },
+    {
+      "name": "KidZania Cairo",
+      "kind": "activity",
+      "where": "Cairo Festival City Mall",
+      "ar": "مول كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "Dwight School Cairo",
+      "kind": "school",
+      "where": "Inside Cairo Festival City",
+      "ar": "داخل كايرو فيستيفال سيتي"
+    },
+    {
+      "name": "Cairo International Airport",
+      "kind": "transport",
+      "where": "About 20 minutes by car",
+      "ar": "حوالي 20 دقيقة بالسيارة",
+      "source": {
+        "name": "Al-Futtaim",
+        "url": "https://www.alfuttaim.com/?p=17430"
+      }
+    }
+  ]
+}
