@@ -2,22 +2,22 @@
   "sample": false,
   "status": "available",
   "ref": "PP-110",
-  "title": "Standalone villa with sea views",
+  "title": "Standalone villa, second row from the sea",
   "area": "jefaira",
   "type": "Villa",
   "purpose": "sale",
-  "price": null,
+  "price": 35000000,
   "bedrooms": 5,
   "bathrooms": 5,
-  "size": 247,
-  "land": 516,
+  "size": 268,
+  "land": 670,
   "view": "Sea",
   "finishing": "Core and shell",
   "headline": "",
-  "description": "White walls, wide arches and a pale blue front door, with the sea in view from the ground floor and the upper terrace. The outside is built and the inside is left for you, so you choose every floor, kitchen and bathroom. A 516 m² plot leaves room for a pool, a terrace and a garden.",
+  "description": "White walls, wide arches and a pale blue front door, one row back from the sea. You see the water from the ground floor and the upper terrace. The outside is built and the inside is left for you, so you choose every floor, kitchen and bathroom. The 670 m² plot leaves room for a pool, a terrace and a garden.",
   "good": [
-    "Sea views from two levels",
-    "A large plot for a 247 m² house",
+    "Second row from the sea, with sea views from two levels",
+    "670 m² of land around a 268 m² house",
     "Every finish is your own choice"
   ],
   "know": [
@@ -71,11 +71,11 @@
   "updated": "2026-12-26",
   "featured": true,
   "ar": {
-    "title": "فيلا مستقلة بإطلالة على البحر",
-    "description": "جدران بيضاء وأقواس واسعة وباب أزرق فاتح، والبحر يظهر من الدور الأرضي ومن التراس العلوي. البناء من الخارج قائم، والداخل متروك لك لتختار الأرضيات والمطبخ والحمامات كما تحب. وتترك الأرض، ومساحتها 516 م²، مكانًا لحمام سباحة وتراس وحديقة.",
+    "title": "فيلا مستقلة في الصف الثاني من البحر",
+    "description": "جدران بيضاء وأقواس واسعة وباب أزرق فاتح، في الصف الثاني من البحر. ترى الماء من الدور الأرضي ومن التراس العلوي. البناء من الخارج قائم، والداخل متروك لك لتختار الأرضيات والمطبخ والحمامات كما تحب. وتترك الأرض، ومساحتها 670 م²، مكانًا لحمام سباحة وتراس وحديقة.",
     "good": [
-      "إطلالة على البحر من مستويين",
-      "أرض واسعة لبيت مساحته 247 م²",
+      "الصف الثاني من البحر، بإطلالة على البحر من مستويين",
+      "أرض مساحتها 670 م² حول بيت مساحته 268 م²",
       "كل التشطيبات من اختيارك"
     ],
     "know": [
