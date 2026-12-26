@@ -3,8 +3,8 @@ import { card } from '../../lib/og';
 import { areaName, areasIn, getHomes, getJournal } from '../../lib/data';
 import { keyFacts, priceText, statusText } from '../../lib/util';
 import { joined, translator, type Lang } from '../../i18n';
-/** The first four facts, and the pool where there is one. */
-const short = (h: Parameters<typeof keyFacts>[0], lang: Lang) => keyFacts(h, lang).filter((f) => ['area', 'bed', 'bath', 'land', 'pool'].includes(f.icon) || (f.icon === 'garden' && !h.land)).map((f) => ({ icon: f.icon, value: f.icon === 'pool' ? f.label : f.value }));
+/** The first four facts, and the pool where there is one. Before the sizes are known: pool, view and furniture. */
+const short = (h: Parameters<typeof keyFacts>[0], lang: Lang) => keyFacts(h, lang).filter((f) => ['area', 'bed', 'bath', 'land', 'pool', 'view', 'sofa'].includes(f.icon) || (f.icon === 'garden' && !h.land)).map((f) => ({ icon: f.icon, value: f.icon === 'pool' ? f.label : f.icon === 'view' ? translator(lang)('{what} view', { what: f.value }) : f.value }));
 type Card = Parameters<typeof card>[0];
 const file = (p: string) => path.join(process.cwd(), 'src/assets', p);
 const area = (slug: string) => file(`areas/${slug}-wide.jpg`);

@@ -6,7 +6,7 @@ import Facts from '../../../components/Facts.astro';
 import HomeCard from '../../../components/HomeCard.astro';
 import Calculator from '../../../components/Calculator.astro';
 import { areaBySlug, areaLabel, getHomes, getPlaces, homeAreas, isIn, photo, placeUrl } from '../../../lib/data';
-import { baths, beds, longDate, m2, mapsUrl, openHours, outside, poolText, priceText, statusText, words } from '../../../lib/util';
+import { longDate, m2, mapsUrl, openHours, outside, poolText, priceText, rooms, statusText, words } from '../../../lib/util';
 import { hello, homeMessage, intents, waLink } from '../../../lib/whatsapp';
 import { homeListing } from '../../../lib/schema';
 import { kinds, site } from '../../../data/site';
@@ -22,14 +22,16 @@ const homes = await getHomes(lang), h = homes.find((x) => x.slug === Astro.param
 const others = homes.filter((o) => o.slug !== h.slug && o.status === 'available' && (h.sample || !o.sample));
 const area = areaBySlug(h.area, lang), original = areaBySlug(h.area);
 const og = picture(lang, `/og/homes/${h.slug}.jpg`);
+/* The part of town it is in, when we have facts about it. The name is translated the same way on both sides. */
+const quarter = area.neighbourhoods?.find((n) => n.name === h.neighbourhood);
 /* A small compound borrows a few places from its nearest neighbour in the same town. */
 const own = await getPlaces(h.area, lang);
 const places = own.length < 5 && areaBySlug(area.near[0]).region === original.region ? [...own, ...(await getPlaces(area.near[0], lang))] : own;
 const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
 const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1), ...pick('health', 1)].slice(0, 6);
-const similar = others.map((o) => ({ o, s: (homeAreas(o).some((s) => isIn(h, s)) ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
+const similar = others.map((o) => ({ o, s: (homeAreas(o).some((s) => isIn(h, s)) ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs((o.bedrooms ?? h.bedrooms ?? 0) - (h.bedrooms ?? o.bedrooms ?? 0)) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
 const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file), width: Math.min(1800, photo(p.file).width), format: 'webp' })));
-const spec = joined([beds(h.bedrooms, lang), baths(h.bathrooms, lang), m2(h.size, lang), outside(h, lang), poolText(h, lang).toLowerCase()].filter(Boolean), lang);
+const spec = joined([...rooms(h, lang), h.size ? m2(h.size, lang) : '', outside(h, lang), poolText(h, lang), ...(h.size ? [] : [h.view && t('{what} view', { what: h.view }), h.furnished])].filter(Boolean).map((x, i) => (i ? x.toLowerCase() : x)), lang);
 const intro = `${spec}. ${priceText(h, lang)}`;
 const offer = t(h.purpose === 'rent' ? '{type} for rent' : '{type} for sale', { type: t(h.type) });
 const desc = words(`${t('{what} in {a}', { what: offer, a: area.name })}: ${intro}. ${h.headline || h.description}`, 155);
@@ -63,6 +65,14 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
       </header>
       {h.features.length > 0 && <section><h2>{t('What it has')}</h2><ul class="ticks">{h.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>}
       {(h.headline || h.description || h.video) && <section><h2>{t('About this home')}</h2>{h.headline && <p class="lead">{h.headline}</p>}<p class="story" dir={dir}>{h.description}</p>{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">{t('Watch the video tour')}</a></p>}</section>}
+      {quarter && (
+        <section>
+          <h2>{t('About {a}', { a: quarter.name })}</h2>
+          <p class="story">{quarter.text}</p>
+          <ul class="facts-key quarter">{quarter.facts.map((f) => <li><Icon name={f.icon} size={34} stroke={1.15} /><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>
+          <p class="note">{t('Source:')} <a href={quarter.src.url} target="_blank" rel="noopener">{quarter.src.name}</a></p>
+        </section>
+      )}
       {(h.good.length > 0 || h.know.length > 0) && (
         <section class="honest">
           <div><h2>{t('What we like')}</h2><ul class="ticks one">{h.good.map((g) => <li><Icon name="check" />{g}</li>)}</ul></div>

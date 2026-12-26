@@ -21,7 +21,7 @@ export function photo(file: string): ImageMetadata {
 export const areaPhoto = (slug: string, cut?: 'wide' | 'late') => areaFiles[`/src/assets/areas/${slug}${cut ? `-${cut}` : ''}.jpg`].default;
 
 /** The area guides in a language. Only words are translated: addresses, sources and codes stay as they are. */
-const codes = new Set(['slug', 'part', 'ar', 'near', 'kinds', 'src', 'more', 'by', 'url']);
+const codes = new Set(['slug', 'part', 'ar', 'near', 'kinds', 'src', 'more', 'by', 'url', 'icon']);
 function translated<V>(value: V, key = ''): V {
   if (codes.has(key)) return value;
   if (typeof value === 'string') return translator('ar')(value) as V;

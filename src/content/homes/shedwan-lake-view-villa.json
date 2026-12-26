@@ -1,0 +1,147 @@
+{
+  "sample": false,
+  "status": "available",
+  "ref": "PP-111",
+  "title": "Furnished villa with lake views in Shedwan",
+  "area": "el-gouna",
+  "neighbourhood": "Shedwan",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 67500000,
+  "bedrooms": null,
+  "bathrooms": null,
+  "size": null,
+  "pool": "private",
+  "view": "Lake",
+  "finishing": "Fully finished",
+  "furnished": "Furnished",
+  "delivery": "Ready to move",
+  "headline": "",
+  "description": "White walls, latticed screens and wooden pergolas around a courtyard of patterned tiles. The living room opens through a covered terrace to the pool, with the lake and the mountains behind it. Upstairs, a bedroom with a corner window over the lake has its own dressing area, bathroom and terrace.",
+  "good": [
+    "Pool and lake in one view from the living room",
+    "Furnished and ready to move into",
+    "8 minutes from Abu Tig Marina"
+  ],
+  "know": [
+    "Ask us for the number of bedrooms, the built area and the plot size",
+    "A stretch of open sand lies between the garden and the lake",
+    "The photos were taken in June 2026, before the mattresses were unwrapped"
+  ],
+  "features": [
+    "Private garden",
+    "Covered terrace",
+    "Upper terrace",
+    "Tiled courtyard",
+    "Pergola with built-in seats",
+    "Dressing area",
+    "Kitchen with appliances",
+    "Air conditioning"
+  ],
+  "photos": [
+    {
+      "file": "shedwan-lake-view-villa/01-villa-and-pool.jpg",
+      "room": "The villa and the pool"
+    },
+    {
+      "file": "shedwan-lake-view-villa/02-view-over-the-pool-to-the-lake.jpg",
+      "room": "View from upstairs over the pool to the lake"
+    },
+    {
+      "file": "shedwan-lake-view-villa/03-covered-terrace.jpg",
+      "room": "Covered terrace"
+    },
+    {
+      "file": "shedwan-lake-view-villa/04-living-room-pool-and-lake.jpg",
+      "room": "Living room, pool and lake"
+    },
+    {
+      "file": "shedwan-lake-view-villa/05-pool-and-lake.jpg",
+      "room": "The pool and the lake"
+    },
+    {
+      "file": "shedwan-lake-view-villa/06-terrace-and-living-room.jpg",
+      "room": "Terrace and living room"
+    },
+    {
+      "file": "shedwan-lake-view-villa/07-courtyard.jpg",
+      "room": "Tiled courtyard"
+    },
+    {
+      "file": "shedwan-lake-view-villa/08-living-room-and-kitchen.jpg",
+      "room": "Living room and kitchen"
+    },
+    {
+      "file": "shedwan-lake-view-villa/09-pergola.jpg",
+      "room": "Pergola with built-in seats"
+    },
+    {
+      "file": "shedwan-lake-view-villa/10-front.jpg",
+      "room": "Front of the villa"
+    },
+    {
+      "file": "shedwan-lake-view-villa/11-corner-window.jpg",
+      "room": "Corner window over the lake"
+    },
+    {
+      "file": "shedwan-lake-view-villa/12-bedroom-lake-view.jpg",
+      "room": "Ground-floor bedroom with lake view"
+    },
+    {
+      "file": "shedwan-lake-view-villa/13-bedroom-corner-window.jpg",
+      "room": "Upstairs bedroom with lake view"
+    },
+    {
+      "file": "shedwan-lake-view-villa/14-hall-and-living-room.jpg",
+      "room": "Hall beside the courtyard"
+    },
+    {
+      "file": "shedwan-lake-view-villa/15-dressing-area-and-terrace.jpg",
+      "room": "Dressing area, bathroom and terrace"
+    },
+    {
+      "file": "shedwan-lake-view-villa/16-bedroom.jpg",
+      "room": "Upstairs bedroom"
+    },
+    {
+      "file": "shedwan-lake-view-villa/17-desk-and-dressing-area.jpg",
+      "room": "Desk and dressing area"
+    },
+    {
+      "file": "shedwan-lake-view-villa/18-garden-path.jpg",
+      "room": "Garden path"
+    },
+    {
+      "file": "shedwan-lake-view-villa/19-bathroom.jpg",
+      "room": "Bathroom"
+    },
+    {
+      "file": "shedwan-lake-view-villa/20-entrance.jpg",
+      "room": "The entrance from the street"
+    },
+    {
+      "file": "shedwan-lake-view-villa/21-headboard.jpg",
+      "room": "Headboard"
+    },
+    {
+      "file": "shedwan-lake-view-villa/22-bedside-table.jpg",
+      "room": "Bedside table"
+    }
+  ],
+  "updated": "2026-12-26",
+  "featured": true,
+  "ar": {
+    "title": "فيلا مفروشة بإطلالة على البحيرة في شدوان",
+    "description": "جدران بيضاء وفواصل مخرّمة وبرجولات خشبية حول فناء ببلاط مزخرف. تنفتح غرفة المعيشة عبر تراس مغطى على حمام السباحة، وخلفه البحيرة والجبال. وفي الدور العلوي غرفة نوم بنافذة ركنية على البحيرة، ولها غرفة ملابس وحمام وتراس.",
+    "good": [
+      "حمام السباحة والبحيرة في مشهد واحد من غرفة المعيشة",
+      "مفروشة وجاهزة للسكن",
+      "8 دقائق من أبو تيج مارينا"
+    ],
+    "know": [
+      "اسألنا عن عدد غرف النوم ومساحة البناء ومساحة الأرض",
+      "تفصل مساحة رملية مفتوحة بين الحديقة والبحيرة",
+      "التُقطت الصور في يونيو 2026 قبل إزالة تغليف المراتب"
+    ]
+  }
+}

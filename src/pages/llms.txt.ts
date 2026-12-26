@@ -1,6 +1,6 @@
 import { site } from '../data/site';
 import { areasIn, getHomes, getJournal } from '../lib/data';
-import { beds, m2, priceText } from '../lib/util';
+import { m2, poolText, priceText, rooms } from '../lib/util';
 export async function GET() {
   const homes = (await getHomes()).filter((h) => !h.sample && h.status === 'available');
   const l = (t: string, u: string, d: string) => `- [${t}](${site.url}${u}): ${d}`;
@@ -9,6 +9,6 @@ export async function GET() {
     ...areasIn('en').flatMap((a) => [`## ${a.name}`, '', a.answer, '', l(`${a.name} guide`, `/${a.slug}/`, a.card), ...a.topics.map((t) => l(t.h1, `/${a.slug}/${t.slug}/`, t.intro)), '']),
     '## Comparisons and advice', '', ...(await getJournal()).map((j) => l(j.data.title, `/journal/${j.id}/`, j.data.answer)), '',
     '## Data and tools', '', l('Price tracker', '/prices/', 'Asking prices by place and home type, with sources. CC BY 4.0.'), l('Buying cost calculator', '/tools/buying-costs/', 'The 1.5% buyer’s fee, registration and taxes when buying a home in Egypt.'), l('What’s new', '/whats-new/', 'Openings and events, dated and sourced.'), '',
-    ...(homes.length ? ['## Homes available now', '', ...homes.map((h) => l(h.title, h.url, `${beds(h.bedrooms)}, ${m2(h.size)}, ${priceText(h)}. ${h.headline}`)), ''] : [])].join('\n');
+    ...(homes.length ? ['## Homes available now', '', ...homes.map((h) => l(h.title, h.url, [...rooms(h), h.size && m2(h.size), poolText(h), priceText(h)].filter(Boolean).join(', ') + `. ${h.headline || h.description}`)), ''] : [])].join('\n');
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

@@ -515,5 +515,7 @@
   "The pictures are photographs. <a href=\"/photo-credits/\">Photo credits</a>.": "الصور فوتوغرافية. <a href=\"/photo-credits/\">مصادر الصور</a>.",
   "Who took the photographs of places on this site, where each one comes from, and the licence it is shared under.": "من التقط صور الأماكن في هذا الموقع، ومصدر كل صورة، والرخصة المنشورة بها.",
   "These photographs are shared by their photographers on Wikimedia Commons. We cropped them and adjusted their colours, and our versions are shared under the same licence.": "نشر المصورون هذه الصور على ويكيميديا كومنز. قصصناها وعدّلنا ألوانها، ونسخنا منشورة بالرخصة نفسها.",
-  "cropped, colours adjusted": "بعد القص وتعديل الألوان"
+  "cropped, colours adjusted": "بعد القص وتعديل الألوان",
+  "{what} view": "إطلالة على {what}",
+  "About {a}": "عن {a}"
 }

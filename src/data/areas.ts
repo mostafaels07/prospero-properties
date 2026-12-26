@@ -26,6 +26,8 @@ export type Area = {
   why: { head: string; text: string }[];
   suits: string[]; think: string[];
   prices?: { note: string; checked: string; src: Src; rows: PriceRow[]; extra?: { text: string; src: Src }[]; more?: Src[] };
+  /** Parts of a town. A home that names one in `neighbourhood` shows its facts. */
+  neighbourhoods?: { name: string; text: string; facts: { icon: string; value: string; label: string }[]; src: Src }[];
   topics: Topic[]; faqs: [string, string][]; near: string[]; hubKinds?: string[];
 };
 
@@ -52,6 +54,8 @@ const kdr: Src = { name: 'Realestate.eg', url: 'https://realestate.eg/en/807-kat
 const eg: Src = { name: 'This is Egypt', url: 'https://thisis-egypt.com/guides/el-gouna-guide' };
 const gr: Src = { name: 'Gouna Realty', url: 'https://gounarealty.com/guides/things-to-do-el-gouna' };
 const gv: Src = { name: 'Gouna Realty', url: 'https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada' };
+const ges: Src = { name: 'El Gouna, in Enterprise', url: 'https://enterpriseam.com/egypt/2026/12/23/from-holiday-homes-to-a-hometown/' };
+const shn: Src = { name: 'Nawy', url: 'https://www.nawy.com/compound/417-shedwan' };
 const mar: Src = { name: 'Nawy', url: 'https://nawy.com/blog/3788-marassi-everything-you-need-to-know/amp' };
 const bay: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/mybayut/en/top-compounds-in-the-north-coast-for-your-summer-house/' };
 const jna: Src = { name: 'Nawy', url: 'https://www.nawy.com/compound/165-jefaira' };
@@ -163,18 +167,18 @@ export const areas: Area[] = [
     title: 'El Gouna guide: restaurants, beaches, kitesurfing, prices and homes',
     description: 'A local guide to El Gouna on the Red Sea: where to eat, beach clubs, kitesurfing, golf, schools, neighbourhoods, prices and what is on.',
     h1: 'El Gouna',
-    answer: 'El Gouna is a Red Sea town built across lagoons and islands about 25 km north of Hurghada Airport. Orascom Development started it in 1989. Today it has its own school, a 24-hour hospital, three marinas, two 18-hole golf courses and more than 100 restaurants and bars, which is why many people live here all year.',
+    answer: 'El Gouna is a Red Sea town built across lagoons and islands about 25 km north of Hurghada Airport. Orascom Development started it in 1989. Today it has three schools, a 24-hour hospital, four marinas, two 18-hole golf courses and more than 100 restaurants and bars, which is why many people live here all year.',
     alt: 'Homes along a lagoon in El Gouna, with a fishing boat at the jetty',
     photos: { cover: { by: 'Marc Ryckaert', url: 'https://commons.wikimedia.org/wiki/File:El_Gouna_R38.jpg' }, late: { alt: 'The waterfront walk at the New Marina in El Gouna', by: 'Marc Ryckaert', url: 'https://commons.wikimedia.org/wiki/File:El_Gouna_New_Marina_R13.jpg' } },
     card: 'Lagoons, kites and a town that stays awake all year.',
     facts: [
-      { label: 'Founded', value: '1989', src: gv }, { label: 'From the airport', value: '25 km', src: gr }, { label: 'Marinas', value: '3', src: eg },
+      { label: 'Founded', value: '1989', src: gv }, { label: 'From the airport', value: '25 km', src: gr }, { label: 'Marinas', value: '4', src: ges },
       { label: 'Golf courses', value: '2', src: { name: 'El Gouna', url: 'https://www.elgouna.com/things-to-do/golf' } }, { label: 'Restaurants and bars', value: '100+', src: eg }, { label: 'Best kite wind', value: 'Mar–Oct', src: eg },
     ],
     why: [
       { head: 'Water at the end of the garden', text: 'The town is laid out around lagoons, so a large share of homes have water views, and many have their own steps into it.' },
       { head: 'A real town', text: 'El Gouna International School has been open since 1998 and the hospital runs around the clock. People raise children here.' },
-      { head: 'Kites, golf and boats', text: 'Mangroovy’s shallow lagoon is one of the easiest places to learn to kitesurf. Two championship golf courses and three marinas fill the other days.' },
+      { head: 'Kites, golf and boats', text: 'Mangroovy’s shallow lagoon is one of the easiest places to learn to kitesurf. Two championship golf courses and four marinas fill the other days.' },
       { head: 'You can leave the car', text: 'Tuk-tuks, shuttle buses, boats and bicycles cover the whole town.' },
     ],
     suits: ['Buyers who want a second home they will use', 'Remote workers and divers', 'Owners who plan to rent for part of the year'],
@@ -195,10 +199,16 @@ export const areas: Area[] = [
     ],
     faqs: [
       ['How do I get to El Gouna?', 'Fly to Hurghada International Airport, then drive about 25 km north. The trip usually takes 30 to 45 minutes.'],
-      ['Do people live in El Gouna all year?', 'Yes. Estimates run from about 12,000 to 25,000 residents, and the town has a school and a 24-hour hospital.'],
+      ['Do people live in El Gouna all year?', 'Yes. The town counts more than 25,000 residents from over 50 nationalities, and it has three schools and a 24-hour hospital.'],
       ['What is El Gouna famous for?', 'Lagoons, kitesurfing, its marinas and the El Gouna Film Festival, held every October.'],
       ['Which part of El Gouna is best?', 'Abu Tig Marina for walking to everything, Fanadir for quiet evenings, West Golf for space and gardens, and Downtown for value.'],
+      ['What is Shedwan in El Gouna?', 'Shedwan is a neighbourhood of villas, townhouses and apartments by Orascom Development. It is built around a lake of 125,000 m², with a park of 22,000 m² and a 3.1 km cycling track, a short drive from Abu Tig Marina.'],
     ],
+    neighbourhoods: [{
+      name: 'Shedwan', src: shn,
+      text: 'A gated neighbourhood of El Gouna, set around its own lake. A path for walking and cycling runs around it, and there is a park with a playground and an outdoor gym.',
+      facts: [{ icon: 'land', value: '419,000 m²', label: 'Neighbourhood' }, { icon: 'lake', value: '125,000 m²', label: 'Lake' }, { icon: 'garden', value: '22,000 m²', label: 'Park' }, { icon: 'bike', value: '3.1 km', label: 'Cycling track' }],
+    }],
     near: ['north-coast', 'mivida'],
   },
   {

@@ -12,18 +12,22 @@ export const m2 = (n: number, lang: Lang = 'en') => translator(lang)('{size} m²
 
 /** The numbers people look for first, each with its icon. Used on the home's page, its card, its link picture and in the message. */
 export type Fact = { icon: string; value: string; label: string };
-type Sized = { bedrooms: number; bathrooms: number; size: number; land?: number; garden?: number; terrace?: number; pool: string; parking: number };
+type Sized = { bedrooms: number | null; bathrooms: number | null; size: number | null; land?: number; garden?: number; terrace?: number; pool: string; parking: number; view: string; furnished: string; delivery: string };
 export function keyFacts(h: Sized, lang: Lang = 'en'): Fact[] {
   const t = translator(lang);
-  const list: (Fact | false | undefined | 0 | '')[] = [
-    { icon: 'area', value: m2(h.size, lang), label: t('Built area') },
-    { icon: 'bed', value: h.bedrooms ? String(h.bedrooms) : t('Studio'), label: t('Bedroom|Bedrooms', { n: h.bedrooms || 1 }) },
-    { icon: 'bath', value: String(h.bathrooms), label: t('Bathroom|Bathrooms', { n: h.bathrooms }) },
+  const list: (Fact | false | undefined | null | 0 | '')[] = [
+    h.size && { icon: 'area', value: m2(h.size, lang), label: t('Built area') },
+    h.bedrooms !== null && { icon: 'bed', value: h.bedrooms ? String(h.bedrooms) : t('Studio'), label: t('Bedroom|Bedrooms', { n: h.bedrooms || 1 }) },
+    h.bathrooms !== null && { icon: 'bath', value: String(h.bathrooms), label: t('Bathroom|Bathrooms', { n: h.bathrooms }) },
     h.land && { icon: 'land', value: m2(h.land, lang), label: t('Land') },
     h.garden && { icon: 'garden', value: m2(h.garden, lang), label: t('Garden') },
     h.terrace && { icon: 'terrace', value: m2(h.terrace, lang), label: t('Terrace') },
     h.pool && { icon: 'pool', value: h.pool === 'private' ? t('Private') : t('Shared'), label: t('Pool') },
     h.parking && { icon: 'parking', value: String(h.parking), label: t('Parking space|Parking spaces', { n: h.parking }) },
+    /* Before the sizes are known, these say the most about a home. */
+    !h.size && h.view && { icon: 'view', value: h.view, label: t('View') },
+    !h.size && h.furnished && { icon: 'sofa', value: h.furnished, label: t('Furniture') },
+    !h.size && h.delivery && { icon: 'key', value: h.delivery, label: t('Handover') },
   ];
   return list.filter(Boolean) as Fact[];
 }
@@ -33,6 +37,8 @@ export function outside(h: Sized, lang: Lang = 'en') {
   return h.land ? t('{size} land', { size: m2(h.land, lang) }) : h.garden ? t('{size} garden', { size: m2(h.garden, lang) }) : h.terrace ? t('{size} terrace', { size: m2(h.terrace, lang) }) : '';
 }
 export const poolText = (h: Sized, lang: Lang = 'en') => (h.pool ? translator(lang)(h.pool === 'private' ? 'Private pool' : 'Shared pool') : '');
+/** "4 bedrooms, 5 bathrooms", with only what is known. */
+export const rooms = (h: Sized, lang: Lang = 'en') => [h.bedrooms !== null && beds(h.bedrooms, lang), h.bathrooms !== null && baths(h.bathrooms, lang)].filter((x): x is string => !!x);
 export const statusText: Record<string, string> = { available: 'Available', reserved: 'Reserved', sold: 'Sold', hidden: 'Hidden' };
 
 const months = {

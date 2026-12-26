@@ -9,7 +9,7 @@ interface Props { home: Home; eager?: boolean; level?: 'h2' | 'h3'; sizes?: stri
 const { home: h, eager = false, level: H = 'h3', sizes = '(max-width:760px) 100vw, 50vw' } = Astro.props;
 const [first] = h.photos;
 ---
-<article class="home" data-area={homeAreas(h).join(' ')} data-purpose={h.purpose} data-type={h.type} data-beds={h.bedrooms} data-price={h.price ?? 0} data-size={h.size} data-updated={h.updated}>
+<article class="home" data-area={homeAreas(h).join(' ')} data-purpose={h.purpose} data-type={h.type} data-beds={h.bedrooms} data-price={h.price ?? 0} data-size={h.size ?? 0} data-updated={h.updated}>
   <div class="shot"><Image src={photo(first.file)} alt={joined([h.title, first.room.toLowerCase()], lang)} widths={[480, 828, 1200, 1620]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} /></div>
   <div class="cap">
     <p class="price">{priceText(h, lang)}<span>{joined([t(h.status !== 'available' ? statusText[h.status] : h.purpose === 'rent' ? 'For rent' : 'For sale'), h.sample ? t('sample') : ''].filter(Boolean), lang)}</span></p>

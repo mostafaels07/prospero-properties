@@ -48,7 +48,8 @@ export const homeListing = (h: Home, a: Area, images: string[], lang: Lang = 'en
   '@type': 'RealEstateListing', name: h.title, description: h.description || h.headline || h.title, url: abs(h.url), inLanguage: lang, image: images.map(abs), dateModified: h.updated,
   mainEntity: {
     '@type': ['Villa', 'Townhouse', 'Twin house'].includes(h.type) ? 'SingleFamilyResidence' : 'Apartment', name: h.title,
-    numberOfBedrooms: h.bedrooms, numberOfBathroomsTotal: h.bathrooms, floorSize: { '@type': 'QuantitativeValue', value: h.size, unitCode: 'MTK' },
+    ...(h.bedrooms !== null && { numberOfBedrooms: h.bedrooms }), ...(h.bathrooms !== null && { numberOfBathroomsTotal: h.bathrooms }), ...(h.size && { floorSize: { '@type': 'QuantitativeValue', value: h.size, unitCode: 'MTK' } }),
+    ...(h.neighbourhood && { address: { '@type': 'PostalAddress', streetAddress: h.neighbourhood, addressLocality: a.name, addressRegion: a.region, addressCountry: 'EG' } }),
     amenityFeature: h.features.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })), containedInPlace: { '@id': `${site.url}/${a.slug}/#place` },
   },
   ...(h.price && {

@@ -8,15 +8,16 @@ const lang = langOf(Astro.url), t = translator(lang);
 interface Props { home: Home; row?: boolean; bar?: boolean }
 const { home: h, bar = false, row = bar } = Astro.props;
 const all = keyFacts(h, lang);
-const inRow = ['area', 'bed', 'bath'].map((i) => all.find((f) => f.icon === i)!);
+const known = ['area', 'bed', 'bath'].map((i) => all.find((f) => f.icon === i)).filter((f) => !!f);
+const inRow = known.length ? known : all.filter((f) => ['pool', 'view', 'sofa'].includes(f.icon));
 const plot = all.find((f) => f.icon === 'land') ?? all.find((f) => f.icon === 'garden') ?? all.find((f) => f.icon === 'terrace');
 const pool = all.find((f) => f.icon === 'pool');
-const more: Fact[] = ([['floor', h.floor, t('Floor')], ['view', h.view, t('View')], ['sofa', h.furnished, t('Furniture')], ['finishing', h.finishing, t('Finishing')], ['key', h.delivery, t('Handover')], ['card', h.payment, t('Payment')], ['tag', h.price && h.purpose === 'sale' ? money(Math.round(h.price / h.size / 100) * 100, lang) : '', t('Price per m²')]] as const).filter(([, v]) => v).map(([icon, value, label]) => ({ icon, value, label }));
+const more: Fact[] = ([['floor', h.floor, t('Floor')], ['view', h.size && h.view, t('View')], ['sofa', h.size && h.furnished, t('Furniture')], ['finishing', h.finishing, t('Finishing')], ['key', h.size && h.delivery, t('Handover')], ['card', h.payment, t('Payment')], ['tag', h.price && h.size && h.purpose === 'sale' ? money(Math.round(h.price / h.size / 100) * 100, lang) : '', t('Price per m²')]] as const).filter(([, v]) => v).map(([icon, value, label]) => ({ icon, value, label }));
 ---
 {row ? (
   <ul class="facts-row">
-    {(bar ? inRow : [...inRow, plot, pool]).filter((f) => !!f).map((f) => (
-      <li title={`${f.value} ${f.label.toLowerCase()}`}><Icon name={f.icon} size={bar ? 17 : 22} /><span class="vh">{['area', 'bed', 'bath'].includes(f.icon) ? `${f.label}: ` : ''}</span>{f.icon === 'pool' ? f.label : f === plot ? t(`{size} ${f.icon}`, { size: f.value }) : f.value}</li>
+    {(bar ? inRow.slice(0, known.length || 2) : [...new Set([...inRow, plot, pool])]).filter((f) => !!f).map((f) => (
+      <li title={`${f.value} ${f.label.toLowerCase()}`}><Icon name={f.icon} size={bar ? 17 : 22} /><span class="vh">{['area', 'bed', 'bath'].includes(f.icon) ? `${f.label}: ` : ''}</span>{f.icon === 'pool' ? f.label : f.icon === 'view' ? t('{what} view', { what: f.value }) : f === plot ? t(`{size} ${f.icon}`, { size: f.value }) : f.value}</li>
     ))}
   </ul>
 ) : (

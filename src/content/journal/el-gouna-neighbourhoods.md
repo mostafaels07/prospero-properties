@@ -4,7 +4,7 @@ seo: "El Gouna neighbourhoods compared: marina, West Golf, Fanadir, Mangroovy"
 description: "Marina, Downtown, West Golf, Fanadir or Mangroovy? What each part of El Gouna is like and what it costs."
 answer: "Pick Abu Tig Marina if you want to walk to everything, Fanadir for quiet, dressed-up evenings, West Golf for space and gardens, Mangroovy if you kitesurf, and Downtown for the best value. Marina apartments cost roughly twice as much per square metre as Downtown."
 date: "2026-12-25"
-updated: "2026-12-25"
+updated: "2026-12-26"
 areas: [el-gouna]
 image: el-gouna
 order: 5
@@ -16,6 +16,7 @@ sources:
   - { name: "Gouna Realty, El Gouna compared with Hurghada", url: "https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada" }
   - { name: "Egyprop, El Gouna", url: "https://egyprop.com/en/city/el-gouna-orascom/" }
   - { name: "This is Egypt", url: "https://thisis-egypt.com/guides/el-gouna-guide" }
+  - { name: "Nawy, Shedwan", url: "https://www.nawy.com/compound/417-shedwan" }
 ---
 
 ## At a glance
@@ -41,6 +42,10 @@ Fanadir Marina is newer and calmer, with [some of the town’s best dinners](/el
 ## West Golf
 
 You get more space for the money, a garden and a view of the fairway or the water. Most people here use a tuk-tuk or a bicycle to reach dinner.
+
+## Shedwan
+
+Shedwan is set around its own lake of 125,000 m², away from the marinas. It has villas, townhouses and apartments, a park of 22,000 m² and a 3.1 km cycling track. Choose it for quiet and space, and drive to dinner. See [homes in El Gouna](/el-gouna/homes/).
 
 ## Mangroovy
 

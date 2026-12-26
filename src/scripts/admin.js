@@ -41,8 +41,8 @@ const tabs = (areas) => ({
         { k: 'area', label: 'Area', t: 'select', opts: areas, req: true }, { k: 'neighbourhood', label: 'Neighbourhood or phase', t: 'text' },
         { k: 'type', label: 'Type', t: 'select', opts: types.map((x) => [x, x]), req: true }, { k: 'purpose', label: 'For', t: 'select', opts: [['sale', 'Sale'], ['rent', 'Rent, per month']], req: true },
         { k: 'price', label: 'Price in EGP', t: 'money', hint: 'Leave empty to show “Price on request”.' },
-        { k: 'bedrooms', label: 'Bedrooms', t: 'num', req: true, hint: 'Use 0 for a studio.' }, { k: 'bathrooms', label: 'Bathrooms', t: 'num', req: true },
-        { k: 'size', label: 'Built area in m²', t: 'num', req: true, min: 10 }, { k: 'land', label: 'Land in m²', t: 'num', min: 1 },
+        { k: 'bedrooms', label: 'Bedrooms', t: 'num', hint: 'Use 0 for a studio. Leave empty if you do not know yet.' }, { k: 'bathrooms', label: 'Bathrooms', t: 'num' },
+        { k: 'size', label: 'Built area in m²', t: 'num', min: 10 }, { k: 'land', label: 'Land in m²', t: 'num', min: 1 },
         { k: 'garden', label: 'Garden in m²', t: 'num', min: 1 }, { k: 'terrace', label: 'Terrace in m²', t: 'num', min: 1 },
         { k: 'pool', label: 'Pool', t: 'select', opts: [['', 'No pool'], ['private', 'Private pool'], ['shared', 'Shared pool']] }, { k: 'parking', label: 'Parking spaces', t: 'num' },
         { k: 'status', label: 'Status', t: 'select', opts: [['available', 'Available'], ['reserved', 'Reserved'], ['sold', 'Sold'], ['hidden', 'Hidden from the site']], req: true },
@@ -87,7 +87,7 @@ const tabs = (areas) => ({
   },
 });
 const blank = {
-  homes: (s) => ({ sample: false, status: 'available', ref: nextRef(s), title: '', area: 'mivida', type: 'Apartment', purpose: 'sale', price: null, bedrooms: 3, bathrooms: 2, size: '', parking: 1, featured: false, good: [], know: [], features: [], photos: [], updated: today() }),
+  homes: (s) => ({ sample: false, status: 'available', ref: nextRef(s), title: '', area: 'mivida', type: 'Apartment', purpose: 'sale', price: null, bedrooms: 3, bathrooms: 2, size: null, parking: 1, featured: false, good: [], know: [], features: [], photos: [], updated: today() }),
   places: () => ({ name: '', area: 'mivida', kind: 'restaurant', type: '', spot: '', what: '', source: {}, checked: today(), order: 50 }),
   news: () => ({ title: '', date: today(), area: 'mivida', type: 'opening', text: '', source: {} }),
 };
@@ -278,12 +278,12 @@ function start(root) {
     /* What buyers will see */
     const peek = () => {
       if (!isHome) return;
-      const price = d.price ? `${egp(d.price)}${d.purpose === 'rent' ? ' a month' : ''}` : 'Price on request', bed = `${d.bedrooms === 0 ? 'Studio' : `${d.bedrooms ?? '?'} ${d.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`}, ${d.bathrooms ?? '?'} ${d.bathrooms === 1 ? 'bathroom' : 'bathrooms'}`,
-        outside = d.land ? `${d.land} m² land` : d.garden ? `${d.garden} m² garden` : d.terrace ? `${d.terrace} m² terrace` : '', space = [`${d.size || '?'} m² built`, outside, d.pool && `${d.pool} pool`].filter(Boolean).join(', '), cover = d.photos[0];
-      const steps = [['A price', !!d.price], ['15 photos or more', d.photos.length >= 15], ['A floor plan', !!d.plan], ['The features ticked', (d.features ?? []).length > 2], ['A full description', (d.description ?? '').length >= 180], ['An honest note', (d.know ?? []).length > 0]];
+      const price = d.price ? `${egp(d.price)}${d.purpose === 'rent' ? ' a month' : ''}` : 'Price on request', count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`, bed = [d.bedrooms === 0 ? 'Studio' : d.bedrooms && count(d.bedrooms, 'bedroom'), d.bathrooms && count(d.bathrooms, 'bathroom')].filter(Boolean).join(', '),
+        outside = d.land ? `${d.land} m² land` : d.garden ? `${d.garden} m² garden` : d.terrace ? `${d.terrace} m² terrace` : '', space = [d.size && `${d.size} m² built`, outside, d.pool && `${d.pool} pool`].filter(Boolean).join(', '), cover = d.photos[0];
+      const steps = [['A price', !!d.price], ['15 photos or more', d.photos.length >= 15], ['A floor plan', !!d.plan], ['Size, bedrooms and bathrooms', !!d.size && d.bedrooms != null && d.bathrooms != null], ['The features ticked', (d.features ?? []).length > 2], ['A full description', (d.description ?? '').length >= 180], ['An honest note', (d.know ?? []).length > 0]];
       const pic = () => (cover ? (cover.url ? h('img', { src: cover.url, alt: '' }) : thumb(cover.file)) : h('div', { className: 'no-pic' }, 'Your cover photo'));
-      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic(), h('p', {}, h('strong', {}, `${d.title || 'Title'}, ${names[d.area]}`), h('br'), `${bed}, ${space}`, h('br'), h('span', {}, 'prosperoproperties.org'))),
-        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n${d.title || 'Title'}, ${names[d.area]}\n${bed}\n${space}\n${price}\nRef ${d.ref}`)),
+      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic(), h('p', {}, h('strong', {}, `${d.title || 'Title'}, ${names[d.area]}`), h('br'), [bed, space].filter(Boolean).join(', '), h('br'), h('span', {}, 'prosperoproperties.org'))),
+        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n${d.title || 'Title'}, ${names[d.area]}\n${[bed, space, price].filter(Boolean).join('\n')}\nRef ${d.ref}`)),
       h('h2', {}, `${steps.filter((x) => x[1]).length} of ${steps.length} for a strong listing`), h('ul', { className: 'steps' }, steps.map(([l, ok]) => h('li', { className: ok ? 'ok' : '' }, l))));
     };
 
@@ -293,7 +293,7 @@ function start(root) {
         const v = getPath(d, f.k);
         if (f.req && (v === undefined || v === '' || v === null)) bad.push([f, `${f.label} is missing.`]);
         else if (f.t === 'url' && v && !/^https?:\/\/\S+\.\S+/.test(v)) bad.push([f, `${f.label} should start with https://`]);
-        else if (f.min && v !== undefined && v < f.min) bad.push([f, `${f.label} looks too small.`]);
+        else if (f.min && v != null && v !== '' && v < f.min) bad.push([f, `${f.label} looks too small.`]);
       }
       if (isHome && !d.photos.length) bad.push([{ k: 'photos' }, 'Add at least one photo.']);
       if (isHome && Object.entries(s.data.homes).some(([k, x]) => k !== id && x.ref === d.ref)) bad.push([{ k: 'ref' }, `Reference ${d.ref} is already used by another home.`]);
