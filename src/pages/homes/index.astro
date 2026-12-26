@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import HomeCard from '../../components/HomeCard.astro';
 import OwnerTile from '../../components/OwnerTile.astro';
 import { areas, areaLabel, getHomes } from '../../lib/data';
-import { priceSteps } from '../../lib/util';
+import { bedSteps, priceSteps } from '../../lib/util';
 import { site } from '../../data/site';
 import { hello } from '../../lib/whatsapp';
 const homes = await getHomes();
@@ -20,7 +20,7 @@ const list = { '@type': 'ItemList', name: 'Homes', itemListElement: real.map((h,
     <div class="wrap">
       <label class="box" for="purpose">Buy or rent<select id="purpose" name="purpose"><option value="">Both</option><option value="sale">Buy</option><option value="rent">Rent</option></select></label>
       <label class="box" for="area">Place<select id="area" name="area"><option value="">All places</option>{areas.map((a) => <option value={a.slug}>{areaLabel(a.slug)}</option>)}</select></label>
-      <label class="box" for="beds">Bedrooms<select id="beds" name="beds"><option value="">Any</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n} or more</option>)}</select></label>
+      <label class="box" for="beds">Bedrooms<select id="beds" name="beds"><option value="">Any</option>{bedSteps.map((v) => <option value={v.replace('+', '')}>{v}</option>)}</select></label>
       <label class="box" for="max">Price up to<select id="max" name="max" data-prices={JSON.stringify(priceSteps)}><option value="">Any price</option>{priceSteps.sale.map(([n, t]) => <option value={n}>{t}</option>)}</select></label>
       <label class="box" for="type">Type<select id="type" name="type"><option value="">Any</option>{types.map((t) => <option>{t}</option>)}</select></label>
       <label class="box" for="sort">Sort by<select id="sort" name="sort"><option value="">Featured</option><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="big">Largest</option></select></label>

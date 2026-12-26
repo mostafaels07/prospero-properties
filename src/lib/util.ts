@@ -54,6 +54,8 @@ export function openHours(h?: string): [number, number] | null {
 }
 export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 export const words = (s: string, max: number) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,.;:]$/, '') + '…');
+/** Bedrooms offered in the search. 1 to 4 mean exactly that number, 5+ means five or more. */
+export const bedSteps = ['1', '2', '3', '4', '5+'];
 /** Price limits offered in the search. They differ for buying and renting. */
 export const priceSteps: Record<'sale' | 'rent', [number, string][]> = {
   sale: [15, 25, 35, 50, 75, 100, 150].map((n) => [n * 1e6, `EGP ${n} million`]),

@@ -38,7 +38,10 @@ pages.admin.main = pages.admin.main.replace('data-admin', 'data-admin data-demo=
 
 const home = html.find(([u]) => u === '/')[1];
 const admin = html.find(([u]) => u === '/admin/')[1];
-const css = [...new Set([...`${home}${admin}`.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]))];
+const sheets = (h) => [...h.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]);
+const css = sheets(home);
+/** The listing manager's styles are switched on only while it is open, as on the real site. */
+const adminCss = sheets(admin).filter((c) => !css.includes(c));
 const light = part(home, /<script id="light"[\s\S]*?<\/script>/).replace('data-base="/light/"', 'data-base="light/"');
 const js = [...new Set([...`${home}${admin}`.matchAll(/<script type="module" src="\/([^"]+)"/g)].map((m) => m[1]))];
 
@@ -77,6 +80,7 @@ const router = `
       if (open) open.close();
       main.innerHTML = p.main;
       document.body.className = p.body;
+      for (const l of document.querySelectorAll('[data-admin-css]')) l.media = want === 'admin' ? 'all' : 'not all';
       now = want;
       mark();
       if (window.prosperoInit) window.prosperoInit(main);
@@ -115,6 +119,7 @@ fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}
+${adminCss.map((c) => `<link rel="stylesheet" href="${c}" media="not all" data-admin-css>`).join('\n')}
 <style>
 body.admin > .top, body.admin > .foot { display: none; }
 </style>

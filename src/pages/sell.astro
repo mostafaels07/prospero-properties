@@ -15,10 +15,10 @@ const send: [string, string, string][] = [
   <header slot="head"><h1>List your home</h1><p class="answer">Fill this in, press send, and add your photos in WhatsApp.</p></header>
   <section class="band"><div class="wrap">
     <form class="lister" data-lister data-number={site.whatsapp}>
-      <fieldset class="seg two full"><legend>I want to</legend><div>
+      <fieldset class="swap full"><legend class="vh">I want to</legend>
         <label><input type="radio" name="goal" value="sell" checked /><span>Sell</span></label>
         <label><input type="radio" name="goal" value="rent out" /><span>Rent out</span></label>
-      </div></fieldset>
+      </fieldset>
       <label class="box full" for="l-area"><Icon name="pin" />Place<select id="l-area" name="area">{areas.map((a) => <option>{areaLabel(a.slug)}</option>)}<option value="">Somewhere else</option></select></label>
       <label class="box" for="l-type"><Icon name="home" />Type<select id="l-type" name="type">{types.map((t) => <option>{t}</option>)}</select></label>
       <label class="box" for="l-pool"><Icon name="pool" />Pool<select id="l-pool" name="pool"><option>No pool</option><option>Private pool</option><option>Shared pool</option></select></label>
