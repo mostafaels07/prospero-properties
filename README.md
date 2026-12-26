@@ -7,20 +7,23 @@ The website for prosperoproperties.org. It is a static Astro site: no database, 
 Open `/admin/` on the live site to add or edit homes, places and news from a phone. Each save is one commit to `main`, and the host rebuilds the site.
 
 - The first photo of a home is its cover and its WhatsApp picture.
+- Built area, land, garden, terrace, pool, bedrooms, bathrooms and parking show as icons. Leave a field empty and its icon is left out.
 - Sample homes disappear by themselves as soon as one real home is published.
 - Sample homes, `/admin/` and the embed are never shown to search engines.
 
 ## Settings
 
-- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email and site address.
+- `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address and the buyer’s fee (1.5%).
 - `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
 - `src/content/journal/*.md`: articles.
 
 ## How it looks
 
 - White page, ink text, thin lines, square corners. Gold is for the logo alone, and the pictures carry the colour. Everything is in `src/styles/global.css`.
-- Marcellus for headings and large text, Hanken Grotesk for the rest.
-- `public/light/` holds one house in 18 lights from dawn to night, tall (`p`), wide (`l`) and sky only (`s`). `src/scripts/light.js` picks the one that matches the sun in Cairo now.
+- Marcellus for headings and large text, Hanken Grotesk for the rest and for every number, because Marcellus draws its zero like the letter O.
+- Icons are thin lines on one grid, in `src/lib/icons.ts`. Facts go in icons, numbers and short lists, not in sentences.
+- Owners are asked to list their home on the first screen, in the bar at the top of every page, in the list of homes and at `/sell/`, which writes the WhatsApp message for them.
+- `public/light/` holds one house in 18 lights from dawn to night, tall (`p`), wide (`l`) and sky only (`s`). `src/scripts/light.js` picks the one that matches the sun in Cairo now, and keeps the last light of sunset through the night.
 - Each place has three pictures in `src/assets/areas/`: `mivida.jpg` (tall, with clear sky at the top for the title), `mivida-wide.jpg` and `mivida-late.jpg`. Keep the names and shapes when real photos replace them.
 
 ## Work on it

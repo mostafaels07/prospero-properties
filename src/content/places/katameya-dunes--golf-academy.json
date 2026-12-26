@@ -1,0 +1,15 @@
+{
+  "name": "Golf Academy",
+  "area": "katameya-dunes",
+  "kind": "activity",
+  "type": "Lessons and driving range",
+  "spot": "Inside Katameya Dunes",
+  "what": "PGA lessons, a 300-yard driving range that plays from both ends, and a pro shop.",
+  "bestFor": "Learning to play",
+  "source": {
+    "name": "Katameya Dunes",
+    "url": "https://katameyadunes.com/our-club/"
+  },
+  "checked": "2026-12-26",
+  "order": 2
+}

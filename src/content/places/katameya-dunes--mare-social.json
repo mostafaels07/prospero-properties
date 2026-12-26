@@ -1,0 +1,17 @@
+{
+  "name": "Maré Social",
+  "area": "katameya-dunes",
+  "kind": "restaurant",
+  "type": "Restaurant and bar",
+  "spot": "The Westin Cairo, Katameya Dunes",
+  "what": "A kitchen inspired by the Portuguese chef Henrique Sá Pessoa.",
+  "featured": true,
+  "hours": "2 PM to 1 AM",
+  "bestFor": "Dinner",
+  "source": {
+    "name": "Marriott",
+    "url": "https://www.marriott.com/en-us/hotels/caiwi-the-westin-cairo-golf-resort-and-spa-katameya-dunes/dining/"
+  },
+  "checked": "2026-12-26",
+  "order": 2
+}

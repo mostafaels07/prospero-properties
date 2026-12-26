@@ -40,7 +40,7 @@ Mivida is the strongest choice. Repton Cairo covers ages 3 to 18, so one compoun
 
 ## If you eat out three times a week
 
-Cairo Festival City has the numbers and [Villette has the headline](/villette/restaurants/): Nobu opened at EDNC in June 2026. [Mivida’s restaurants](/mivida/restaurants/) are quieter and easier to reach on foot from inside the compound.
+Cairo Festival City has the numbers and [Eastown has the headline](/eastown/restaurants/): Nobu opened there, at EDNC, in June 2026. Villette is five minutes from it. [Mivida’s restaurants](/mivida/restaurants/) are quieter and easier to reach on foot from inside the compound.
 
 ## If you want outdoor space without a garden
 
@@ -49,6 +49,10 @@ Look at Villette’s Sky Condos. The building steps back on every floor, so uppe
 ## If your work is on the other side of Cairo
 
 Cairo Festival City sits on the Ring Road at the edge of New Cairo. The other two add a drive through the Fifth Settlement before you reach the motorway.
+
+## If you want to be beside AUC, or beside a golf course
+
+Look next door to Mivida. Eastown sits beside the university, and Katameya Dunes is the golf community with The Westin inside it. We compare them in [three neighbours on Road 90](/journal/mivida-eastown-katameya-dunes/).
 
 ## What to do next
 

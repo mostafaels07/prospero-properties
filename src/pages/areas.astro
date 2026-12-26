@@ -2,16 +2,16 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EgyptMap from '../components/EgyptMap.astro';
-import { areas, areaPhoto, getPlaces } from '../lib/data';
+import { areas, areaLabel, areaPhoto, getPlaces } from '../lib/data';
 const places = await getPlaces();
 ---
-<Base title="Area guides: New Cairo, El Gouna and the North Coast" description="Local guides to Mivida, Cairo Festival City, Villette, SODIC East, El Gouna and the North Coast: restaurants, cafes, shops, schools, prices and what is new." crumbs={[['Areas', '/areas/']]}>
-  <header slot="head"><h1>Six places, explained properly</h1><p class="answer">{places.length} restaurants, cafes, shops, schools and things to do, each with a source and the date we checked it.</p></header>
+<Base title="Area guides: New Cairo, El Gouna and the North Coast" description="Local guides to Mivida, Katameya Dunes, Eastown, Villette, Cairo Festival City, El Gouna and the North Coast: food, shops, schools and prices." crumbs={[['Areas', '/areas/']]}>
+  <header slot="head"><h1>Areas we cover</h1><p class="answer">{places.length} restaurants, cafes, shops, schools and things to do, each with a source and the date we checked it.</p></header>
   <section class="band"><div class="wrap area-rows">
     {areas.map((a) => (
       <article>
         <a class="shot" href={`/${a.slug}/`} tabindex="-1" aria-hidden="true"><Image src={areaPhoto(a.slug)} alt="" widths={[480, 828, 1080]} sizes="(max-width:900px) 100vw, 44vw" /></a>
-        <div><h2><a href={`/${a.slug}/`}>{a.name}</a></h2><p class="where">{a.region}, {a.developer === "Several developers" ? "several developers" : `by ${a.developer}`}</p><p>{a.answer}</p>
+        <div><h2><a href={`/${a.slug}/`}>{areaLabel(a.slug)}</a></h2><p class="where">{a.region}{a.developer && (a.developer === 'Several developers' ? ', several developers' : `, by ${a.developer}`)}</p><p>{a.answer}</p>
         <ul class="topic-list">{a.topics.map((t) => <li><a href={`/${a.slug}/${t.slug}/`}>{t.label}</a></li>)}</ul></div>
       </article>
     ))}

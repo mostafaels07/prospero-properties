@@ -1,0 +1,62 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-109",
+  "title": "Golf villa with a private pool",
+  "area": "katameya-dunes",
+  "neighbourhood": "",
+  "type": "Villa",
+  "purpose": "sale",
+  "price": 145000000,
+  "bedrooms": 5,
+  "bathrooms": 6,
+  "size": 620,
+  "land": 1200,
+  "garden": 700,
+  "pool": "private",
+  "floor": "Ground + 1",
+  "parking": 3,
+  "view": "Golf course",
+  "finishing": "Fully finished",
+  "furnished": "Unfurnished",
+  "delivery": "Ready to move",
+  "payment": "Cash",
+  "featured": true,
+  "headline": "",
+  "description": "A wide, low villa beside the fairway. The living room, dining room and terrace all face the pool, and the golf course starts where the garden ends.",
+  "good": [
+    "Faces the golf course",
+    "Private pool and a large garden",
+    "The Westin and its restaurants inside the community"
+  ],
+  "know": [
+    "A large garden needs regular care",
+    "Ask what golf club membership costs"
+  ],
+  "features": [
+    "Golf front",
+    "Fitted kitchen",
+    "Staff room",
+    "Central air conditioning",
+    "Storage"
+  ],
+  "photos": [
+    {
+      "file": "samples/dunes-4.jpg",
+      "room": "Pool terrace"
+    },
+    {
+      "file": "samples/room.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/bed.jpg",
+      "room": "Main bedroom"
+    },
+    {
+      "file": "samples/dunes-3.jpg",
+      "room": "Evening from the lake"
+    }
+  ],
+  "updated": "2026-12-26"
+}

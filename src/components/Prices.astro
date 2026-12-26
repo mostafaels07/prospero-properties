@@ -10,6 +10,6 @@ const p = a.prices!;
     <thead><tr><th scope="col">Home</th><th scope="col">Size</th><th scope="col">Asking price</th></tr></thead>
     <tbody>{p.rows.map((r) => <tr><th scope="row">{r.type}</th><td>{r.size}</td><td>{r.price}</td></tr>)}</tbody>
   </table>
-  <p class="note">{p.note} Source: <a href={p.src.url} target="_blank" rel="noopener">{p.src.name}</a>, {p.checked}.</p>
+  <p class="note">{p.note} Source: <a href={p.src.url} target="_blank" rel="noopener">{p.src.name}</a>{p.more?.map((m, i) => <>, <a href={m.url} target="_blank" rel="noopener">{i + 2}</a></>)}, {p.checked}.</p>
   {p.extra?.map((e) => <p class="note">{e.text} Source: <a href={e.src.url} target="_blank" rel="noopener">{e.src.name}</a>.</p>)}
 </div>

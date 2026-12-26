@@ -1,15 +1,15 @@
 {
-  "name": "Muchido",
-  "area": "villette",
+  "name": "Mulliri",
+  "area": "eastown",
   "kind": "cafe",
-  "type": "Mochi donuts",
+  "type": "Cafe",
   "spot": "EDNC, Road 90",
-  "what": "American donuts made with Japanese mochi, in their first Egyptian shop.",
-  "bestFor": "Children",
+  "what": "One of EDNC’s cafes from its launch line-up.",
+  "bestFor": "A quick stop",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 4
+  "order": 3
 }

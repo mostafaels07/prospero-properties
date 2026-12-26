@@ -12,14 +12,16 @@
   "bathrooms": 4,
   "size": 310,
   "land": 390,
+  "garden": 235,
   "floor": "Ground + 1",
   "parking": 2,
+  "view": "Garden",
   "finishing": "Fully finished",
   "furnished": "Unfurnished",
   "delivery": "Ready to move",
   "payment": "Cash",
   "featured": false,
-  "headline": "Terracotta roof, a deep terrace and lavender along the path.",
+  "headline": "",
   "description": "A corner plot gives this twin house garden on three sides. The terrace is deep enough for a table for eight, and the family room upstairs has its own balcony.",
   "good": [
     "Garden on three sides",
@@ -31,16 +33,15 @@
     "Kitchen is original"
   ],
   "features": [
-    "Garden",
-    "Terrace",
+    "Corner plot",
     "Balcony",
     "Maid’s room",
-    "Two parking spaces"
+    "Air conditioning"
   ],
   "photos": [
     {
-      "file": "samples/mivida-2.jpg",
-      "room": "Garden front"
+      "file": "samples/mivida.jpg",
+      "room": "Front of the house"
     },
     {
       "file": "samples/room-2.jpg",

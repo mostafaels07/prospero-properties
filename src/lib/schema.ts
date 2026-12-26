@@ -19,7 +19,7 @@ export const faqPage = (faqs: [string, string][]) => ({
 });
 export const areaPlace = (a: Area) => ({
   '@type': 'Place', '@id': `${site.url}/${a.slug}/#place`, name: a.name, alternateName: a.ar, description: a.answer, url: abs(`/${a.slug}/`),
-  geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng }, address: { '@type': 'PostalAddress', addressLocality: a.region, addressCountry: 'EG' },
+  ...(!a.roughly && { geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng } }), address: { '@type': 'PostalAddress', addressLocality: a.region, addressCountry: 'EG' },
 });
 export const article = (o: { headline: string; description: string; url: string; image: string; published: string; modified: string; about?: object[]; citations?: { name: string; url: string }[] }) => ({
   '@type': 'Article', headline: o.headline, description: o.description, mainEntityOfPage: abs(o.url), image: abs(o.image), inLanguage: 'en',

@@ -13,12 +13,13 @@
   "size": 410,
   "floor": "Ground + 1",
   "parking": 2,
+  "view": "Garden",
   "finishing": "Fully finished",
   "furnished": "Unfurnished",
   "delivery": "Ready to move",
   "payment": "10% down, 8 years",
   "featured": true,
-  "headline": "A house that glows at the end of its own pool.",
+  "headline": "",
   "description": "Two long floors of glass and stone sit one above the other, so the terrace below is always in shade. The living room, dining table and kitchen share one wide space beside the water.",
   "good": [
     "Shaded terrace beside the water",
@@ -30,20 +31,14 @@
     "Ask for the yearly cost of the pool"
   ],
   "features": [
-    "Private pool",
-    "Garden",
     "Fitted kitchen",
     "Staff room",
-    "Two parking spaces"
+    "Central air conditioning"
   ],
   "photos": [
     {
-      "file": "samples/villette-2.jpg",
-      "room": "Evening by the pool"
-    },
-    {
-      "file": "samples/villette.jpg",
-      "room": "Garden front"
+      "file": "samples/villette-3.jpg",
+      "room": "Pool"
     },
     {
       "file": "samples/room-2.jpg",
@@ -51,9 +46,15 @@
     },
     {
       "file": "samples/bed-2.jpg",
-      "room": "Bedroom"
+      "room": "Main bedroom"
+    },
+    {
+      "file": "samples/villette-2.jpg",
+      "room": "Evening"
     }
   ],
   "updated": "2026-12-25",
-  "land": 520
+  "land": 520,
+  "garden": 310,
+  "pool": "private"
 }

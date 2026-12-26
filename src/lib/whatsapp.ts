@@ -1,5 +1,5 @@
 import { site } from '../data/site';
-import { beds, m2, priceText } from './util';
+import { baths, beds, m2, outside, poolText, priceText } from './util';
 import { areaName, type Home } from './data';
 
 /** A wa.me link. With no number set yet, WhatsApp opens its contact list so the message can still be tested. */
@@ -13,6 +13,6 @@ export const intents = [
 ];
 /** The link goes last and on its own line: WhatsApp then turns it into the picture card. */
 export function homeMessage(h: Home, line = intents[0].line) {
-  return `${line}\n\n${h.title}, ${areaName(h.area)}\n${beds(h.bedrooms)}, ${m2(h.size)}\n${priceText(h)}\nRef ${h.ref}\n\n${site.url}${h.url}`;
+  return `${line}\n\n${h.title}, ${areaName(h.area)}\n${beds(h.bedrooms)}, ${baths(h.bathrooms)}\n${[`${m2(h.size)} built`, outside(h), poolText(h).toLowerCase()].filter(Boolean).join(', ')}\n${priceText(h)}\nRef ${h.ref}\n\n${site.url}${h.url}`;
 }
 export const hello = (about = '') => waLink(`Hello Prospero, ${about || 'I’m looking for a home and would like some help.'}`);

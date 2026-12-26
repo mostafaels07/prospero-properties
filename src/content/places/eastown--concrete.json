@@ -1,15 +1,15 @@
 {
-  "name": "The Grand Theatre",
-  "area": "villette",
-  "kind": "activity",
-  "type": "Dinner and live shows",
+  "name": "Concrete",
+  "area": "eastown",
+  "kind": "shop",
+  "type": "Menswear",
   "spot": "EDNC, Road 90",
-  "what": "Live performance and dining in one room.",
-  "bestFor": "A night out",
+  "what": "The Egyptian menswear label.",
+  "featured": true,
   "source": {
     "name": "Invest-Gate",
     "url": "https://invest-gate.me/news/https-invest-gate-me-news-sodic-celebrates-one-year-of-ednc-its-flagship-commercial-destination/"
   },
   "checked": "2026-12-25",
-  "order": 3
+  "order": 1
 }

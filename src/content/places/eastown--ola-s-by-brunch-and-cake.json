@@ -1,15 +1,15 @@
 {
-  "name": "Ahwet Mehanna",
-  "area": "villette",
+  "name": "OLA’s by Brunch & Cake",
+  "area": "eastown",
   "kind": "restaurant",
-  "type": "Oriental cafe-restaurant",
+  "type": "Brunch",
   "spot": "EDNC, Road 90",
-  "what": "A modern take on the Egyptian ahwa.",
-  "bestFor": "Tea and backgammon",
+  "what": "The Barcelona brunch brand, in New Cairo.",
+  "bestFor": "Brunch",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 5
+  "order": 6
 }

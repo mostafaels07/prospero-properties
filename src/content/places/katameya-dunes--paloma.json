@@ -1,0 +1,17 @@
+{
+  "name": "Paloma",
+  "area": "katameya-dunes",
+  "kind": "restaurant",
+  "type": "Mediterranean",
+  "spot": "The Westin Cairo, Katameya Dunes",
+  "what": "The hotel’s all-day restaurant, from breakfast to late dinner.",
+  "featured": true,
+  "hours": "6:30 AM to midnight",
+  "bestFor": "Breakfast",
+  "source": {
+    "name": "Marriott",
+    "url": "https://www.marriott.com/en-us/hotels/caiwi-the-westin-cairo-golf-resort-and-spa-katameya-dunes/dining/"
+  },
+  "checked": "2026-12-26",
+  "order": 1
+}

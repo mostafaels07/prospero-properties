@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HomeCard from '../../components/HomeCard.astro';
-import { areas, getHomes } from '../../lib/data';
+import OwnerTile from '../../components/OwnerTile.astro';
+import { areas, areaLabel, getHomes } from '../../lib/data';
+import { priceSteps } from '../../lib/util';
 import { site } from '../../data/site';
 import { hello } from '../../lib/whatsapp';
 const homes = await getHomes();
@@ -10,23 +12,23 @@ const real = homes.filter((h) => !h.sample);
 const types = [...new Set(homes.map((h) => h.type))].sort();
 const list = { '@type': 'ItemList', name: 'Homes', itemListElement: real.map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + h.url })) };
 ---
-<Base title="Homes for sale and rent in New Cairo, El Gouna and the North Coast" description="Villas, townhouses, apartments and seaside homes in Mivida, Cairo Festival City, Villette, SODIC East, El Gouna and the North Coast, with clear prices and honest notes." crumbs={[['Homes', '/homes/']]} noindex={!real.length} schema={real.length ? [list] : []}>
+<Base title="Homes for sale and rent in New Cairo, El Gouna and the North Coast" description="Villas, townhouses, apartments and seaside homes in Mivida, Katameya Dunes, Eastown, Villette, El Gouna and the North Coast, with clear prices." crumbs={[['Homes', '/homes/']]} noindex={!real.length} schema={real.length ? [list] : []}>
   <header slot="head"><h1>Homes for sale and rent</h1>
     {samples && <p class="note">These are sample homes with illustrated pictures, shown until the first real listings go live.</p>}
   </header>
   <form class="filters" data-filters>
     <div class="wrap">
-      <label for="area">Where<select id="area" name="area"><option value="">Anywhere</option>{areas.map((a) => <option value={a.slug}>{a.name}</option>)}</select></label>
-      <label for="purpose">Buy or rent<select id="purpose" name="purpose"><option value="">Either</option><option value="sale">Buy</option><option value="rent">Rent</option></select></label>
-      <label for="type">Type<select id="type" name="type"><option value="">Any</option>{types.map((t) => <option>{t}</option>)}</select></label>
-      <label for="beds">Bedrooms<select id="beds" name="beds"><option value="">Any</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n} or more</option>)}</select></label>
-      <label for="max">Up to<select id="max" name="max"><option value="">No limit</option>{[25, 35, 50, 75, 100].map((n) => <option value={n * 1e6}>EGP {n}M</option>)}</select></label>
-      <label for="sort">Sort by<select id="sort" name="sort"><option value="">Our order</option><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="big">Largest</option></select></label>
+      <label class="box" for="purpose">Buy or rent<select id="purpose" name="purpose"><option value="">Both</option><option value="sale">Buy</option><option value="rent">Rent</option></select></label>
+      <label class="box" for="area">Place<select id="area" name="area"><option value="">All places</option>{areas.map((a) => <option value={a.slug}>{areaLabel(a.slug)}</option>)}</select></label>
+      <label class="box" for="beds">Bedrooms<select id="beds" name="beds"><option value="">Any</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n} or more</option>)}</select></label>
+      <label class="box" for="max">Price up to<select id="max" name="max" data-prices={JSON.stringify(priceSteps)}><option value="">Any price</option>{priceSteps.sale.map(([n, t]) => <option value={n}>{t}</option>)}</select></label>
+      <label class="box" for="type">Type<select id="type" name="type"><option value="">Any</option>{types.map((t) => <option>{t}</option>)}</select></label>
+      <label class="box" for="sort">Sort by<select id="sort" name="sort"><option value="">Featured</option><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="big">Largest</option></select></label>
     </div>
   </form>
   <div class="wrap" style="padding-bottom:calc(var(--gap) / 1.4)">
     <p class="count" data-count aria-live="polite">{homes.length} homes</p>
-    <div class="grid" data-grid>{homes.map((h, i) => <HomeCard home={h} eager={i < 3} level="h2" />)}</div>
+    <div class="grid" data-grid>{homes.map((h, i) => <Fragment><HomeCard home={h} eager={i < 3} level="h2" />{i === Math.min(1, homes.length - 1) && <OwnerTile />}</Fragment>)}</div>
     <div class="empty" data-empty hidden>
       <h2>Nothing matches yet</h2><p>Tell us what you want and we will look for it.</p>
       <p><button type="button" class="btn line" data-reset>Clear filters</button> <a class="btn" href={hello()} target="_blank" rel="noopener">Ask us to look</a></p>

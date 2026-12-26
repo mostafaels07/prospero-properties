@@ -12,14 +12,16 @@
   "bathrooms": 6,
   "size": 480,
   "land": 720,
+  "garden": 450,
   "floor": "Ground + 1",
   "parking": 2,
+  "view": "Lake",
   "finishing": "Fully finished",
   "furnished": "Unfurnished",
   "delivery": "Ready to move",
   "payment": "Cash or 12 months",
   "featured": true,
-  "headline": "The water is the first thing you see from the front door.",
+  "headline": "",
   "description": "Three arches open the living room to the terrace, and the terrace steps down to the lake. Upstairs, shuttered windows look over the water. The kitchen is fitted and there is a staff room with its own entrance.",
   "good": [
     "Living room, terrace and water all connect",
@@ -32,7 +34,6 @@
   ],
   "features": [
     "Lake front",
-    "Garden",
     "Fitted kitchen",
     "Staff room",
     "Central air conditioning",
@@ -40,11 +41,7 @@
   ],
   "photos": [
     {
-      "file": "samples/mivida-3.jpg",
-      "room": "Evening on the lake"
-    },
-    {
-      "file": "samples/mivida.jpg",
+      "file": "samples/mivida-2.jpg",
       "room": "Lake front"
     },
     {
@@ -54,6 +51,10 @@
     {
       "file": "samples/bed.jpg",
       "room": "Bedroom"
+    },
+    {
+      "file": "samples/mivida-3.jpg",
+      "room": "Evening on the lake"
     }
   ],
   "updated": "2026-12-25"

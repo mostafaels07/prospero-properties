@@ -1,0 +1,16 @@
+{
+  "name": "Dunes Bar",
+  "area": "katameya-dunes",
+  "kind": "restaurant",
+  "type": "Bar and small plates",
+  "spot": "The Westin Cairo, Katameya Dunes",
+  "what": "Small plates and drinks beside the golf course.",
+  "hours": "7 AM to 2 AM",
+  "bestFor": "After a round",
+  "source": {
+    "name": "Marriott",
+    "url": "https://www.marriott.com/en-us/hotels/caiwi-the-westin-cairo-golf-resort-and-spa-katameya-dunes/dining/"
+  },
+  "checked": "2026-12-26",
+  "order": 3
+}

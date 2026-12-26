@@ -5,6 +5,8 @@ export const site = {
   /** International format, digits only, e.g. '201001234567'. While empty, WhatsApp asks the visitor to choose a contact. */
   whatsapp: '',
   email: '',
+  /** What a buyer pays Prospero, as a percentage of the price. There are no lawyer fees. */
+  buyerFee: 1.5,
   repo: 'mostafaels07/prospero-properties',
   description: 'Prospero Properties helps you find the right home in New Cairo, El Gouna and the North Coast, with honest local guides to every place we work.',
 };

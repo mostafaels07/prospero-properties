@@ -1,11 +1,11 @@
 {
-  "name": "Gigi Burger Bar",
-  "area": "villette",
-  "kind": "restaurant",
-  "type": "Burgers",
+  "name": "Muchido",
+  "area": "eastown",
+  "kind": "cafe",
+  "type": "Mochi donuts",
   "spot": "EDNC, Road 90",
-  "what": "Burgers and drinks, open into the evening.",
-  "bestFor": "Friends",
+  "what": "American donuts made with Japanese mochi, in their first Egyptian shop.",
+  "bestFor": "Children",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"

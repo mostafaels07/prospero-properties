@@ -1,0 +1,16 @@
+{
+  "name": "Katameya Dunes Golf Club",
+  "area": "katameya-dunes",
+  "kind": "activity",
+  "type": "27-hole golf club",
+  "spot": "Inside Katameya Dunes",
+  "what": "Championship golf designed by Sir Nick Faldo with Schmidt-Curley, on the Lakes and Palms courses. Open to visitors.",
+  "featured": true,
+  "bestFor": "A morning round",
+  "source": {
+    "name": "Katameya Dunes",
+    "url": "https://katameyadunes.com/our-club/"
+  },
+  "checked": "2026-12-26",
+  "order": 1
+}

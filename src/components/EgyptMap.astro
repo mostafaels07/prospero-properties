@@ -14,6 +14,6 @@ const cairo = areas.filter((a) => !['el-gouna', 'north-coast'].includes(a.slug))
     {[[cx, cy], [gx, gy], [nx, ny]].map(([x, y]) => <g><circle class="ring" cx={x} cy={y} r="15" /><circle class="dot" cx={x} cy={y} r="7" /></g>)}
   </svg>
   <a class="pin" style={`left:${pc(nx, map.w)};top:${pc(ny, map.h)}`} href="/north-coast/">North Coast</a>
-  <div class="pin many" style={`left:${pc(cx, map.w)};top:${pc(cy, map.h)}`}><strong>New Cairo and New Heliopolis</strong>{cairo.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
+  <div class="pin many" style={`left:${pc(cx, map.w)};top:${pc(cy, map.h)}`}><strong>New Cairo</strong>{cairo.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
   <a class="pin before" style={`left:${pc(gx, map.w)};top:${pc(gy, map.h)}`} href="/el-gouna/">El Gouna</a>
 </div>

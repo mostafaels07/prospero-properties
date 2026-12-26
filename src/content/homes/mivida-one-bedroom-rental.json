@@ -13,11 +13,12 @@
   "size": 86,
   "floor": "2nd",
   "parking": 1,
+  "view": "The Boulevard",
   "finishing": "Fully finished",
   "furnished": "Furnished",
   "delivery": "Available now",
   "payment": "Quarterly in advance",
-  "headline": "Above the bakeries, with coffee downstairs.",
+  "headline": "",
   "description": "A compact, furnished apartment on The Boulevard. Suits one person or a couple who want to walk to work in the business park.",
   "good": [
     "Bakeries and restaurants downstairs",
@@ -29,10 +30,9 @@
     "Two-month deposit"
   ],
   "features": [
-    "Furnished",
     "Fitted kitchen",
     "Lift",
-    "Parking"
+    "Air conditioning"
   ],
   "photos": [
     {

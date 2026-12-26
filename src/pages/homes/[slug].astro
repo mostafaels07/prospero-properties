@@ -2,10 +2,11 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import Facts from '../../components/Facts.astro';
 import HomeCard from '../../components/HomeCard.astro';
 import Calculator from '../../components/Calculator.astro';
-import { areaBySlug, getHomes, getPlaces, photo, placeUrl, type Home } from '../../lib/data';
-import { baths, beds, longDate, m2, mapsUrl, money, openHours, priceText, statusText, words } from '../../lib/util';
+import { areaBySlug, areaLabel, getHomes, getPlaces, photo, placeUrl, type Home } from '../../lib/data';
+import { baths, beds, longDate, m2, mapsUrl, openHours, outside, poolText, priceText, statusText, words } from '../../lib/util';
 import { homeMessage, intents, waLink } from '../../lib/whatsapp';
 import { homeListing } from '../../lib/schema';
 import { kinds, site } from '../../data/site';
@@ -17,18 +18,16 @@ export async function getStaticPaths() {
 const { h, others } = Astro.props as { h: Home; others: Home[] };
 const area = areaBySlug(h.area);
 const og = `/og/homes/${h.slug}.jpg`;
-const places = await getPlaces(h.area);
+/* A small compound borrows a few places from its nearest neighbour. */
+const own = await getPlaces(h.area);
+const places = own.length < 5 ? [...own, ...(await getPlaces(area.near[0]))] : own;
 const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
 const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1)];
 const similar = others.map((o) => ({ o, s: (o.area === h.area ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
-const facts = [
-  ['Type', h.type], ['Bedrooms', h.bedrooms || 'Studio'], ['Bathrooms', h.bathrooms], ['Built area', m2(h.size)], ['Land', h.land && m2(h.land)],
-  ['Price per m²', h.price && h.purpose === 'sale' && money(Math.round(h.price / h.size / 100) * 100)], ['Floor', h.floor], ['Parking', h.parking || ''], ['Finishing', h.finishing],
-  ['Furniture', h.furnished], ['Handover', h.delivery], ['Payment', h.payment], ['Reference', h.ref],
-].filter(([, v]) => v);
 const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file), width: Math.min(1800, photo(p.file).width), format: 'webp' })));
-const intro = `${beds(h.bedrooms)}, ${m2(h.size)}, ${priceText(h)}`;
-const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in ${area.name}: ${intro}. ${h.headline}`, 155);
+const spec = [beds(h.bedrooms), baths(h.bathrooms), m2(h.size), outside(h), poolText(h).toLowerCase()].filter(Boolean).join(', ');
+const intro = `${spec}. ${priceText(h)}`;
+const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in ${area.name}: ${intro}. ${h.headline || h.description}`, 155);
 ---
 <Base title={`${h.title}, ${area.name}`} description={desc} og={og} ogTitle={`${h.title}, ${area.name}`} ogDescription={intro} ogAlt={`${h.title}, ${h.photos[0].room.toLowerCase()}`}
   noindex={h.sample} schema={h.sample ? [] : [homeListing(h, area, [og, ...full.map((f) => f.src)])]} crumbs={[['Homes', '/homes/'], [area.name, `/${area.slug}/homes/`], [h.title, h.url]]} bodyClass="has-bar" askAbout={`I have a question about ${h.title} (${h.ref}). ${site.url}${h.url}`}>
@@ -48,27 +47,28 @@ const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in $
       <header>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/homes/">Homes</a><span aria-hidden="true">/</span><a href={`/${area.slug}/homes/`}>{area.name}</a></nav>
         <h1>{h.title}</h1>
-        <p class="where">{h.neighbourhood && `${h.neighbourhood}, `}<a href={`/${area.slug}/`}>{area.name}</a>, {area.region}</p>
-        <p class="deal">{priceText(h)}<br />{beds(h.bedrooms)}, {baths(h.bathrooms)}, {m2(h.size)}</p>
-        {(h.sample || h.status !== 'available') && <p class="note" style="margin-top:12px">{h.status !== 'available' ? statusText[h.status] : 'Sample home with illustrated pictures'}</p>}
+        <p class="where">{h.neighbourhood && `${h.neighbourhood}, `}<a href={`/${area.slug}/`}>{areaLabel(area.slug)}</a>, {area.region}</p>
+        <p class="deal"><strong>{priceText(h)}</strong></p>
+        <Facts home={h} />
+        {h.purpose === 'sale' && <p class="fee"><Icon name="check" />Buyer’s fee {site.buyerFee}%. No lawyer fees.</p>}
+        <p class="note tag">{[`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'}`, h.status !== 'available' && statusText[h.status], h.sample && 'sample home with illustrated pictures', `ref ${h.ref}`].filter(Boolean).join(', ')}</p>
       </header>
-      <section><h2>{h.headline || 'About this home'}</h2><p class="story">{h.description}</p>{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">Watch the video tour</a></p>}</section>
+      {h.features.length > 0 && <section><h2>What it has</h2><ul class="ticks">{h.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>}
+      {(h.headline || h.description || h.video) && <section><h2>About this home</h2>{h.headline && <p class="lead">{h.headline}</p>}<p class="story">{h.description}</p>{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">Watch the video tour</a></p>}</section>}
       {(h.good.length > 0 || h.know.length > 0) && (
         <section class="honest">
-          <div><h2>What we like</h2><ul class="plain-list">{h.good.map((g) => <li>{g}</li>)}</ul></div>
-          {h.know.length > 0 && <div><h2>Worth knowing</h2><ul class="plain-list">{h.know.map((g) => <li>{g}</li>)}</ul></div>}
+          <div><h2>What we like</h2><ul class="ticks one">{h.good.map((g) => <li><Icon name="check" />{g}</li>)}</ul></div>
+          {h.know.length > 0 && <div><h2>Worth knowing</h2><ul class="ticks one">{h.know.map((g) => <li><Icon name="info" />{g}</li>)}</ul></div>}
         </section>
       )}
-      <section><h2>The details</h2><dl class="facts-table">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        {h.features.length > 0 && <p class="also">Also: {h.features.map((f, i) => (i ? f.toLowerCase() : f)).join(', ')}.</p>}</section>
       {h.plan && <section><h2>Floor plan</h2><Image class="plan" src={photo(h.plan)} alt={`Floor plan of ${h.title}`} widths={[600, 1200]} sizes="(max-width:900px) 92vw, 760px" /></section>}
       <section class="around">
-        <h2>Life around this home</h2>
+        <h2>Nearby</h2>
         <p>{area.card} <a href={`/${area.slug}/`}>Read the full {area.name} guide</a></p>
         <ul>{around.map((p) => { const o = openHours(p.hours); return <li data-open={o?.[0]} data-close={o?.[1]}><a href={placeUrl(p)}>{p.name}</a><span>{kinds[p.kind].one}, {p.spot}</span><span class="now" hidden></span></li>; })}</ul>
         <p><a href={mapsUrl(`${area.name} ${area.region} Egypt`)} target="_blank" rel="noopener">See {area.name} on the map</a></p>
       </section>
-      {h.purpose === 'sale' && h.price && <section><h2>What buying it would cost</h2><Calculator price={h.price} id="home" /></section>}
+      {h.purpose === 'sale' && h.price && <section><h2>Buying costs</h2><Calculator price={h.price} id="home" /></section>}
       <p class="note">Details last updated on {longDate(h.updated)}. {h.sample && 'This is a sample listing, not a real home.'}</p>
     </div>
 
@@ -76,7 +76,7 @@ const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in $
       <h2>Ask about this home</h2>
       <div class="words" role="group" aria-label="What would you like?">{intents.map((n, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-line={n.line}>{n.label}</button>)}</div>
       <div class="bubble" aria-label="Your WhatsApp message">
-        <div class="bubble-card"><img src={og} width="600" height="315" alt="" loading="lazy" /><p>{h.title}, {area.name}<br /><span>{intro}<br />prosperoproperties.org</span></p></div>
+        <div class="bubble-card"><img src={og} width="600" height="315" alt="" loading="lazy" /><p>{h.title}, {area.name}<br /><span>{spec}<br />prosperoproperties.org</span></p></div>
         <p class="bubble-text" data-message>{homeMessage(h)}</p>
       </div>
       <a class="btn" data-wa href={waLink(homeMessage(h))} target="_blank" rel="noopener">Send on WhatsApp</a>
@@ -87,9 +87,9 @@ const desc = words(`${h.type} for ${h.purpose === 'rent' ? 'rent' : 'sale'} in $
     </aside>
   </article>
 
-  {similar.length > 0 && <section class="band big"><div class="wrap"><div class="head-row"><h2>You may also like</h2></div><div class="grid">{similar.map((o) => <HomeCard home={o} />)}</div></div></section>}
+  {similar.length > 0 && <section class="band big"><div class="wrap"><div class="head-row"><h2>Similar homes</h2></div><div class="grid">{similar.map((o) => <HomeCard home={o} />)}</div></div></section>}
 
-  <div class="bar"><div><strong>{priceText(h)}</strong><span>{beds(h.bedrooms)}, {m2(h.size)}</span></div><a class="btn" data-wa href={waLink(homeMessage(h))} target="_blank" rel="noopener">I’m interested</a></div>
+  <div class="bar"><div><strong>{priceText(h)}</strong><Facts home={h} bar /></div><a class="btn" data-wa href={waLink(homeMessage(h))} target="_blank" rel="noopener">I’m interested</a></div>
 
   <dialog class="viewer" data-viewer aria-label={`Photos of ${h.title}`}>
     <div class="viewer-top"><span data-viewer-label></span><button type="button" data-viewer-close aria-label="Close photos"><Icon name="close" size={26} /></button></div>

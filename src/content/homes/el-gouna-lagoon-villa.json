@@ -12,14 +12,16 @@
   "bathrooms": 5,
   "size": 340,
   "land": 650,
+  "garden": 380,
   "floor": "Ground + 1",
   "parking": 2,
+  "view": "Lagoon",
   "finishing": "Fully finished",
   "furnished": "Furnished",
   "delivery": "Ready to move",
   "payment": "Cash",
   "featured": true,
-  "headline": "Step off the terrace and into the lagoon.",
+  "headline": "",
   "description": "Vaulted ceilings keep the rooms cool and the shaded pergola runs the length of the living room. The jetty is yours, so the paddleboard can stay in the water.",
   "good": [
     "Direct lagoon access with a private jetty",
@@ -34,8 +36,7 @@
     "Lagoon front",
     "Private jetty",
     "Pergola",
-    "Garden",
-    "Furnished"
+    "Central air conditioning"
   ],
   "photos": [
     {

@@ -1,15 +1,16 @@
 {
-  "name": "OLA’s by Brunch & Cake",
-  "area": "villette",
-  "kind": "restaurant",
-  "type": "Brunch",
+  "name": "Canelé",
+  "area": "eastown",
+  "kind": "cafe",
+  "type": "French patisserie",
   "spot": "EDNC, Road 90",
-  "what": "The Barcelona brunch brand, in New Cairo.",
-  "bestFor": "Brunch",
+  "what": "Pastries and coffee.",
+  "featured": true,
+  "bestFor": "Pastry",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 6
+  "order": 1
 }

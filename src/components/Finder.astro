@@ -1,0 +1,22 @@
+---
+/** The search on the home page. It counts the matching homes while people choose, and opens /homes/ with the same choices. */
+import Icon from './Icon.astro';
+import { areaLabel, type Home } from '../lib/data';
+import { priceSteps } from '../lib/util';
+interface Props { homes: Home[]; places: { slug: string }[] }
+const { homes, places } = Astro.props;
+const open = homes.filter((h) => h.status === 'available');
+const data = open.map((h) => [h.area, h.purpose, h.bedrooms, h.price ?? 0]);
+---
+<form class="finder" action="/homes/" method="get" data-finder data-homes={JSON.stringify(data)}>
+  <fieldset class="seg two"><legend>I want to</legend><div>
+    <label><input type="radio" name="purpose" value="sale" checked /><span>Buy</span></label>
+    <label><input type="radio" name="purpose" value="rent" /><span>Rent</span></label>
+  </div></fieldset>
+  <label class="box" for="f-area">Place<select id="f-area" name="area"><option value="">All places</option>{places.map((a) => <option value={a.slug}>{areaLabel(a.slug)}</option>)}</select></label>
+  <fieldset class="seg"><legend>Bedrooms</legend><div>
+    {['', '1', '2', '3', '4'].map((v) => <label><input type="radio" name="beds" value={v} checked={!v} /><span>{v ? <>{v}+<span class="vh"> bedrooms</span></> : 'Any'}</span></label>)}
+  </div></fieldset>
+  <label class="box" for="f-max">Price up to<select id="f-max" name="max" data-prices={JSON.stringify(priceSteps)}><option value="">Any price</option>{priceSteps.sale.map(([n, t]) => <option value={n}>{t}</option>)}</select></label>
+  <button class="btn"><span data-found>Show homes</span><Icon name="arrow" /></button>
+</form>

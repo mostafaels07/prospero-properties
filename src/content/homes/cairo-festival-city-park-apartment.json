@@ -11,14 +11,17 @@
   "bedrooms": 3,
   "bathrooms": 3,
   "size": 182,
+  "terrace": 14,
+  "pool": "shared",
   "floor": "3rd",
   "parking": 1,
+  "view": "The Village",
   "finishing": "Fully finished",
   "furnished": "Furnished",
   "delivery": "Ready to move",
   "payment": "Cash or 24 months",
   "featured": false,
-  "headline": "Dinner, cinema and the supermarket are a walk away.",
+  "headline": "",
   "description": "A corner apartment with glass on two sides, a walnut kitchen and a wide living room. Everything at Cairo Festival City Mall is close enough to leave the car at home.",
   "good": [
     "Walk to the mall and The Village",
@@ -31,7 +34,6 @@
   ],
   "features": [
     "Fitted kitchen",
-    "Balcony",
     "Lift",
     "Underground parking",
     "Security"

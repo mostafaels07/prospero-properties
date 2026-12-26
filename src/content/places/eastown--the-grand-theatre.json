@@ -1,14 +1,15 @@
 {
-  "name": "Dr. M Pharmacy",
-  "area": "villette",
-  "kind": "shop",
-  "type": "Pharmacy",
+  "name": "The Grand Theatre",
+  "area": "eastown",
+  "kind": "activity",
+  "type": "Dinner and live shows",
   "spot": "EDNC, Road 90",
-  "what": "Pharmacy for daily needs.",
+  "what": "Live performance and dining in one room.",
+  "bestFor": "A night out",
   "source": {
     "name": "Invest-Gate",
     "url": "https://invest-gate.me/news/https-invest-gate-me-news-sodic-celebrates-one-year-of-ednc-its-flagship-commercial-destination/"
   },
   "checked": "2026-12-25",
-  "order": 4
+  "order": 3
 }

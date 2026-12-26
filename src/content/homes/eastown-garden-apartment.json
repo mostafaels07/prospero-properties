@@ -1,0 +1,56 @@
+{
+  "sample": true,
+  "status": "available",
+  "ref": "PP-107",
+  "title": "Garden apartment near AUC",
+  "area": "eastown",
+  "neighbourhood": "Eastown Residence",
+  "type": "Apartment",
+  "purpose": "sale",
+  "price": 20500000,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "size": 200,
+  "garden": 90,
+  "pool": "shared",
+  "floor": "Ground",
+  "parking": 1,
+  "view": "Park",
+  "finishing": "Fully finished",
+  "furnished": "Unfurnished",
+  "delivery": "Ready to move",
+  "payment": "Cash",
+  "featured": false,
+  "headline": "",
+  "description": "The living room opens straight onto a private garden, with the park beyond the hedge. The restaurants at EDNC and the university are in the same district.",
+  "good": [
+    "A garden without the upkeep of a villa",
+    "EDNC’s restaurants close by",
+    "Beside the university"
+  ],
+  "know": [
+    "One parking space",
+    "The ground floor faces a shared path"
+  ],
+  "features": [
+    "Fitted kitchen",
+    "Air conditioning",
+    "Storage",
+    "Security"
+  ],
+  "photos": [
+    {
+      "file": "samples/sodic-2.jpg",
+      "room": "The green walk"
+    },
+    {
+      "file": "samples/room-2.jpg",
+      "room": "Living room"
+    },
+    {
+      "file": "samples/bed-2.jpg",
+      "room": "Bedroom"
+    }
+  ],
+  "updated": "2026-12-26"
+}

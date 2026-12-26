@@ -1,16 +1,16 @@
 {
-  "name": "Canelé",
-  "area": "villette",
-  "kind": "cafe",
-  "type": "French patisserie",
+  "name": "Bascota",
+  "area": "eastown",
+  "kind": "restaurant",
+  "type": "Restaurant",
   "spot": "EDNC, Road 90",
-  "what": "Pastries and coffee.",
+  "what": "Part of the opening line-up when EDNC launched in September 2024.",
   "featured": true,
-  "bestFor": "Pastry",
+  "bestFor": "Dinner outside",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 1
+  "order": 3
 }

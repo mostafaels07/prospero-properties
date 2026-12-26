@@ -18,7 +18,7 @@ const full = title.includes('Prospero') || title.length > 52 ? title : `${title}
 const trail: [string, string][] | undefined = crumbs && [['Home', '/'], ...crumbs];
 const graph = { '@context': 'https://schema.org', '@graph': [organization, website, ...(trail ? [crumbList(trail)] : []), ...schema] };
 const here = Astro.url.pathname;
-const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['What’s new', '/whats-new/'], ['Prices', '/prices/'], ['Journal', '/journal/'], ['Sell', '/sell/']];
+const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['What’s new', '/whats-new/'], ['Prices', '/prices/'], ['Journal', '/journal/']];
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -58,11 +58,12 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
             {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
           </nav>
           <a class="ask-top" href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a>
+          <a class="list-top" href="/sell/" aria-current={here === '/sell/' ? 'page' : undefined}>List your home</a>
           <details class="menu">
             <summary><span class="open">Menu</span><span class="shut">Close</span></summary>
             <div>
-              <nav aria-label="Menu">{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a></nav>
-              <div class="sub">{areas.map((a) => <a href={`/${a.slug}/`}>{a.name}</a>)}</div>
+              <nav aria-label="Menu">{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href="/sell/">List your home</a><a href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a></nav>
+              <div class="sub">{areas.map((a) => <a href={`/${a.slug}/`}>{a.label ?? a.name}</a>)}</div>
             </div>
           </details>
         </div>
@@ -92,13 +93,13 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
             <img src="/brand/prospero-logo-gold.svg" width="400" height="145" alt="Prospero Properties" loading="lazy" />
             <div>
               <p>Homes in New Cairo, El Gouna and the North Coast, and a local guide to each place.</p>
-              <a class="btn" href={hello(askAbout)} target="_blank" rel="noopener">Message us on WhatsApp</a>
+              <p class="row"><a class="btn" href={hello(askAbout)} target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn line" href="/sell/">List your home</a></p>
             </div>
           </div>
           <div class="foot-areas">
             {areas.map((a) => (
               <nav aria-label={`${a.name} guide`}>
-                <a class="head" href={`/${a.slug}/`}>{a.name}</a>
+                <a class="head" href={`/${a.slug}/`}>{a.label ?? a.name}</a>
                 {a.topics.map((t) => <a href={`/${a.slug}/${t.slug}/`}>{t.label}</a>)}
                 <a href={`/${a.slug}/homes/`}>Homes</a>
               </nav>

@@ -37,12 +37,14 @@ export async function getNews(area?: string): Promise<News[]> {
 export async function getJournal() {
   return (await getCollection('journal')).sort((a, b) => a.data.order - b.data.order);
 }
-export const topicPlaces = (t: Topic, places: Place[]) => places.filter((p) => t.kinds?.includes(p.kind));
+export const topicPlaces = (t: Topic, places: Place[]) => places.filter((p) => t.kinds?.includes(p.kind)).sort((a, b) => t.kinds!.indexOf(a.kind) - t.kinds!.indexOf(b.kind));
 /** The guide page a place is listed on, with its anchor. */
 export function placeUrl(p: Place): string {
   const t = areaBySlug(p.area).topics.find((x) => x.kinds?.includes(p.kind));
   return t ? `/${p.area}/${t.slug}/#${p.id}` : `/${p.area}/#${p.id}`;
 }
 export const areaName = (slug: string) => areaBySlug(slug).name;
+/** The name for menus, cards and choices: "The Westin, Katameya Dunes" where a place has two names. */
+export const areaLabel = (slug: string) => areaBySlug(slug).label ?? areaBySlug(slug).name;
 export { areas, areaBySlug };
 export type { Area, Topic };

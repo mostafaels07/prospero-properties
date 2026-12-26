@@ -1,11 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import { hello } from '../lib/whatsapp';
+import Icon from '../components/Icon.astro';
+import { areas, areaLabel } from '../lib/data';
+import { site } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+const types = ['Villa', 'Twin house', 'Townhouse', 'Apartment', 'Penthouse', 'Duplex', 'Chalet', 'Studio'];
+const send: [string, string, string][] = [
+  ['camera', 'Daylight photos', 'Curtains open, phone held sideways. Fifteen or more is best.'],
+  ['area', 'The floor plan', 'A photo of the developer’s plan is enough.'],
+  ['card', 'Maintenance paid', 'The latest statement, and anything due for repair.'],
+];
 ---
-<Base title="Sell or rent out your home in New Cairo, El Gouna or the North Coast" description="List your home with Prospero Properties. Send photos on WhatsApp and see how your home would be shown, with an honest price range." crumbs={[['Sell', '/sell/']]}>
-  <header slot="head"><h1>Sell or rent out your home</h1><p class="answer">Your home gets its own page, a link that shows its picture in every WhatsApp chat, and a place inside the local guide buyers are already reading.</p>
-    <p><a class="btn" href={hello('I’d like to sell or rent out my home. Here are some photos:')} target="_blank" rel="noopener">Send us your home on WhatsApp</a></p></header>
-  <section class="band"><div class="wrap"><h2>What to send</h2>
-    <div class="why"><div><h3>Photos in daylight</h3><p>Open the curtains, turn on the lamps and hold the phone sideways. Aim for at least fifteen, starting with the living room.</p></div><div><h3>The floor plan</h3><p>Buyers ask for it early. A photo of the developer’s plan is enough.</p></div><div><h3>The numbers</h3><p>Built area, land area, bedrooms, bathrooms, floor and parking.</p></div><div><h3>What a buyer should know</h3><p>Maintenance paid to date, anything due for repair and what stays in the home. Saying it first builds trust.</p></div></div></div></section>
-  <section class="band"><div class="wrap split"><div><h2>Set the price with open eyes</h2></div><div class="prose"><p>Look at what similar homes are asking on our <a href="/prices/">price tracker</a>. Remember that by law the seller pays a 2.5% disposal tax, so work out what you will keep before you agree a price. Our <a href="/journal/buying-a-home-in-egypt/">guide to buying and selling costs</a> explains it.</p></div></div></section>
+<Base title="List your home for sale or rent in New Cairo, El Gouna or the North Coast" description="List your home with Prospero Properties. Fill in a short form, send your photos on WhatsApp, and your home gets its own page and picture link." crumbs={[['List your home', '/sell/']]}>
+  <header slot="head"><h1>List your home</h1><p class="answer">Fill this in, press send, and add your photos in WhatsApp.</p></header>
+  <section class="band"><div class="wrap">
+    <form class="lister" data-lister data-number={site.whatsapp}>
+      <fieldset class="seg two full"><legend>I want to</legend><div>
+        <label><input type="radio" name="goal" value="sell" checked /><span>Sell</span></label>
+        <label><input type="radio" name="goal" value="rent out" /><span>Rent out</span></label>
+      </div></fieldset>
+      <label class="box full" for="l-area"><Icon name="pin" />Place<select id="l-area" name="area">{areas.map((a) => <option>{areaLabel(a.slug)}</option>)}<option value="">Somewhere else</option></select></label>
+      <label class="box" for="l-type"><Icon name="home" />Type<select id="l-type" name="type">{types.map((t) => <option>{t}</option>)}</select></label>
+      <label class="box" for="l-pool"><Icon name="pool" />Pool<select id="l-pool" name="pool"><option>No pool</option><option>Private pool</option><option>Shared pool</option></select></label>
+      <label class="box" for="l-size"><Icon name="area" />Built area<input id="l-size" name="size" inputmode="numeric" autocomplete="off" placeholder="m²" /></label>
+      <label class="box" for="l-land"><Icon name="garden" />Land or garden<input id="l-land" name="land" inputmode="numeric" autocomplete="off" placeholder="m²" /></label>
+      <label class="box" for="l-beds"><Icon name="bed" />Bedrooms<select id="l-beds" name="beds">{['Studio', '1', '2', '3', '4', '5', '6', '7 or more'].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
+      <label class="box" for="l-baths"><Icon name="bath" />Bathrooms<select id="l-baths" name="baths">{['1', '2', '3', '4', '5', '6', '7 or more'].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
+      <label class="box full" for="l-price"><Icon name="tag" />Your price, EGP<input id="l-price" name="price" inputmode="numeric" autocomplete="off" placeholder="Leave empty to ask us" /></label>
+      <a class="btn full" data-lister-link href={waLink('Hello Prospero, I’d like to list my home.')} target="_blank" rel="noopener"><Icon name="chat" />Send on WhatsApp</a>
+    </form>
+    <details class="see-message"><summary>See the message before you send it</summary><p class="bubble-text" data-lister-text></p></details>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>What to send with it</h2>
+    <ul class="how">{send.map(([icon, head, text]) => <li><Icon name={icon} size={34} stroke={1.15} /><h3>{head}</h3><p>{text}</p></li>)}</ul></div></section>
+  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>What is your home worth?</h2><p>See what similar homes are asking. By law the seller pays a 2.5% disposal tax, so count it in before you set your price.</p></div><a class="btn line" href="/prices/">See asking prices</a></div></div></section>
 </Base>

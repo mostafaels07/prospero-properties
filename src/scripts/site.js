@@ -35,67 +35,39 @@ function live(root = document) {
   }
 }
 
-/* ---------- The house through the day ---------- */
+/* ---------- The house: one whole day, forward from now and back to now, once a visit ---------- */
 function house(root) {
   const box = $('[data-house]', root);
   if (!box || box.dataset.on) return;
   box.dataset.on = '1';
-  const img = $('[data-house-img]', box), canvas = $('canvas', box), scene = $('.scene', box), slider = $('[data-sun]', box), out = $('[data-clock]', box), where = $('[data-clock-where]', box);
-  const ctx = canvas.getContext('2d'), lo = +slider.min, hi = +slider.max;
-  let frames = [], kind = '', at = light.cairo().minutes, run = 0, mine = false, loading;
+  const img = $('[data-house-img]', box), canvas = $('canvas', box), scene = $('.scene', box), ctx = canvas.getContext('2d');
   light.paint(img);
-
-  const label = () => {
-    out.textContent = clock(at); where.textContent = mine ? 'in the picture' : 'in Cairo';
-    slider.value = Math.min(hi, Math.max(lo, at)); slider.setAttribute('aria-valuetext', clock(at));
-  };
-  const cover = (im) => {
-    const { width: w, height: h } = canvas, k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
-    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    ctx.drawImage(im, (w - iw) * px, (h - ih) * py, iw, ih);
-  };
-  const draw = () => {
-    if (!frames.length) return;
-    const f = light.frame(at), i = Math.floor(f), mix = f - i;
-    ctx.globalAlpha = 1; cover(frames[i]);
-    if (mix > 0.01) { ctx.globalAlpha = mix; cover(frames[Math.min(i + 1, frames.length - 1)]); }
-  };
-  const size = () => {
-    const r = scene.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k); draw();
-  };
-  const load = () => {
-    if (loading && kind === light.kind()) return loading;
-    kind = light.kind();
-    const one = async (_, i) => { const im = new Image(); im.src = light.url(kind, i); await im.decode(); return im; };
-    loading = Promise.all(Array.from({ length: light.count }, one))
-      .then((all) => { frames = all; size(); scene.classList.add('ready'); })
-      .catch(() => { loading = null; });
-    return loading;
-  };
-  /** One whole day, forward from now and back to now. It plays once a visit, and stops at a touch. */
-  const play = () => {
-    const from = Math.min(hi, Math.max(lo, at)), span = hi - lo, t0 = performance.now(), real = at, ms = 9000;
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
-      at = k === 1 ? real : lo + ((from - lo + e * span) % span);
-      label(); draw();
-      if (k < 1) run = requestAnimationFrame(step);
+  const play = async () => {
+    if (calm || navigator.connection?.saveData || document.hidden || scrollY > 80) return;
+    try { if (sessionStorage.getItem('day')) return; sessionStorage.setItem('day', '1'); } catch { /* storage is off */ }
+    const kind = light.kind(), first = light.first, count = light.last - first + 1;
+    let frames;
+    try { frames = await Promise.all(Array.from({ length: count }, async (_, i) => { const im = new Image(); im.src = light.url(kind, first + i); await im.decode(); return im; })); } catch { return; }
+    const r = scene.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    const w = canvas.width = Math.round(r.width * k), h = canvas.height = Math.round(r.height * k);
+    const cover = (im) => { const z = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * z, ih = im.naturalHeight * z; ctx.drawImage(im, (w - iw) * px, (h - ih) * py, iw, ih); };
+    const draw = (f) => {
+      const i = Math.min(count - 1, Math.floor(f)), mix = f - i;
+      ctx.globalAlpha = 1; cover(frames[i]);
+      if (mix > 0.01) { ctx.globalAlpha = mix; cover(frames[Math.min(i + 1, count - 1)]); }
     };
-    run = requestAnimationFrame(step);
+    const from = Math.round(light.frame(light.cairo().minutes)) - first, t0 = performance.now(), ms = 9000;
+    /* After the last light of the day the picture melts into the first light of the next one. */
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2, at = (from + e * count) % count;
+      if (at > count - 1) { ctx.globalAlpha = 1; cover(frames[count - 1]); ctx.globalAlpha = at - (count - 1); cover(frames[0]); } else draw(at);
+      if (!box.isConnected) return;
+      if (p < 1 && kind === light.kind()) requestAnimationFrame(step); else scene.classList.remove('ready');
+    };
+    draw(from); scene.classList.add('ready');
+    setTimeout(() => requestAnimationFrame(step), 700);
   };
-  slider.addEventListener('pointerdown', load, { once: true });
-  slider.addEventListener('input', () => { cancelAnimationFrame(run); mine = true; at = +slider.value; label(); draw(); load().then(draw); });
-  addEventListener('resize', () => { if (!box.isConnected || !frames.length) return; if (kind !== light.kind()) load(); else size(); });
-  setInterval(() => { if (!mine && box.isConnected) { at = light.cairo().minutes; label(); draw(); } }, 60000);
-  label();
-  const idle = async () => {
-    if (navigator.connection?.saveData) return;
-    await load();
-    let seen; try { seen = sessionStorage.getItem('day'); sessionStorage.setItem('day', '1'); } catch { /* storage is off */ }
-    if (!seen && !calm && !mine && scrollY < 80 && !document.hidden) setTimeout(play, 700);
-  };
-  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  if (document.readyState === 'complete') play(); else addEventListener('load', play, { once: true });
 }
 
 /* ---------- The bar at the top comes back when you scroll up ---------- */
@@ -111,12 +83,36 @@ function bar() {
   }, { passive: true });
 }
 
+/* ---------- The search. Buying and renting have different price limits ---------- */
+function limits(select, purpose) {
+  const steps = JSON.parse(select.dataset.prices)[purpose === 'rent' ? 'rent' : 'sale'], was = select.value;
+  select.replaceChildren(new Option('Any price', ''), ...steps.map(([n, t]) => new Option(t, n)));
+  select.value = steps.some(([n]) => String(n) === was) ? was : '';
+}
+function finder(root) {
+  const form = $('[data-finder]', root);
+  if (!form) return;
+  const homes = JSON.parse(form.dataset.homes), max = form.elements.max, found = $('[data-found]', form);
+  const run = (e) => {
+    if (!e || e.target.name === 'purpose') limits(max, form.elements.purpose.value);
+    const v = Object.fromEntries(new FormData(form));
+    const n = homes.filter(([area, purpose, beds, price]) => purpose === v.purpose && (!v.area || area === v.area) && beds >= +v.beds && (!v.max || (price && price <= +v.max))).length;
+    found.textContent = n ? `Show ${n} ${n === 1 ? 'home' : 'homes'}` : 'No match yet, see all';
+    form.dataset.none = n ? '' : '1';
+  };
+  form.addEventListener('change', run);
+  /* With no match, the button opens the whole list for buying or renting. In the preview another listener takes over. */
+  form.addEventListener('submit', () => { if (!form.dataset.none) return; form.elements.area.value = ''; max.value = ''; $('[name=beds][value=""]', form).checked = true; });
+  run();
+}
+
 /* ---------- Home list filters ---------- */
 function filters(root) {
   const form = $('[data-filters]', root);
   if (!form) return;
   const grid = $('[data-grid]', root), cards = $$('.home', grid);
   const initial = new URLSearchParams(window.prosperoQuery ?? location.search);
+  limits(form.elements.max, initial.get('purpose'));
   for (const el of form.elements) if (el.name && initial.has(el.name)) el.value = initial.get(el.name);
   const apply = (write) => {
     const v = Object.fromEntries(new FormData(form));
@@ -128,13 +124,15 @@ function filters(root) {
     }
     const by = { new: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated), low: (a, b) => (+a.dataset.price || Infinity) - (+b.dataset.price || Infinity), high: (a, b) => b.dataset.price - a.dataset.price, big: (a, b) => b.dataset.size - a.dataset.size }[v.sort];
     grid.append(...(by ? [...cards].sort(by) : cards));
+    const tile = $('.owner-tile', grid);
+    if (tile) { const seen = $$('.home:not([hidden])', grid); if (seen.length > 1) seen[1].after(tile); else grid.append(tile); }
     $('[data-count]', root).textContent = `${shown} ${shown === 1 ? 'home' : 'homes'}`;
     $('[data-empty]', root).hidden = shown > 0;
     if (write && !window.prosperoPreview) { const q = new URLSearchParams(Object.entries(v).filter(([, x]) => x)).toString(); history.replaceState(null, '', q ? `?${q}` : location.pathname); }
   };
-  form.addEventListener('change', () => apply(true));
+  form.addEventListener('change', (e) => { if (e.target.name === 'purpose') limits(form.elements.max, e.target.value); apply(true); });
   form.addEventListener('submit', (e) => e.preventDefault());
-  $('[data-reset]', root).addEventListener('click', () => { form.reset(); for (const s of $$('select', form)) s.value = ''; apply(true); });
+  $('[data-reset]', root).addEventListener('click', () => { for (const s of $$('select', form)) s.value = ''; limits(form.elements.max); apply(true); });
   apply(false);
 }
 
@@ -144,14 +142,11 @@ function calculators(root) {
     const f = form.elements, egp = (n) => `EGP ${Math.round(n).toLocaleString('en-US')}`;
     const run = () => {
       const price = Number(f.price.value.replace(/[^\d]/g, '')) || 0;
-      const lines = [['Lawyer', price * f.lawyer.value / 100], ['Agent', price * f.agent.value / 100], ['Registration, by size', +f.fee.value]];
-      const total = lines.reduce((s, [, n]) => s + n, 0);
-      $('[data-out=lawyer]', form).textContent = `${(+f.lawyer.value).toFixed(2).replace(/\.?0+$/, '')}%`;
-      $('[data-out=agent]', form).textContent = `${(+f.agent.value).toFixed(2).replace(/\.?0+$/, '')}%`;
-      $('[data-total]', form).textContent = egp(total);
-      $('[data-lines]', form).replaceChildren(...[...lines, ['Seller’s disposal tax, 2.5%', price * 0.025, true]].map(([label, n, other]) => {
+      const rate = +form.dataset.fee, own = price * rate / 100, fee = +f.fee.value;
+      $('[data-total]', form).textContent = egp(own + fee);
+      $('[data-lines]', form).replaceChildren(...[[`Buyer’s fee, ${rate}%`, egp(own)], ['Lawyer fees', 'None'], ['Registration, by size', egp(fee)], ['Paid by the seller: disposal tax, 2.5%', egp(price * 0.025), true]].map(([label, n, other]) => {
         const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong');
-        a.textContent = label; b.textContent = egp(n);
+        a.textContent = label; b.textContent = n;
         if (other) li.className = 'other';
         li.append(a, b); return li;
       }));
@@ -174,6 +169,25 @@ function brief(root) {
     $('[data-brief-text]', form).textContent = text;
     $('[data-brief-link]', form).href = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(text)}`;
   };
+  form.addEventListener('input', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  run();
+}
+
+/* ---------- List your home: writes the WhatsApp message ---------- */
+function lister(root) {
+  const form = $('[data-lister]', root);
+  if (!form) return;
+  const num = (v) => Number(String(v).replace(/[^\d]/g, '')), n = (v) => num(v).toLocaleString('en-US');
+  const run = () => {
+    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()])), one = v.type.toLowerCase();
+    const text = [`Hello Prospero, I’d like to ${v.goal} my ${one}${v.area ? ` in ${v.area}` : ''}.`, '',
+      num(v.size) && `Built area: ${n(v.size)} m²`, num(v.land) && `Land or garden: ${n(v.land)} m²`, `Bedrooms: ${v.beds}`, `Bathrooms: ${v.baths}`, v.pool !== 'No pool' && v.pool,
+      num(v.price) ? `Price: EGP ${n(v.price)}${v.goal === 'sell' ? '' : ' a month'}` : 'Price: please advise me', '', 'I’ll send the photos here.'].filter((x) => x || x === '').join('\n');
+    $('[data-lister-text]', root).textContent = text;
+    $('[data-lister-link]', form).href = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(text)}`;
+  };
+  for (const k of ['size', 'land', 'price']) form.elements[k].addEventListener('blur', (e) => { if (num(e.target.value)) e.target.value = n(e.target.value); });
   form.addEventListener('input', run);
   form.addEventListener('submit', (e) => e.preventDefault());
   run();
@@ -247,7 +261,7 @@ document.addEventListener('click', async (e) => {
 });
 
 export function init(root = document) {
-  house(root); live(root); filters(root); calculators(root); brief(root); badges(root); gallery(root);
+  house(root); live(root); finder(root); filters(root); calculators(root); brief(root); lister(root); badges(root); gallery(root);
   const tab = $('.tabs [aria-current]', root);
   if (tab) { const w = tab.closest('.wrap'); w.scrollLeft = tab.offsetLeft - w.clientWidth / 2 + tab.clientWidth / 2; }
 }

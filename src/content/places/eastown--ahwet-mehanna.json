@@ -1,14 +1,15 @@
 {
-  "name": "Seoudi Market",
-  "area": "villette",
-  "kind": "shop",
-  "type": "Supermarket",
+  "name": "Ahwet Mehanna",
+  "area": "eastown",
+  "kind": "restaurant",
+  "type": "Oriental cafe-restaurant",
   "spot": "EDNC, Road 90",
-  "what": "Groceries five minutes from Villette.",
+  "what": "A modern take on the Egyptian ahwa.",
+  "bestFor": "Tea and backgammon",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 3
+  "order": 5
 }

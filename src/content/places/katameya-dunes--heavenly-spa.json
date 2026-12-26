@@ -1,0 +1,16 @@
+{
+  "name": "Heavenly Spa by Westin",
+  "area": "katameya-dunes",
+  "kind": "activity",
+  "type": "Spa",
+  "spot": "The Westin Cairo, Katameya Dunes",
+  "what": "Ten treatment rooms and two suites for couples.",
+  "featured": true,
+  "bestFor": "Unwinding",
+  "source": {
+    "name": "Marriott",
+    "url": "https://www.marriott.com/en-us/hotels/caiwi-the-westin-cairo-golf-resort-and-spa-katameya-dunes/overview/"
+  },
+  "checked": "2026-12-26",
+  "order": 3
+}

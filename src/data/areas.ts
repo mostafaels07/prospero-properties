@@ -9,11 +9,15 @@ export type Topic = {
 };
 export type Area = {
   slug: string; name: string; ar: string; region: string; lat: number; lng: number; developer: string;
+  /** A longer name for menus and cards, when people know the place by something else too. */
+  label?: string;
+  /** The position is close enough for sunset times but has no published source, so search engines are not told it. */
+  roughly?: boolean;
   title: string; description: string; h1: string; answer: string; alt: string; card: string;
   facts: { label: string; value: string; src: Src }[];
   why: { head: string; text: string }[];
   suits: string[]; think: string[];
-  prices?: { note: string; checked: string; src: Src; rows: PriceRow[]; extra?: { text: string; src: Src }[] };
+  prices?: { note: string; checked: string; src: Src; rows: PriceRow[]; extra?: { text: string; src: Src }[]; more?: Src[] };
   topics: Topic[]; faqs: [string, string][]; near: string[]; hubKinds?: string[];
 };
 
@@ -29,7 +33,14 @@ const vres: Src = { name: 'SODIC', url: 'https://www.sodic.com/our-developments/
 const r1: Src = { name: 'R1 Properties', url: 'https://r1-properties.com/villette-new-cairo/' };
 const ure: Src = { name: 'URE', url: 'https://ureeg.com/en/compound/villette' };
 const et: Src = { name: 'Egypt Today', url: 'https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard' };
-const se: Src = { name: 'SODIC', url: 'https://www.sodic.com/our-developments/sodic-east' };
+const ena: Src = { name: 'Nawy', url: 'https://nawy.com/compound/925-eastown' };
+const enr: Src = { name: 'Nawy', url: 'https://nawy.com/compound/22-eastown-residence' };
+const eba: Src = { name: 'Bayut Egypt', url: 'https://www.bayut.eg/en/property/details-504243954.html' };
+const kdn: Src = { name: 'Nawy', url: 'https://nawy.com/compound/50-katameya-dunes' };
+const kdc: Src = { name: 'Katameya Dunes', url: 'https://katameyadunes.com/our-club/' };
+const kdh: Src = { name: 'Hospitality Net', url: 'https://www.hospitalitynet.org/news/4078941/westin-hotels-resorts-debuts-in-cairo' };
+const kdm: Src = { name: 'Marriott', url: 'https://www.marriott.com/en-us/hotels/caiwi-the-westin-cairo-golf-resort-and-spa-katameya-dunes/overview/' };
+const kdr: Src = { name: 'Realestate.eg', url: 'https://realestate.eg/en/807-katameya-dunes-compound-in-new-cairo' };
 const eg: Src = { name: 'This is Egypt', url: 'https://thisis-egypt.com/guides/el-gouna-guide' };
 const gr: Src = { name: 'Gouna Realty', url: 'https://gounarealty.com/guides/things-to-do-el-gouna' };
 const gv: Src = { name: 'Gouna Realty', url: 'https://gouna-realty.vercel.app/guides/el-gouna-vs-hurghada' };
@@ -58,7 +69,7 @@ export const areas: Area[] = [
       { head: 'It is finished and lived in', text: 'Handovers began in the early 2010s, so the trees are tall and the neighbours have moved in. Most homes on the market are resales, which means you can see exactly what you are buying.' },
     ],
     suits: ['Families who want school, sport and dinner inside one compound', 'AUC staff, parents and students', 'Buyers who prefer a mature community to a building site'],
-    think: ['It is a resale market, so condition and finishing vary from home to home', 'There is no golf course', 'Service charges are not published, so ask the seller for the latest statement'],
+    think: ['It is a resale market, so condition and finishing vary from home to home', 'There is no golf course inside, but Katameya Dunes is across the road', 'Service charges are not published, so ask the seller for the latest statement'],
     prices: {
       note: 'Resale asking prices, not final sale prices.', checked: 'November 2026', src: tpp,
       rows: [
@@ -93,7 +104,7 @@ export const areas: Area[] = [
       ['How much does a home in Mivida cost?', 'Asking prices in November 2026 ran from about EGP 12 million for an apartment to EGP 120 million for a large villa.'],
       ['Is Mivida good for families?', 'Yes. It has two international schools, a sports club, three clubhouses, a lake with open lawns and places to eat, all inside the gates.'],
     ],
-    near: ['cairo-festival-city', 'villette'],
+    near: ['eastown', 'katameya-dunes', 'cairo-festival-city'],
   },
   {
     slug: 'cairo-festival-city', name: 'Cairo Festival City', ar: 'كايرو فستيفال سيتي', region: 'New Cairo', lat: 30.0270, lng: 31.4118, developer: 'Al-Futtaim',
@@ -179,7 +190,7 @@ export const areas: Area[] = [
   },
   {
     slug: 'villette', name: 'Villette', ar: 'فيليت', region: 'New Cairo', lat: 30.0202, lng: 31.5451, developer: 'SODIC',
-    title: 'Villette New Cairo and EDNC: homes, restaurants, Club S and prices',
+    title: 'Villette New Cairo guide: Sky Condos, V Residences and prices',
     description: 'A guide to Villette by SODIC in New Cairo: Sky Condos and V Residences, Club S, and the restaurants and shops at nearby EDNC, including Nobu.',
     h1: 'Villette, New Cairo',
     answer: 'Villette is SODIC’s 301-acre community in New Cairo’s Golden Square, with villas, townhouses and two apartment districts, Sky Condos and V Residences. Residents have Club S inside the compound and EDNC, SODIC’s open-air dining and shopping district with Cairo’s first Nobu, about five minutes away.',
@@ -203,49 +214,101 @@ export const areas: Area[] = [
       extra: [{ text: 'SODIC lists V Residences from EGP 23,094,000.', src: vres }, { text: 'Smaller apartments were listed to rent from about EGP 35,000 a month.', src: ure }],
     },
     topics: [
-      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants near Villette', title: 'Best restaurants at EDNC near Villette, New Cairo', description: 'Where to eat near Villette: Nobu, Izmir, Bascota, Gigi Burger Bar and more at EDNC on Road 90.', intro: 'Almost everything worth eating near Villette is at EDNC, on Road 90 beside AUC. Nobu is the headline. Izmir, Gigi and OLA’s are the everyday choices.', faqs: [['Is Nobu open in Cairo?', 'Yes. Nobu New Cairo opened at EDNC on 24 June 2026.'], ['What is EDNC?', 'Eastown District New Cairo, SODIC’s open-air shopping and dining district. It opened in September 2024.']] },
-      { hold: true, slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes near Villette', title: 'Best cafes at EDNC near Villette, New Cairo', description: 'Coffee and pastry near Villette: Canelé, Coffee Fellows, Mulliri and Muchido at EDNC.', intro: 'Canelé for pastry, Coffee Fellows for laptop hours and Muchido for mochi donuts. All three are at EDNC.' },
-      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity', 'shop'], h1: 'Things to do around Villette', title: 'Things to do near Villette: Club S, padel, theatre, shops', description: 'Club S, padel and tennis, dinner theatre, spa and shops around Villette and EDNC in New Cairo.', intro: 'Train at Club S, book a padel court at SODIC Sports Club East, then see a show over dinner at The Grand Theatre.' },
       { hold: true, slug: 'prices', label: 'Prices', h1: 'Villette home prices', title: 'Villette New Cairo prices 2026: Sky Condos, V Residences and villas', description: 'What homes cost in Villette by SODIC: resale apartments, V Residences, penthouses, twin houses and villas.', intro: 'Resale apartments were listed from about EGP 10 million in 2026, while SODIC’s own V Residences start from about EGP 23 million.' },
     ],
     faqs: [
-      ['Is Villette the same as SODIC East?', 'No. Both are by SODIC, but Villette is in New Cairo and SODIC East is a separate 655-acre community in New Heliopolis, about 20 minutes away.'],
+      ['Where do people eat near Villette?', 'Mostly at EDNC in Eastown, SODIC’s open-air dining district on Road 90, about five minutes away. Nobu opened there in June 2026.'],
       ['What is Club S?', 'The sports and wellness club inside Villette, with CrossFit, yoga and fitness.'],
       ['Which is better, Sky Condos or V Residences?', 'Sky Condos gives you stepped terraces and larger apartments. V Residences starts smaller and has direct access to Club S.'],
       ['How far is Villette from AUC?', 'About 10 minutes, according to SODIC.'],
     ],
-    near: ['mivida', 'sodic-east'],
+    near: ['eastown', 'mivida'],
   },
   {
-    slug: 'sodic-east', name: 'SODIC East', ar: 'سوديك إيست', region: 'New Heliopolis', lat: 30.1236, lng: 31.6897, developer: 'SODIC',
-    title: 'SODIC East guide: neighbourhoods, prices, sports club and homes',
-    description: 'A guide to SODIC East in New Heliopolis: Meadows, Hazel, Oak, Amberwood and The Lakes compared, with prices, delivery dates and amenities.',
-    h1: 'SODIC East, New Heliopolis',
-    answer: 'SODIC East is a 655-acre community in New Heliopolis, between the Cairo–Suez and Cairo–Ismailia roads and next to Al Shorouk. More than 84% of it is planned as open space, including a two-kilometre Green Spine and a 15-acre ravine park. Homes are sold off plan with long payment plans, alongside a growing resale market.',
-    alt: 'Illustration of a long green promenade with trees and modern houses on both sides, inspired by SODIC East',
-    card: 'A two-kilometre green spine and the gentlest payment plans.',
+    slug: 'eastown', name: 'Eastown', ar: 'إيستاون', region: 'New Cairo', lat: 30.018, lng: 31.51, roughly: true, developer: 'SODIC',
+    title: 'Eastown New Cairo guide: EDNC, Nobu, restaurants, prices and homes',
+    description: 'A local guide to Eastown by SODIC in New Cairo: EDNC and Nobu, cafes, shops, things to do, what apartments cost and who it suits.',
+    h1: 'Eastown, New Cairo',
+    answer: 'Eastown is SODIC’s 204-acre district on Road 90 in New Cairo, directly beside the American University in Cairo, with Mivida and Katameya Dunes as neighbours. It mixes apartments and penthouses with offices and EDNC, the open-air dining district where Cairo’s first Nobu opened in June 2026.',
+    alt: 'Illustration of a tree-lined walk beside water with modern homes on both sides, inspired by Eastown',
+    card: 'Apartments beside AUC, with Nobu and EDNC in the district.',
     facts: [
-      { label: 'Size', value: '655 acres', src: se }, { label: 'Open space', value: '84%', src: se }, { label: 'Green Spine', value: '2 km', src: se },
-      { label: 'Sports club', value: '40 acres', src: se }, { label: 'To New Cairo', value: '20 min', src: se }, { label: 'To Cairo Airport', value: '25 min', src: se },
+      { label: 'Size', value: '204 acres', src: ena }, { label: 'To AUC', value: '2 min', src: eba }, { label: 'To the New Capital', value: '20 min', src: enr },
+      { label: 'To Cairo Airport', value: '25 min', src: enr }, { label: 'EDNC opened', value: '2024', src: et }, { label: 'EDNC shops and dining', value: '14,765 m²', src: et },
     ],
     why: [
-      { head: 'Planned around a park', text: 'Sasaki, the American landscape and planning firm, designed the masterplan around a two-kilometre promenade with shops, courts and play areas.' },
-      { head: 'Long payment plans', text: 'SODIC has advertised 0% down over 10 years in several neighbourhoods. Always confirm the current plan before you decide.' },
-      { head: 'Between two motorways', text: 'Five gates open towards the Suez and Ismailia roads, with Al Shorouk five minutes away.' },
+      { head: 'Dinner is in the district', text: 'EDNC has Nobu, Izmir, Bascota, Gigi Burger Bar and a row of bakeries around one open-air square, with a supermarket and a pharmacy beside them.' },
+      { head: 'AUC is next door', text: 'The university is about two minutes away, which suits students, staff and owners who want to rent to them.' },
+      { head: 'Parks and sport on site', text: 'Pocket parks, football and basketball courts and a Club S for residents.' },
+      { head: 'Easy to look after', text: 'Homes are apartments, duplexes and penthouses, and some on the ground floor have their own garden.' },
     ],
-    suits: ['First-time buyers who need time to pay', 'Families happy to wait for a new home', 'People who work in Shorouk, Badr or the New Capital'],
-    think: ['Many neighbourhoods are still under construction', 'Dining and shopping are thinner than in New Cairo for now'],
+    suits: ['AUC students, staff and their families', 'Owners who plan to rent out', 'People who eat out often'],
+    think: ['There are no villas here, so look at Mivida or Katameya Dunes for one', 'Road 90 is busy at rush hour'],
     prices: {
-      note: 'SODIC’s own starting prices for new homes.', checked: 'December 2026', src: se,
-      rows: [{ type: 'The Lakes', size: '77–249 m²', price: 'From EGP 8.1M' }, { type: 'Oak, delivery Q3 2027', size: '125–225 m²', price: 'From EGP 15.8M' }, { type: 'Amberwood, delivery Q3 2027', size: '183–392 m²', price: 'From EGP 26.1M' }, { type: 'Meadows, delivery Q4 2029', size: '201–208 m²', price: 'From EGP 30.3M' }, { type: 'Hazel, delivery Q4 2028', size: '183–392 m²', price: 'From EGP 32.8M' }],
+      note: 'Single resale listings, shown as examples.', checked: 'April to December 2026', src: eba,
+      rows: [
+        { type: 'Apartment', size: '156 m²', price: 'EGP 14M' }, { type: 'Apartment', size: '210 m²', price: 'EGP 16M' }, { type: 'Apartment, furnished', size: '194 m²', price: 'EGP 23.5M' },
+        { type: 'With a 50 m² garden', size: '200 m²', price: 'EGP 18.2M' }, { type: 'With a 130 m² garden', size: '208 m²', price: 'EGP 20.5M' },
+      ],
+      more: [503825569, 503549597, 503076682, 503474235].map((n) => ({ name: 'Bayut Egypt', url: `https://www.bayut.eg/en/property/details-${n}.html` })),
     },
-    topics: [{ hold: true, slug: 'prices', label: 'Prices and delivery', h1: 'SODIC East prices and delivery dates', title: 'SODIC East prices 2026 by neighbourhood, with delivery dates', description: 'Starting prices, sizes and delivery dates for The Lakes, Oak, Amberwood, Meadows and Hazel in SODIC East.', intro: 'SODIC East started from EGP 8.1 million at The Lakes in December 2026. Family houses at Meadows and Hazel started above EGP 30 million.' }],
-    faqs: [
-      ['Is SODIC East in New Cairo?', 'No. It is in New Heliopolis, next to Al Shorouk, about 20 minutes from New Cairo.'],
-      ['Which SODIC East neighbourhood is delivered first?', 'Of the neighbourhoods on sale, Oak and Amberwood are listed for the third quarter of 2027. Older phases already have resale homes.'],
-      ['Is SODIC East good for families?', 'It is planned for them, with a sports club, parks and schools. Visit to see what is open today, because parts are still being built.'],
+    topics: [
+      { slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants in Eastown', title: 'Best restaurants at EDNC in Eastown, New Cairo (2026–27)', description: 'Where to eat at EDNC in Eastown, New Cairo: Nobu, Izmir, Bascota, Gigi Burger Bar, brunch at OLA’s and more on Road 90.',
+        intro: 'Eastown’s restaurants are all at EDNC, on Road 90 beside AUC. Nobu is the headline. Izmir, Gigi and OLA’s are the everyday choices.', faqs: [['Is Nobu open in Cairo?', 'Yes. Nobu New Cairo opened at EDNC on 24 June 2026.'], ['What is EDNC?', 'Eastown District New Cairo, SODIC’s open-air shopping and dining district. It opened in September 2024.']] },
+      { hold: true, slug: 'cafes', label: 'Cafes', kinds: ['cafe'], h1: 'The best cafes in Eastown', title: 'Best cafes at EDNC in Eastown, New Cairo', description: 'Coffee and pastry at EDNC in Eastown: Canelé, Coffee Fellows, Mulliri and Muchido, a short walk from AUC.', intro: 'Canelé for pastry, Coffee Fellows for laptop hours and Muchido for mochi donuts. All three are at EDNC.' },
+      { slug: 'things-to-do', label: 'Things to do', kinds: ['activity', 'shop'], h1: 'Things to do in Eastown', title: 'Things to do in Eastown and EDNC: theatre, spa and shops', description: 'What to do at EDNC in Eastown, New Cairo: dinner theatre, a spa, fashion shops, the supermarket and the pharmacy.', intro: 'See a show over dinner at The Grand Theatre, book Nev Spa, or walk the shops at EDNC on the way to a table.' },
+      { hold: true, slug: 'prices', label: 'Prices', h1: 'Eastown home prices', title: 'Eastown New Cairo prices 2026: apartments and garden homes', description: 'What apartments cost in Eastown by SODIC, New Cairo, with the size, price and source of each example.', intro: 'Resale apartments in Eastown were listed from about EGP 14 million for 156 m² in 2026.' },
     ],
-    near: ['villette', 'mivida'], hubKinds: ['activity', 'shop', 'school'],
+    faqs: [
+      ['Where is Eastown?', 'On Road 90 in New Cairo, directly beside the American University in Cairo. Mivida and Katameya Dunes are its neighbours.'],
+      ['Is EDNC part of Eastown?', 'Yes. EDNC stands for Eastown District New Cairo. It is the open-air shopping and dining part of the project.'],
+      ['Are there villas in Eastown?', 'No. Homes are apartments, duplexes and penthouses. Some ground-floor homes have a private garden.'],
+      ['How much does an apartment in Eastown cost?', 'Resale listings in 2026 ran from about EGP 14 million for 156 m² to EGP 23.5 million for a furnished 194 m² home.'],
+    ],
+    near: ['mivida', 'katameya-dunes', 'villette'],
+  },
+  {
+    slug: 'katameya-dunes', name: 'Katameya Dunes', label: 'The Westin, Katameya Dunes', ar: 'قطامية ديونز', region: 'New Cairo', lat: 30.0024, lng: 31.5264, developer: '',
+    title: 'Katameya Dunes guide: The Westin Cairo, golf, villas and prices',
+    description: 'A local guide to Katameya Dunes and The Westin Cairo, opposite Mivida: 27 holes of golf, restaurants, the spa and what villas cost.',
+    h1: 'The Westin and Katameya Dunes',
+    answer: 'Katameya Dunes is a 170-acre golf community on Road 90 in New Cairo, opposite Mivida, and home to The Westin Cairo hotel. About 80% of it is greenery and water. Its homes are villas, twin houses and town houses around a 27-hole course designed by Sir Nick Faldo.',
+    alt: 'Illustration of a golf course with a lake, palms and a modern villa, inspired by Katameya Dunes',
+    card: 'Golf villas around The Westin, right across from Mivida.',
+    facts: [
+      { label: 'Size', value: '170 acres', src: kdn }, { label: 'Green and water', value: '80%', src: kdn }, { label: 'Golf', value: '27 holes', src: kdc },
+      { label: 'The Westin opened', value: '2016', src: kdh }, { label: 'Hotel rooms', value: '135', src: kdh }, { label: 'To Cairo Airport', value: '26 km', src: kdm },
+    ],
+    why: [
+      { head: 'Golf at the end of the garden', text: 'Three nines designed by Sir Nick Faldo with Schmidt-Curley, a PGA academy and a 300-yard driving range.' },
+      { head: 'A hotel as your neighbour', text: 'The Westin brings two restaurants, a bar, a spa with ten treatment rooms, and indoor and outdoor pools.' },
+      { head: 'Room to breathe', text: 'Villas sit on large plots. One resale villa listed in late 2025 had 850 m² of house on 1,000 m² of land.' },
+      { head: 'Everything is across the road', text: 'Mivida’s bakeries and schools, AUC and EDNC’s restaurants are all on the same stretch of Road 90.' },
+    ],
+    suits: ['Golfers', 'Families who want a large villa with a garden', 'People who like hotel services close to home'],
+    think: ['Homes are large, so prices start high', 'Listings name different developers, so have the ownership papers checked early', 'Ask what golf club membership costs and what it includes'],
+    prices: {
+      note: 'Asking prices from listings.', checked: 'December 2026', src: kdr,
+      rows: [{ type: 'Town house', size: '370–600 m²', price: 'From EGP 76.2M' }, { type: 'Twin house', size: '370–453 m²', price: 'From EGP 78.4M' }, { type: 'Villa', size: '1,150–1,500 m²', price: 'About EGP 220M' }],
+      extra: [
+        { text: 'A 500 m² golf-front villa on 1,200 m² of land, not yet finished inside, was listed at EGP 145 million.', src: { name: 'Bayut Egypt', url: 'https://www.bayut.eg/en/property/details-503667814.html' } },
+        { text: 'Rents ran from about EGP 83,000 a month for a furnished two-bedroom home to EGP 550,000 for a seven-bedroom villa.', src: { name: 'URE', url: 'https://ureeg.com/en/compound/katameya-dunes' } },
+      ],
+    },
+    topics: [
+      { slug: 'golf', label: 'Golf and spa', kinds: ['activity'], h1: 'Golf and spa at Katameya Dunes', title: 'Katameya Dunes golf: the courses, academy, visitors and spa', description: 'Golf at Katameya Dunes in New Cairo: 27 holes by Sir Nick Faldo, the academy, whether visitors can play, and The Westin’s spa.',
+        intro: 'There are 27 holes, an academy and a driving range, and visitors can play. The Westin’s spa is the other reason to spend a day here.',
+        faqs: [['Can visitors play golf at Katameya Dunes?', 'Yes. GolfPass lists the course as open to the public, and visitor tee times for nine holes were on sale from USD 50 on GreenFee365.'], ['Who designed the golf course?', 'Sir Nick Faldo, with the American firm Schmidt-Curley.'], ['How long are the courses?', 'The club lists the Lakes Course at 7,435 yards and the Palms Course at 7,315 yards.']] },
+      { hold: true, slug: 'restaurants', label: 'Restaurants', kinds: ['restaurant'], h1: 'The best restaurants at The Westin, Katameya Dunes', title: 'Restaurants at The Westin Cairo, Katameya Dunes', description: 'Where to eat at The Westin Cairo in Katameya Dunes: Paloma, Maré Social and Dunes Bar, with their opening hours.', intro: 'Paloma for breakfast, Maré Social for dinner and Dunes Bar after a round of golf.' },
+      { hold: true, slug: 'prices', label: 'Prices', h1: 'Katameya Dunes home prices', title: 'Katameya Dunes prices 2026: town houses, twin houses and villas', description: 'What homes cost in Katameya Dunes, New Cairo: town houses, twin houses, villas and rents, with sources.', intro: 'Town houses in Katameya Dunes were listed from about EGP 76 million in 2026, and large villas at about EGP 220 million.' },
+    ],
+    faqs: [
+      ['Is The Westin Cairo inside Katameya Dunes?', 'Yes. The Westin Cairo Golf Resort & Spa opened inside the community in October 2016, with 135 rooms.'],
+      ['Where is Katameya Dunes?', 'On Road 90 in New Cairo, opposite Mivida and close to the American University in Cairo.'],
+      ['Can anyone play golf there?', 'Yes. GolfPass lists the course as open to the public, and visitor tee times are sold online.'],
+      ['How much does a villa in Katameya Dunes cost?', 'Large villas were listed at about EGP 220 million in 2026. Smaller resale villas have been listed from EGP 120 million.'],
+    ],
+    near: ['mivida', 'eastown'],
   },
   {
     slug: 'north-coast', name: 'North Coast', ar: 'الساحل الشمالي', region: 'Mediterranean', lat: 30.9667, lng: 28.7667, developer: 'Several developers',

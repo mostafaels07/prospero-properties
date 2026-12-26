@@ -1,0 +1,19 @@
+---
+/** The call to owners. */
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import room from '../assets/room.jpg';
+import roomTall from '../assets/room-tall.jpg';
+const wideRoom = await Promise.all([1200, 1620].map(async (width) => `${(await getImage({ src: room, width, format: 'webp', quality: 80 })).src} ${width}w`));
+const steps: [string, string, string][] = [['home', 'Tell us about it', 'A short form, sent on WhatsApp'], ['camera', 'Send your photos', 'Straight from your phone'], ['chat', 'We show it to buyers', 'With its own page and picture link']];
+---
+<section class="list-us" id="list-your-home">
+  <div class="closing">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcset={wideRoom.join(', ')} sizes="100vw" />
+      <Image src={roomTall} alt="A quiet living room with arches open to the sea, illustration" widths={[480, 828, 1080]} sizes="100vw" />
+    </picture>
+    <div class="wrap"><h2>List your home with us</h2><p>Selling or renting out? It takes about a minute.</p><p class="row"><a class="btn" href="/sell/">List your home<Icon name="arrow" /></a></p></div>
+  </div>
+  <ol class="wrap how">{steps.map(([icon, head, text]) => <li><Icon name={icon} size={34} stroke={1.15} /><h3>{head}</h3><p>{text}</p></li>)}</ol>
+</section>

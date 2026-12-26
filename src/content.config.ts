@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const area = z.enum(['mivida', 'cairo-festival-city', 'el-gouna', 'villette', 'sodic-east', 'north-coast']);
+const area = z.enum(['mivida', 'cairo-festival-city', 'el-gouna', 'villette', 'eastown', 'katameya-dunes', 'north-coast']);
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const source = z.object({ name: z.string(), url: z.url() });
 const json = (name: string) => glob({ pattern: '*.json', base: `./src/content/${name}` });
@@ -16,7 +16,8 @@ const homes = defineCollection({
     type: z.enum(['Villa', 'Twin house', 'Townhouse', 'Apartment', 'Penthouse', 'Duplex', 'Chalet', 'Studio']),
     purpose: z.enum(['sale', 'rent']), price: z.number().positive().nullable().default(null),
     bedrooms: z.number().int().min(0), bathrooms: z.number().int().min(0),
-    size: z.number().positive(), land: z.number().positive().optional(),
+    size: z.number().positive(), land: z.number().positive().optional(), garden: z.number().positive().optional(), terrace: z.number().positive().optional(),
+    pool: z.enum(['', 'private', 'shared']).default(''), view: z.string().default(''),
     floor: z.string().default(''), parking: z.number().int().default(0),
     finishing: z.string().default(''), furnished: z.string().default(''), delivery: z.string().default(''), payment: z.string().default(''),
     featured: z.boolean().default(false),

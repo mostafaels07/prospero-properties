@@ -111,7 +111,7 @@ fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Prospero Properties preview</title>
-<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to six places in Egypt, a price tracker, a buying cost calculator, articles, and a listing manager demo. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
+<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to seven places in Egypt, a price tracker, a buying cost calculator, articles, and a form for owners to list a home, and a listing manager demo. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}
@@ -120,7 +120,7 @@ body.admin > .top, body.admin > .foot { display: none; }
 </style>
 ${light}
 </head>
-<body>
+<body class="${pages.home.body}">
 ${relative(part(home, /<header class="top"[\s\S]*?<\/header>/))}
 <main id="main">${pages.home.main}</main>
 ${relative(part(home, /<footer class="foot[^"]*"[\s\S]*<\/footer>/)).replace('</footer>', '<p class="wrap"><a href="#admin">Preview only: try the listing manager</a></p></footer>')}

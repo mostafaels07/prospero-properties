@@ -1,12 +1,12 @@
 {
-  "name": "Izmir",
-  "area": "villette",
-  "kind": "restaurant",
-  "type": "Turkish",
+  "name": "Coffee Fellows",
+  "area": "eastown",
+  "kind": "cafe",
+  "type": "Coffee",
   "spot": "EDNC, Road 90",
-  "what": "Turkish dining in the open-air district.",
+  "what": "A European coffee chain with plenty of seating.",
   "featured": true,
-  "bestFor": "Groups",
+  "bestFor": "Working",
   "source": {
     "name": "Invest-Gate",
     "url": "https://invest-gate.me/news/https-invest-gate-me-news-sodic-celebrates-one-year-of-ednc-its-flagship-commercial-destination/"

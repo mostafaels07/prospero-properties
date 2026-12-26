@@ -1,0 +1,25 @@
+---
+/** A home in numbers: one icon, one figure and one word each. "row" is the short line on cards, "bar" the shorter one beside the button on phones. */
+import Icon from './Icon.astro';
+import { keyFacts, money, type Fact } from '../lib/util';
+import type { Home } from '../lib/data';
+interface Props { home: Home; row?: boolean; bar?: boolean }
+const { home: h, bar = false, row = bar } = Astro.props;
+const all = keyFacts(h);
+const inRow = ['area', 'bed', 'bath'].map((i) => all.find((f) => f.icon === i)!);
+const plot = all.find((f) => f.icon === 'land') ?? all.find((f) => f.icon === 'garden') ?? all.find((f) => f.icon === 'terrace');
+const pool = all.find((f) => f.icon === 'pool');
+const more: Fact[] = ([['floor', h.floor, 'Floor'], ['view', h.view, 'View'], ['sofa', h.furnished, 'Furniture'], ['finishing', h.finishing, 'Finishing'], ['key', h.delivery, 'Handover'], ['card', h.payment, 'Payment'], ['tag', h.price && h.purpose === 'sale' ? money(Math.round(h.price / h.size / 100) * 100) : '', 'Price per m²']] as const).filter(([, v]) => v).map(([icon, value, label]) => ({ icon, value, label }));
+---
+{row ? (
+  <ul class="facts-row">
+    {(bar ? inRow : [...inRow, plot, pool]).filter((f) => !!f).map((f) => (
+      <li title={`${f.value} ${f.label.toLowerCase()}`}><Icon name={f.icon} size={bar ? 17 : 22} /><span class="vh">{['area', 'bed', 'bath'].includes(f.icon) ? `${f.label}: ` : ''}</span>{f.icon === 'pool' ? 'Pool' : ['land', 'garden', 'terrace'].includes(f.icon) ? `${f.value} ${f.label.toLowerCase()}` : f.value}</li>
+    ))}
+  </ul>
+) : (
+  <Fragment>
+    <ul class="facts-key">{all.map((f) => <li><Icon name={f.icon} size={34} stroke={1.15} /><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>
+    {more.length > 0 && <dl class="facts-more">{more.map((f) => <div><dt><Icon name={f.icon} />{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
+  </Fragment>
+)}

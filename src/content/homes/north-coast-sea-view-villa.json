@@ -12,13 +12,16 @@
   "bathrooms": 6,
   "size": 390,
   "land": 600,
+  "garden": 280,
+  "pool": "private",
   "floor": "Ground + 1",
   "parking": 3,
+  "view": "Sea",
   "finishing": "Fully finished",
   "furnished": "Furnished",
   "delivery": "Ready to move",
   "payment": "Cash or 12 months",
-  "headline": "White walls, a long pool and nothing between you and the sea.",
+  "headline": "",
   "description": "The terrace is the main room of this house: a shaded sofa corner at one end, the pool in the middle and the Mediterranean beyond the glass.",
   "good": [
     "Unblocked sea view",
@@ -30,11 +33,10 @@
     "Sea air means yearly upkeep"
   ],
   "features": [
-    "Sea view",
     "Infinity pool",
-    "Furnished",
     "Outdoor kitchen",
-    "Three parking spaces"
+    "Shaded terrace",
+    "Central air conditioning"
   ],
   "photos": [
     {

@@ -31,7 +31,7 @@ const setPath = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); const t
 /* ---------- What can be edited. Keep in step with src/content.config.ts ---------- */
 const types = ['Villa', 'Twin house', 'Townhouse', 'Apartment', 'Penthouse', 'Duplex', 'Chalet', 'Studio'];
 const rooms = ['Living room', 'Kitchen', 'Dining room', 'Main bedroom', 'Bedroom', 'Bathroom', 'Garden', 'Pool', 'Terrace', 'Roof terrace', 'View', 'Front of the house', 'Entrance', 'Office', 'Parking', 'Building', 'Evening'];
-const extras = ['Private pool', 'Garden', 'Roof terrace', 'Balcony', 'Lagoon front', 'Sea view', 'Lake view', 'Fitted kitchen', 'Central air conditioning', 'Staff room', 'Storage', 'Lift', 'Covered parking', 'Solar panels', 'Smart home', 'Pets welcome'];
+const extras = ['Balcony', 'Roof terrace', 'Lake front', 'Lagoon front', 'Golf front', 'Corner plot', 'Fitted kitchen', 'Central air conditioning', 'Staff room', 'Storage', 'Lift', 'Covered parking', 'Solar panels', 'Smart home', 'Pets welcome'];
 const tabs = (areas) => ({
   homes: {
     label: 'Homes', one: 'home', dir: 'src/content/homes',
@@ -43,6 +43,8 @@ const tabs = (areas) => ({
         { k: 'price', label: 'Price in EGP', t: 'money', hint: 'Leave empty to show “Price on request”.' },
         { k: 'bedrooms', label: 'Bedrooms', t: 'num', req: true, hint: 'Use 0 for a studio.' }, { k: 'bathrooms', label: 'Bathrooms', t: 'num', req: true },
         { k: 'size', label: 'Built area in m²', t: 'num', req: true, min: 10 }, { k: 'land', label: 'Land in m²', t: 'num', min: 1 },
+        { k: 'garden', label: 'Garden in m²', t: 'num', min: 1 }, { k: 'terrace', label: 'Terrace in m²', t: 'num', min: 1 },
+        { k: 'pool', label: 'Pool', t: 'select', opts: [['', 'No pool'], ['private', 'Private pool'], ['shared', 'Shared pool']] }, { k: 'parking', label: 'Parking spaces', t: 'num' },
         { k: 'status', label: 'Status', t: 'select', opts: [['available', 'Available'], ['reserved', 'Reserved'], ['sold', 'Sold'], ['hidden', 'Hidden from the site']], req: true },
         { k: 'featured', label: 'Show on the home page', t: 'check' },
       ]],
@@ -52,7 +54,7 @@ const tabs = (areas) => ({
         { k: 'features', label: 'Features', t: 'chips', opts: extras },
       ]],
       ['More details', [
-        { k: 'floor', label: 'Floor', t: 'text' }, { k: 'parking', label: 'Parking spaces', t: 'num' }, { k: 'finishing', label: 'Finishing', t: 'text', opts: ['Fully finished', 'Semi-finished', 'Core and shell'] },
+        { k: 'floor', label: 'Floor', t: 'text' }, { k: 'view', label: 'View', t: 'text', opts: ['Garden', 'Lake', 'Pool', 'Park', 'Golf course', 'Sea', 'Lagoon', 'Street'] }, { k: 'finishing', label: 'Finishing', t: 'text', opts: ['Fully finished', 'Semi-finished', 'Core and shell'] },
         { k: 'furnished', label: 'Furniture', t: 'text', opts: ['Furnished', 'Unfurnished', 'Partly furnished'] }, { k: 'delivery', label: 'Handover', t: 'text', opts: ['Ready to move'] }, { k: 'payment', label: 'Payment', t: 'text' },
         { k: 'video', label: 'Video link', t: 'url' }, { k: 'ref', label: 'Reference', t: 'text', req: true }, { k: 'sample', label: 'This is a sample, not a real home', t: 'check' },
       ]],
@@ -271,11 +273,12 @@ function start(root) {
     /* What buyers will see */
     const peek = () => {
       if (!isHome) return;
-      const price = d.price ? `${egp(d.price)}${d.purpose === 'rent' ? ' a month' : ''}` : 'Price on request', bed = d.bedrooms === 0 ? 'Studio' : `${d.bedrooms ?? '?'} ${d.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`, cover = d.photos[0];
-      const steps = [['A price', !!d.price], ['15 photos or more', d.photos.length >= 15], ['A floor plan', !!d.plan], ['One line that sells it', !!d.headline], ['A full description', (d.description ?? '').length >= 180], ['An honest note', (d.know ?? []).length > 0]];
+      const price = d.price ? `${egp(d.price)}${d.purpose === 'rent' ? ' a month' : ''}` : 'Price on request', bed = `${d.bedrooms === 0 ? 'Studio' : `${d.bedrooms ?? '?'} ${d.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`}, ${d.bathrooms ?? '?'} ${d.bathrooms === 1 ? 'bathroom' : 'bathrooms'}`,
+        outside = d.land ? `${d.land} m² land` : d.garden ? `${d.garden} m² garden` : d.terrace ? `${d.terrace} m² terrace` : '', space = [`${d.size || '?'} m² built`, outside, d.pool && `${d.pool} pool`].filter(Boolean).join(', '), cover = d.photos[0];
+      const steps = [['A price', !!d.price], ['15 photos or more', d.photos.length >= 15], ['A floor plan', !!d.plan], ['The features ticked', (d.features ?? []).length > 2], ['A full description', (d.description ?? '').length >= 180], ['An honest note', (d.know ?? []).length > 0]];
       const pic = () => (cover ? (cover.url ? h('img', { src: cover.url, alt: '' }) : thumb(cover.file)) : h('div', { className: 'no-pic' }, 'Your cover photo'));
-      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic(), h('p', {}, h('strong', {}, `${d.title || 'Title'}, ${names[d.area]}`), h('br'), `${bed}, ${d.size || '?'} m², ${price}`, h('br'), h('span', {}, 'prosperoproperties.org'))),
-        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n${d.title || 'Title'}, ${names[d.area]}\n${bed}, ${d.size || '?'} m²\n${price}\nRef ${d.ref}`)),
+      side.replaceChildren(h('h2', {}, 'In their WhatsApp'), h('div', { className: 'bubble' }, h('div', { className: 'bubble-card' }, pic(), h('p', {}, h('strong', {}, `${d.title || 'Title'}, ${names[d.area]}`), h('br'), `${bed}, ${space}`, h('br'), h('span', {}, 'prosperoproperties.org'))),
+        h('p', { className: 'bubble-text' }, `Hello Prospero, I’m interested in this home.\n\n${d.title || 'Title'}, ${names[d.area]}\n${bed}\n${space}\n${price}\nRef ${d.ref}`)),
       h('h2', {}, `${steps.filter((x) => x[1]).length} of ${steps.length} for a strong listing`), h('ul', { className: 'steps' }, steps.map(([l, ok]) => h('li', { className: ok ? 'ok' : '' }, l))));
     };
 

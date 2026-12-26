@@ -1,15 +1,15 @@
 {
-  "name": "Mulliri",
-  "area": "villette",
-  "kind": "cafe",
-  "type": "Cafe",
+  "name": "Gigi Burger Bar",
+  "area": "eastown",
+  "kind": "restaurant",
+  "type": "Burgers",
   "spot": "EDNC, Road 90",
-  "what": "One of EDNC’s cafes from its launch line-up.",
-  "bestFor": "A quick stop",
+  "what": "Burgers and drinks, open into the evening.",
+  "bestFor": "Friends",
   "source": {
     "name": "Egypt Today",
     "url": "https://www.egypttoday.com/Article/6/135104/SODIC-Launches-EDNC-in-New-Cairo-Setting-a-New-Standard"
   },
   "checked": "2026-12-25",
-  "order": 3
+  "order": 4
 }
