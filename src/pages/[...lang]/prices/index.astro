@@ -16,5 +16,5 @@ const cite = t('Prospero Properties price tracker, December 2026. {url}', { url:
     <p class="row"><a class="btn" href="/prices/prospero-price-tracker.csv" data-native>{t('Download the data (CSV)')}</a><button type="button" class="btn line" data-copy={cite}><span>{t('Copy a citation')}</span></button></p>
     <p class="note">{t('Free to use with credit to Prospero Properties, under')} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">{t('CC BY 4.0')}</a>.</p></header>
   <section class="band"><div class="wrap price-list">{priced.map((a) => <div id={a.slug}><h2><a href={`/${a.slug}/`}>{a.name}</a></h2><Prices area={a} caption={t('Asking prices, {when}', { when: a.prices!.checked })} /></div>)}</div></section>
-  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>{t('Add the costs on top')}</h2><p>{t('Our 1.5% buyer’s fee and the registration, worked out for your price. No lawyer fees.')}</p></div><a class="btn" href="/tools/buying-costs/">{t('Open the calculator')}</a></div></div></section>
+  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>{t('Add the costs on top')}</h2><p>{t('Our 1.5% buyer’s fee and the registration, worked out for your price.')}</p></div><a class="btn" href="/tools/buying-costs/">{t('Open the calculator')}</a></div></div></section>
 </Base>

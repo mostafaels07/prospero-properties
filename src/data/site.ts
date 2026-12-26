@@ -7,7 +7,7 @@ export const site = {
   /** International format, digits only, e.g. '201001234567'. While empty, WhatsApp asks the visitor to choose a contact. */
   whatsapp: '',
   email: '',
-  /** What a buyer pays Prospero, as a percentage of the price. There are no lawyer fees. */
+  /** What a buyer pays Prospero, as a percentage of the price. */
   buyerFee: 1.5,
   /** What an owner pays Prospero when the home is sold. The 2.5% tax on the sale is separate. */
   sellerFee: 2.5,

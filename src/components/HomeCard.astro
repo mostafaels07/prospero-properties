@@ -1,16 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import Facts from './Facts.astro';
+import Flip from './Flip.astro';
 import { photo, areaLabel, homeAreas, type Home } from '../lib/data';
 import { priceText, statusText } from '../lib/util';
 import { joined, langOf, translator } from '../i18n';
 const lang = langOf(Astro.url), t = translator(lang);
 interface Props { home: Home; eager?: boolean; level?: 'h2' | 'h3'; sizes?: string }
 const { home: h, eager = false, level: H = 'h3', sizes = '(max-width:760px) 100vw, 50vw' } = Astro.props;
-const [first] = h.photos;
+const label = (room: string) => joined([h.title, room.toLowerCase()], lang);
 ---
 <article class="home" data-area={homeAreas(h).join(' ')} data-purpose={h.purpose} data-type={h.type} data-beds={h.bedrooms} data-price={h.price ?? 0} data-size={h.size ?? 0} data-updated={h.updated}>
-  <div class="shot"><Image src={photo(first.file)} alt={joined([h.title, first.room.toLowerCase()], lang)} widths={[480, 828, 1200, 1620]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} /></div>
+  <div class="shot">
+    <a class="strip" data-strip href={h.url} aria-label={t('Photos of {home}', { home: h.title })}>
+      {h.photos.map((p, i) => <Image src={photo(p.file)} alt={label(p.room)} widths={i ? [828, 1200] : [480, 828, 1200, 1620]} sizes={sizes} loading={i || !eager ? 'lazy' : 'eager'} />)}
+    </a>
+    {h.photos.length > 1 && <Flip total={h.photos.length} />}
+  </div>
   <div class="cap">
     <p class="price">{priceText(h, lang)}<span>{joined([t(h.status !== 'available' ? statusText[h.status] : h.purpose === 'rent' ? 'For rent' : 'For sale'), h.sample ? t('sample') : ''].filter(Boolean), lang)}</span></p>
     <H><a href={h.url}>{h.title}</a></H>

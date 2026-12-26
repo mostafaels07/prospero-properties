@@ -151,7 +151,7 @@ function calculators(root) {
       const price = Number(f.price.value.replace(/[^\d]/g, '')) || 0;
       const rate = +form.dataset.fee, own = price * rate / 100, fee = +f.fee.value;
       $('[data-total]', form).textContent = egp(own + fee);
-      $('[data-lines]', form).replaceChildren(...[[say('Buyer’s fee, {rate}%', { rate }), egp(own)], [say('Lawyer fees'), say('None')], [say('Registration, by size'), egp(fee)], [say('Paid by the seller: disposal tax, 2.5%'), egp(price * 0.025), true]].map(([label, n, other]) => {
+      $('[data-lines]', form).replaceChildren(...[[say('Buyer’s fee, {rate}%', { rate }), egp(own)], [say('Registration, by size'), egp(fee)], [say('Paid by the seller: disposal tax, 2.5%'), egp(price * 0.025), true]].map(([label, n, other]) => {
         const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong');
         a.textContent = label; b.textContent = n;
         if (other) li.className = 'other';
@@ -217,12 +217,27 @@ function badges(root) {
 }
 
 /* ---------- Gallery and photo viewer ---------- */
+/* A strip of photos, side by side. Which one is at its starting edge, and how far away each one is. */
+const edge = (el) => { const b = el.getBoundingClientRect(); return way() > 0 ? b.left : -b.right; };
+const gaps = (strip) => [...strip.children].map((c) => edge(c) - edge(strip));
+const nearest = (g) => g.reduce((best, x, i) => (Math.abs(x) < Math.abs(g[best]) ? i : best), 0);
+const atEnd = (strip) => Math.abs(strip.scrollLeft) + strip.clientWidth > strip.scrollWidth - 3;
+const photoIn = (strip) => (atEnd(strip) && strip.scrollLeft ? strip.children.length - 1 : nearest(gaps(strip)));
+function count(strip) {
+  const bar = $('[data-flip]', strip.parentElement);
+  if (!bar) return;
+  $('[data-counter]', bar).textContent = say('{i} of {n}', { i: photoIn(strip) + 1, n: strip.children.length });
+  const [back, on] = $$('[data-flip-by]', bar);
+  back.disabled = Math.abs(strip.scrollLeft) < 3; on.disabled = atEnd(strip);
+}
+function flip(strip, by) {
+  const g = gaps(strip);
+  strip.scrollBy({ left: way() * (g[nearest(g) + by] ?? 0), behavior });
+}
 function gallery(root) {
-  const frames = $('.gallery .frames', root), dlg = $('[data-viewer]', root);
-  if (!frames || !dlg) return;
-  const counter = $('[data-counter]', root), total = frames.children.length;
-  frames.addEventListener('scroll', () => { const i = Math.round(Math.abs(frames.scrollLeft) / frames.clientWidth); counter.textContent = frames.scrollWidth > frames.clientWidth + 4 ? say('{i} of {n}', { i: i + 1, n: total }) : say('{n} photo|{n} photos', { n: total }); frames.dataset.at = i; }, { passive: true });
-  if (frames.scrollWidth > frames.clientWidth + 4) counter.textContent = say('{i} of {n}', { i: 1, n: total });
+  for (const strip of $$('[data-strip]', root)) { let wait; strip.addEventListener('scroll', () => { wait ||= requestAnimationFrame(() => { wait = 0; count(strip); }); }, { passive: true }); }
+  const dlg = $('[data-viewer]', root);
+  if (!dlg) return;
   const track = $('.viewer-track', dlg);
   track.addEventListener('scroll', () => showPhoto(dlg), { passive: true });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') move(dlg, way()); if (e.key === 'ArrowLeft') move(dlg, -way()); });
@@ -241,9 +256,10 @@ document.addEventListener('click', async (e) => {
   const t = e.target.closest('button, a');
   if (!t) { if (e.target.matches?.('dialog.viewer')) e.target.close(); return; }
   const d = t.dataset;
-  if ('openPhoto' in d) {
-    const dlg = $('[data-viewer]'), track = $('.viewer-track', dlg), frames = $('.gallery .frames');
-    dlg.showModal(); track.scrollTo({ left: way() * (t.classList.contains('all-photos') ? +(frames.dataset.at || 0) : +d.openPhoto) * track.clientWidth, behavior: 'instant' }); showPhoto(dlg); track.focus();
+  if ('flipBy' in d) flip($('[data-strip]', t.closest('[data-flip]').parentElement), +d.flipBy);
+  else if ('openPhoto' in d) {
+    const dlg = $('[data-viewer]'), track = $('.viewer-track', dlg);
+    dlg.showModal(); track.scrollTo({ left: way() * (d.openPhoto === 'now' ? photoIn($('.gallery .frames')) : +d.openPhoto) * track.clientWidth, behavior: 'instant' }); showPhoto(dlg); track.focus();
   } else if ('viewerClose' in d) t.closest('dialog').close();
   else if ('viewerPrev' in d) move(t.closest('dialog'), -1);
   else if ('viewerNext' in d) move(t.closest('dialog'), 1);

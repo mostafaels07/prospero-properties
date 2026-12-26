@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Facts from '../../../components/Facts.astro';
+import Flip from '../../../components/Flip.astro';
 import HomeCard from '../../../components/HomeCard.astro';
 import Calculator from '../../../components/Calculator.astro';
 import { areaBySlug, areaLabel, getHomes, getPlaces, homeAreas, isIn, photo, placeUrl } from '../../../lib/data';
@@ -42,14 +43,14 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
 <Base title={name} description={desc} og={og} ogTitle={name} ogDescription={intro} ogAlt={joined([h.title, h.photos[0].room.toLowerCase()], lang)}
   noindex={h.sample} schema={h.sample ? [] : [homeListing(h, area, [og, ...full.map((f) => f.src)], lang)]} crumbs={[[t('Homes'), '/homes/'], [area.name, `/${area.slug}/homes/`], [h.title, bare(h.url)]]} bodyClass="has-bar" ask={hello(lang, 'I have a question about {home} ({ref}). {url}', { home: h.title, ref: h.ref, url: site.url + h.url })}>
   <div slot="hero" class="gallery">
-    <div class="frames" tabindex="0" role="group" aria-label={t('Photos')}>
+    <div class="frames" data-strip tabindex="0" role="group" aria-label={t('Photos')}>
       {h.photos.map((p, i) => (
         <button type="button" data-open-photo={i} aria-label={t('Open photo {i} of {n}: {room}', { i: i + 1, n: h.photos.length, room: p.room })}>
-          <Image src={photo(p.file)} alt={joined([h.title, p.room.toLowerCase()], lang)} widths={[828, 1200, 1620]} sizes="(min-aspect-ratio: 1/1) 100vw, 170vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+          <Image src={photo(p.file)} alt={joined([h.title, p.room.toLowerCase()], lang)} widths={[828, 1200, 1620]} sizes="(max-width:899px) 100vw, 1100px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
         </button>
       ))}
     </div>
-    <button type="button" class="all-photos" data-open-photo="0"><span data-counter>{t('{n} photo|{n} photos', { n: h.photos.length })}</span></button>
+    <Flip total={h.photos.length} open />
   </div>
 
   <article class="wrap listing-body">
@@ -60,7 +61,7 @@ const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined :
         <p class="where">{h.neighbourhood && h.neighbourhood + t(', ')}<a href={`/${area.slug}/`}>{areaLabel(area.slug, lang)}</a>{t(', ')}{area.region}</p>
         <p class="deal"><strong>{priceText(h, lang)}</strong></p>
         <Facts home={h} />
-        {h.purpose === 'sale' && <p class="fee"><Icon name="check" />{t('Buyer’s fee {fee}%. No lawyer fees.', { fee: site.buyerFee })}</p>}
+        {h.purpose === 'sale' && <p class="fee"><Icon name="check" />{t('Buyer’s fee {fee}%', { fee: site.buyerFee })}</p>}
         <p class="note tag">{joined([offer, h.status !== 'available' ? t(statusText[h.status]) : '', h.sample ? t('sample home with illustrated pictures') : '', t('ref {ref}', { ref: h.ref })].filter(Boolean), lang)}</p>
       </header>
       {h.features.length > 0 && <section><h2>{t('What it has')}</h2><ul class="ticks">{h.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>}

@@ -1,0 +1,14 @@
+---
+/** Back, "2 of 21", forward: turns the photos in the strip beside it. The strip itself can also be swiped. */
+import Icon from './Icon.astro';
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
+interface Props { total: number; open?: boolean }
+const { total, open = false } = Astro.props;
+const text = t('{i} of {n}', { i: 1, n: total });
+---
+<div class="flip" data-flip>
+  <button type="button" data-flip-by="-1" aria-label={t('Previous photo')} disabled><Icon name="back" size={22} /></button>
+  {open ? <button type="button" data-open-photo="now"><span data-counter>{text}</span></button> : <span data-counter>{text}</span>}
+  <button type="button" data-flip-by="1" aria-label={t('Next photo')} disabled={total < 2}><Icon name="arrow" size={22} /></button>
+</div>

@@ -225,9 +225,17 @@ body:has(.menu[open]) { overflow: hidden; }
 
 /* ------------------------------------------------------------------ Homes */
 .home { position: relative; }
-.home .shot { display: block; overflow: hidden; background: var(--wash); aspect-ratio: 3 / 2; }
-.home .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
-.home:hover .shot img { transform: scale(1.025); }
+.home .shot { position: relative; z-index: 1; display: block; background: var(--wash); aspect-ratio: 4 / 3; }
+/* A home's photos, side by side: swipe, or use the arrows. Every photo shows whole, never cut. */
+.strip { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip img { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
+.flip { position: absolute; z-index: 2; inset-block-end: 0; inset-inline-end: 0; display: flex; align-items: center; background: rgb(6 22 44 / .72); color: #fff; font-size: 1rem; }
+.flip > * { min-height: 46px; }
+.flip > span { display: grid; place-items: center; }
+.flip button { display: grid; place-items: center; min-width: 46px; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.flip button:disabled { opacity: .35; }
+.flip [data-counter] { min-width: 4.4em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .flip button:not(:disabled):hover { background: #fff; color: var(--ink); } }
 .home .cap { padding-top: 18px; display: grid; gap: 3px; }
 .home h2, .home h3 { font-size: clamp(1.55rem, 1.35rem + .75vw, 2.05rem); line-height: 1.16; margin-bottom: 5px; }
 .home h2 a, .home h3 a { text-decoration: none; }
@@ -278,9 +286,8 @@ body:has(.menu[open]) { overflow: hidden; }
 .spread { display: grid; gap: clamp(46px, 7vw, 110px) clamp(24px, 3.2vw, 56px); }
 @media (min-width: 760px) {
   .spread { grid-template-columns: repeat(12, 1fr); align-items: end; }
-  .spread .home:nth-child(4n + 1) { grid-column: 1 / 9; }
-  .spread .home:nth-child(4n + 2) { grid-column: 9 / 13; }
-  .spread .home:nth-child(4n + 2) .shot { aspect-ratio: 4 / 5; }
+  .spread .home:nth-child(4n + 1) { grid-column: 1 / 8; }
+  .spread .home:nth-child(4n + 2) { grid-column: 8 / 13; }
   .spread .home:nth-child(4n + 3) { grid-column: 1 / 6; }
   .spread .home:nth-child(4n + 4) { grid-column: 6 / 13; }
 }
@@ -496,10 +503,9 @@ h2 + .reads { margin-top: clamp(26px, 3vw, 44px); }
 .gallery { position: relative; background: var(--night); }
 .frames { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .frames button { flex: 0 0 100%; min-width: 0; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; cursor: zoom-in; }
-.frames img { width: 100%; height: min(82vw, 44svh); object-fit: cover; }
+.frames img { width: 100%; height: 75vw; object-fit: contain; }
 .gallery::before { content: ''; position: absolute; inset: 0 0 auto; height: 170px; background: linear-gradient(rgb(6 22 44 / .55), transparent); z-index: 1; pointer-events: none; }
-.all-photos { position: absolute; z-index: 2; inset: auto var(--gut) 18px auto; border: 0; background: rgb(6 22 44 / .62); color: #fff; padding: 10px 16px; min-height: 44px; }
-@media (min-width: 900px) { .frames img { height: min(56vw, 86svh); } .frames button { flex-basis: 100%; } }
+@media (min-width: 900px) { .frames { gap: 6px; } .frames button { flex: 0 0 auto; } .frames img { width: auto; height: min(56vw, 82svh); } }
 .listing-body { display: grid; gap: 56px clamp(40px, 7vw, 120px); padding-block: clamp(22px, 4vw, 64px) calc(var(--gap) / 2); }
 @media (max-width: 699px) { .listing-main header .crumbs { display: none; } }
 @media (min-width: 1000px) { .listing-body { grid-template-columns: minmax(0, 1fr) 400px; } .ask { position: sticky; top: 96px; align-self: start; } }
@@ -657,7 +663,6 @@ h2 + .how { margin-top: clamp(26px, 3vw, 44px); }
 [dir=rtl] :is(th, td) { padding-inline: 0 16px; }
 /* The house stands on the left of the picture, so the words stay on the right in both languages. */
 @media (min-aspect-ratio: 1/1) { [dir=rtl] .house .first { inset-inline: var(--gut) auto; } }
-[dir=rtl] .all-photos { inset: auto auto 18px var(--gut); }
 /* The map keeps its own left and right. */
 [dir=rtl] .map svg { direction: ltr; }
 @media (max-width: 599px) { [lang=ar] .map text { font-size: 27px; } }
