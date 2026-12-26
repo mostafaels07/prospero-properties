@@ -25,9 +25,10 @@ const [title, ...body] = fs.readFileSync(path.join(folder, 'text.txt'), 'utf8').
 const description = body.join('\n').trim(), { usd, ...found } = readListing(title, description, { places, quarters });
 if (usd && !found.price && rate) found.price = Math.round((usd * Number(rate)) / 100000) * 100000;
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const header = (s) => s.trim().replace(/\s*\|\s*/g, '\u00a0| '); // no line starts with a bar
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 const ref = `PP-${Math.max(100, ...homes.map((h) => Number(String(h.ref).replace(/\D/g, '')) || 0)) + 1}`;
-const home = { sample: false, status: 'available', ref, title: title.trim(), price: null, bedrooms: null, bathrooms: null, size: null, ...found, ...given, headline: '', description, good: [], know: [], features: [], updated: today, featured: true };
+const home = { sample: false, status: 'available', ref, title: header(title), price: null, bedrooms: null, bathrooms: null, size: null, ...found, ...given, headline: '', description, good: [], know: [], features: [], updated: today, featured: true };
 for (const k of ['area', 'type']) if (!home[k]) { console.error(`The text does not say the ${k}. Add --${k} "…"`); process.exit(1); }
 const id = wanted ?? `${home.area}-${slug(home.title) || slug(`${home.type} ${ref}`)}`, file = path.join(dir, `${id}.json`);
 

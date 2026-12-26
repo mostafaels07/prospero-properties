@@ -68,7 +68,7 @@ export function homePage(html, h, ctx) {
   $('[data-message]').textContent = text;
   for (const a of m.querySelectorAll('[data-wa]')) a.setAttribute('href', wa(ctx.number, text));
   $('.share a')?.setAttribute('href', wa('', `${h.title}, ${ctx.place}\n${link}`)); $('.share [data-copy]')?.setAttribute('data-copy', link);
-  $('.bar strong').textContent = price(h); $('.bar .facts-row').innerHTML = row(h, 17, 3);
+  $('.bar strong').textContent = price(h); $('.bar .facts-row').innerHTML = row(h, 17, h.size || h.bedrooms || h.bathrooms ? 3 : 2);
   return m.innerHTML;
 }
 

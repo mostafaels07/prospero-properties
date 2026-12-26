@@ -383,6 +383,7 @@ function start(root) {
       e.preventDefault();
       if (!check()) return;
       const out = structuredClone({ ...d, photos: undefined, plan: undefined }), changes = [];
+      if (out.title) out.title = out.title.trim().replace(/\s*\|\s*/g, '\u00a0| '); // no line starts with a bar
       let key = id;
       if (!key) { const stem = tab === 'news' ? `${d.date}-${slugify(d.title)}` : tab === 'places' ? `${d.area}--${slugify(d.name)}` : `${d.area}-${slugify(d.title) || slugify(`${d.type} ${d.ref}`)}`; key = stem; for (let n = 2; s.data[tab][key]; n += 1) key = `${stem}-${n}`; }
       if (isHome) {
