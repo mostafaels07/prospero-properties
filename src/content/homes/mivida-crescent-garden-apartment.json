@@ -7,9 +7,9 @@
   "neighbourhood": "The Crescent",
   "type": "Apartment",
   "purpose": "sale",
-  "price": null,
+  "price": 33000000,
   "bedrooms": 3,
-  "bathrooms": null,
+  "bathrooms": 3,
   "size": 234,
   "garden": 110,
   "view": "Park",
@@ -25,7 +25,7 @@
   ],
   "know": [
     "A road runs between the garden hedge and the park",
-    "The photos are from 2024 and 2025, with some building materials still in the garden"
+    "Some photos are from 2024 and 2025, and a few show building materials left in the garden"
   ],
   "features": [
     "Bosch and Smeg appliances",
@@ -41,9 +41,24 @@
   ],
   "photos": [
     {
-      "file": "mivida-crescent-garden-apartment/01-living-room-evening.jpg",
-      "room": "Living room and terrace in the evening",
-      "ar": "غرفة المعيشة والتراس في المساء"
+      "file": "mivida-crescent-garden-apartment/06-living-room-and-terrace-day.jpg",
+      "room": "Living room and terrace by day",
+      "ar": "غرفة المعيشة والتراس نهارًا"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/07-terrace-from-living-room.jpg",
+      "room": "The terrace from the living room",
+      "ar": "التراس من غرفة المعيشة"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/08-glass-door-covered-terrace.jpg",
+      "room": "Glass door to a covered terrace",
+      "ar": "باب زجاجي على تراس مغطى"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/09-garden-from-bedroom.jpg",
+      "room": "The garden from a bedroom window",
+      "ar": "الحديقة من نافذة غرفة نوم"
     },
     {
       "file": "mivida-crescent-garden-apartment/02-entrance.jpg",
@@ -51,9 +66,9 @@
       "ar": "مدخل المبنى"
     },
     {
-      "file": "mivida-crescent-garden-apartment/03-living-room-day.jpg",
-      "room": "Living room by day",
-      "ar": "غرفة المعيشة نهارًا"
+      "file": "mivida-crescent-garden-apartment/01-living-room-evening.jpg",
+      "room": "Living room and terrace in the evening",
+      "ar": "غرفة المعيشة والتراس في المساء"
     },
     {
       "file": "mivida-crescent-garden-apartment/04-hedge-and-park.jpg",
@@ -64,6 +79,61 @@
       "file": "mivida-crescent-garden-apartment/05-garden.jpg",
       "room": "Private garden and terrace",
       "ar": "الحديقة الخاصة والتراس"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/10-bedroom-garden-view.jpg",
+      "room": "Bedroom overlooking the garden",
+      "ar": "غرفة نوم تطل على الحديقة"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/11-bedroom-evening.jpg",
+      "room": "Bedroom in the evening",
+      "ar": "غرفة نوم في المساء"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/12-dressing-room.jpg",
+      "room": "Dressing room",
+      "ar": "غرفة الملابس"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/13-dressing-room-floor.jpg",
+      "room": "Wooden floor of the dressing room",
+      "ar": "أرضية غرفة الملابس الخشبية"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/14-ceiling-air-conditioning.jpg",
+      "room": "Concealed air conditioning and ceiling lights",
+      "ar": "التكييف المخفي وإضاءة السقف"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/15-covered-terrace.jpg",
+      "room": "Covered terrace and garden hedge",
+      "ar": "التراس المغطى وسياج الحديقة"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/16-bedroom-wardrobe.jpg",
+      "room": "Bedroom with a built-in wardrobe",
+      "ar": "غرفة نوم بخزانة ملابس مدمجة"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/17-washbasin.jpg",
+      "room": "Washbasin with gold and green taps",
+      "ar": "حوض بخلاطات ذهبية وخضراء"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/18-bathroom.jpg",
+      "room": "Bathroom with a black washbasin",
+      "ar": "حمام بحوض أسود"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/03-living-room-day.jpg",
+      "room": "Living room by day",
+      "ar": "غرفة المعيشة نهارًا"
+    },
+    {
+      "file": "mivida-crescent-garden-apartment/19-kitchen.jpg",
+      "room": "Kitchen with two built-in fridges",
+      "ar": "المطبخ بثلاجتين مدمجتين"
     }
   ],
   "updated": "2026-12-26",
@@ -78,7 +148,7 @@
     ],
     "know": [
       "يفصل طريق بين سياج الحديقة والسنترال بارك",
-      "الصور من عامي 2024 و2025، وفيها بعض مواد البناء في الحديقة"
+      "بعض الصور من عامي 2024 و2025، وتظهر في عدد منها مواد بناء في الحديقة"
     ],
     "features": [
       "أجهزة بوش وسميج",
