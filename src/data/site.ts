@@ -1,6 +1,8 @@
 /** Site-wide settings. The WhatsApp number is the only thing that must be set before launch. */
 export const site = {
   name: 'Prospero Properties',
+  /** How the name is written on the Arabic pages. */
+  nameAr: 'بروسبيرو للعقارات',
   url: 'https://prosperoproperties.org',
   /** International format, digits only, e.g. '201001234567'. While empty, WhatsApp asks the visitor to choose a contact. */
   whatsapp: '',

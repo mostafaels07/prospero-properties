@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hello } from '../../lib/whatsapp';
+import { areasIn } from '../../lib/data';
+import { site } from '../../data/site';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+---
+<Base title={t('Contact Prospero Properties')} description={t('Message Prospero Properties on WhatsApp about buying, renting or selling a home in New Cairo, El Gouna or the North Coast.')} crumbs={[[t('Contact'), '/contact/']]}>
+  <header slot="head"><h1>{t('Tell us what you’re looking for')}</h1><p class="answer">{t('Choose what fits. It writes the WhatsApp message for you, and you can change it before you send it.')}</p></header>
+  <section class="band"><div class="wrap">
+    <form class="brief" data-brief data-number={site.whatsapp}>
+      <fieldset><legend>{t('I want to')}</legend><div class="choices words">{[['buy', 'Buy'], ['rent', 'Rent'], ['sell', 'Sell']].map(([v, label], i) => <label><input type="radio" name="goal" value={v} checked={!i} /><span>{t(label)}</span></label>)}</div></fieldset>
+      <fieldset><legend>{t('In')}</legend><div class="choices words">{areasIn(lang).map((a, i) => <label><input type="checkbox" name="area" value={a.name} checked={!i} /><span>{a.name}</span></label>)}</div></fieldset>
+      <fieldset><legend>{t('Bedrooms')}</legend><div class="choices words">{['1', '2', '3', '4', t('5 or more')].map((v, i) => <label><input type="radio" name="beds" value={v} checked={i === 2} /><span>{v}</span></label>)}</div></fieldset>
+      <label for="b-budget">{t('Budget')}<input id="b-budget" name="budget" placeholder={t('For example, up to EGP 30M')} autocomplete="off" /></label>
+      <label for="b-note">{t('What matters most')}<input id="b-note" name="note" placeholder={t('For example, close to school, a garden')} autocomplete="off" /></label>
+      <p class="bubble-text solo" data-brief-text></p>
+      <a class="btn" data-brief-link href={hello(lang)} target="_blank" rel="noopener">{t('Send on WhatsApp')}</a>
+    </form>
+  </div></section>
+</Base>

@@ -25,6 +25,8 @@ const homes = defineCollection({
     good: z.array(z.string()).default([]), know: z.array(z.string()).default([]), features: z.array(z.string()).default([]),
     /** Files live in src/assets/homes. The first photo is the cover and the WhatsApp picture. */
     photos: z.array(z.object({ file: z.string(), room: z.string().default('') })).min(1),
+    /** The Arabic page. Without it, the title is made from the facts and the English description is shown. */
+    ar: z.object({ title: z.string().default(''), headline: z.string().default(''), description: z.string().default(''), good: z.array(z.string()).default([]), know: z.array(z.string()).default([]) }).optional(),
     plan: z.string().optional(), video: z.url().optional(),
     updated: day,
   }),
@@ -34,7 +36,7 @@ const places = defineCollection({
   loader: json('places'),
   schema: z.object({
     name: z.string(), area, kind: z.enum(['restaurant', 'cafe', 'shop', 'activity', 'school', 'health', 'transport']),
-    type: z.string(), spot: z.string(), what: z.string(), hours: z.string().optional(), bestFor: z.string().optional(),
+    type: z.string(), spot: z.string(), what: z.string(), ar: z.object({ what: z.string().optional() }).optional(), hours: z.string().optional(), bestFor: z.string().optional(),
     featured: z.boolean().optional(), isNew: z.boolean().optional(), status: z.enum(['opening', 'closed']).optional(), opens: z.string().optional(),
     source, checked: day, order: z.number().default(50),
   }),
@@ -44,7 +46,7 @@ const news = defineCollection({
   loader: json('news'),
   schema: z.object({
     title: z.string(), date: day, area, type: z.enum(['event', 'opening', 'coming', 'transport', 'property']),
-    text: z.string(), start: day.optional(), end: day.optional(), source,
+    text: z.string(), ar: z.object({ title: z.string().optional(), text: z.string().optional() }).optional(), start: day.optional(), end: day.optional(), source,
   }),
 });
 
@@ -57,4 +59,10 @@ const journal = defineCollection({
   }),
 });
 
-export const collections = { homes, places, news, journal };
+/** The same articles in Arabic, under the same file names. */
+const journalAr = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/journal-ar' }),
+  schema: z.object({ title: z.string(), seo: z.string(), description: z.string(), answer: z.string(), faqs: z.array(z.tuple([z.string(), z.string()])).default([]) }),
+});
+
+export const collections = { homes, places, news, journal, journalAr };

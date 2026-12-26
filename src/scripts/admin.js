@@ -53,6 +53,11 @@ const tabs = (areas) => ({
         { k: 'good', label: 'What we like, one per line', t: 'lines' }, { k: 'know', label: 'Worth knowing, one per line', t: 'lines', hint: 'One honest note builds trust.' },
         { k: 'features', label: 'Features', t: 'chips', opts: extras },
       ]],
+      ['For the Arabic site', [
+        { k: 'ar.title', label: 'Title in Arabic', t: 'text', max: 70, hint: 'Without it, the Arabic page makes a title from the type, bedrooms and place.' },
+        { k: 'ar.description', label: 'Description in Arabic', t: 'area', hint: 'Without it, the Arabic page shows the description above. Rooms, features and prices turn into Arabic by themselves.' },
+        { k: 'ar.good', label: 'What we like, in Arabic, one per line', t: 'lines' }, { k: 'ar.know', label: 'Worth knowing, in Arabic, one per line', t: 'lines' },
+      ]],
       ['More details', [
         { k: 'floor', label: 'Floor', t: 'text' }, { k: 'view', label: 'View', t: 'text', opts: ['Garden', 'Lake', 'Pool', 'Park', 'Golf course', 'Sea', 'Lagoon', 'Street'] }, { k: 'finishing', label: 'Finishing', t: 'text', opts: ['Fully finished', 'Semi-finished', 'Core and shell'] },
         { k: 'furnished', label: 'Furniture', t: 'text', opts: ['Furnished', 'Unfurnished', 'Partly furnished'] }, { k: 'delivery', label: 'Handover', t: 'text', opts: ['Ready to move'] }, { k: 'payment', label: 'Payment', t: 'text' },
@@ -66,7 +71,7 @@ const tabs = (areas) => ({
       { k: 'name', label: 'Name', t: 'text', req: true }, { k: 'area', label: 'Area', t: 'select', opts: areas, req: true },
       { k: 'kind', label: 'Kind', t: 'select', opts: [['restaurant', 'Restaurant'], ['cafe', 'Cafe'], ['shop', 'Shopping'], ['activity', 'Thing to do'], ['school', 'School'], ['health', 'Healthcare'], ['transport', 'Transport']], req: true },
       { k: 'type', label: 'In two or three words', t: 'text', req: true, hint: 'For example, Lebanese, or Specialty coffee.' }, { k: 'spot', label: 'Where exactly', t: 'text', req: true },
-      { k: 'what', label: 'Why go', t: 'area', req: true }, { k: 'hours', label: 'Hours', t: 'text', hint: 'Write it like this so “Open now” works: 9 AM to midnight.' }, { k: 'bestFor', label: 'Best for', t: 'text' },
+      { k: 'what', label: 'Why go', t: 'area', req: true }, { k: 'ar.what', label: 'Why go, in Arabic', t: 'area' }, { k: 'hours', label: 'Hours', t: 'text', hint: 'Write it like this so “Open now” works: 9 AM to midnight.' }, { k: 'bestFor', label: 'Best for', t: 'text' },
       { k: 'featured', label: 'One of our top picks', t: 'check' }, { k: 'isNew', label: 'New', t: 'check' },
       { k: 'status', label: 'Status', t: 'select', opts: [['', 'Open'], ['opening', 'Opening soon'], ['closed', 'Closed, take it off the site']] }, { k: 'opens', label: 'Opening when', t: 'text' },
     ]], ['Where we checked it', [{ k: 'source.name', label: 'Source name', t: 'text', req: true, hint: 'Use “Visited by Prospero” when you have been yourself.' }, { k: 'source.url', label: 'Source link', t: 'url', req: true }, { k: 'checked', label: 'Checked on', t: 'date', req: true }]]],
@@ -76,7 +81,7 @@ const tabs = (areas) => ({
     groups: [['The news', [
       { k: 'title', label: 'Headline', t: 'text', req: true, max: 90 }, { k: 'area', label: 'Area', t: 'select', opts: areas, req: true },
       { k: 'type', label: 'Kind', t: 'select', opts: [['opening', 'New opening'], ['event', 'Event'], ['coming', 'Coming soon'], ['transport', 'Getting around'], ['property', 'Property']], req: true },
-      { k: 'text', label: 'What happened', t: 'area', req: true }, { k: 'date', label: 'Date', t: 'date', req: true }, { k: 'start', label: 'Event starts', t: 'date' }, { k: 'end', label: 'Event ends', t: 'date' },
+      { k: 'text', label: 'What happened', t: 'area', req: true }, { k: 'ar.title', label: 'Headline in Arabic', t: 'text', max: 90 }, { k: 'ar.text', label: 'What happened, in Arabic', t: 'area' }, { k: 'date', label: 'Date', t: 'date', req: true }, { k: 'start', label: 'Event starts', t: 'date' }, { k: 'end', label: 'Event ends', t: 'date' },
       { k: 'source.name', label: 'Source name', t: 'text', req: true }, { k: 'source.url', label: 'Source link', t: 'url', req: true },
     ]]],
   },
@@ -232,7 +237,7 @@ function start(root) {
 
     const field = (f) => {
       const fid = `f-${f.k.replace('.', '-')}`, v = getPath(d, f.k), hint = f.hint && h('span', { className: 'hint', id: `${fid}-h` }, f.hint);
-      const put = (x) => { setPath(d, f.k, x); touch(); }, common = { id: fid, name: f.k, 'aria-describedby': f.hint ? `${fid}-h` : null };
+      const put = (x) => { setPath(d, f.k, x); touch(); }, common = { id: fid, name: f.k, 'aria-describedby': f.hint ? `${fid}-h` : null, ...(f.k.startsWith('ar.') && { lang: 'ar', dir: 'rtl' }) };
       const label = h('span', {}, f.label, f.req ? null : h('small', {}, ' optional'));
       if (f.t === 'check') return h('label', { className: 'tick', htmlFor: fid }, h('input', { ...common, type: 'checkbox', checked: !!v, onchange: (e) => put(tab === 'homes' ? e.target.checked : e.target.checked || undefined) }), f.label);
       if (f.t === 'select') return h('label', { htmlFor: fid }, f.label, h('select', { ...common, onchange: (e) => put(e.target.value) }, f.opts.map(([a, b]) => h('option', { value: a, selected: a === (v ?? '') }, b))), hint);

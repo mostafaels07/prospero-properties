@@ -1,0 +1,14 @@
+{
+ "Villa": "فيلا", "Twin house": "توين هاوس", "Townhouse": "تاون هاوس", "Apartment": "شقة", "Penthouse": "بنتهاوس", "Duplex": "دوبلكس", "Chalet": "شاليه", "Studio": "استوديو",
+ "Ground": "الأرضي", "Ground + 1": "أرضي وأول", "Ground + 2": "أرضي وطابقان", "1st": "الأول", "2nd": "الثاني", "3rd": "الثالث", "4th": "الرابع", "5th": "الخامس", "6th": "السادس", "7th": "السابع", "Top": "الأخير",
+ "Garden": "حديقة", "Lake": "بحيرة", "Pool": "حمام السباحة", "Park": "حديقة عامة", "Golf course": "ملعب الجولف", "Sea": "البحر", "Lagoon": "البحيرة", "Street": "الشارع", "The Village": "ذا فيليدج", "The Boulevard": "البوليفارد",
+ "Fully finished": "تشطيب كامل", "Semi-finished": "نصف تشطيب", "Core and shell": "بدون تشطيب",
+ "Furnished": "مفروش", "Unfurnished": "غير مفروش", "Partly furnished": "مفروش جزئيًا",
+ "Ready to move": "استلام فوري", "Available now": "متاح الآن",
+ "Cash": "كاش", "Cash or 12 months": "كاش أو 12 شهرًا", "Cash or 24 months": "كاش أو 24 شهرًا", "Quarterly in advance": "كل 3 أشهر مقدمًا", "10% down, 8 years": "مقدم 10% و8 سنوات",
+ "Aura": "أورا", "Eastown Residence": "إيستاون ريزيدنس", "West Golf": "وست جولف", "Gardens": "جاردنز", "Greens": "جرينز", "Boulevard Residences": "بوليفارد ريزيدنسز", "Sidi Abdel Rahman": "سيدي عبد الرحمن",
+ "Living room": "غرفة المعيشة", "Kitchen": "المطبخ", "Dining room": "السفرة", "Main bedroom": "غرفة النوم الرئيسية", "Bedroom": "غرفة نوم", "Bathroom": "الحمام", "Terrace": "التراس", "Roof terrace": "الروف", "View": "الإطلالة", "Front of the house": "واجهة المنزل", "Entrance": "المدخل", "Office": "المكتب", "Parking": "الجراج", "Building": "المبنى", "Evening": "المساء",
+ "Balconies": "البلكونات", "The green walk": "الممشى الأخضر", "Evening on the lagoon": "المساء على البحيرة", "Pool terrace": "تراس حمام السباحة", "Evening from the lake": "المساء من البحيرة", "Evening on the lake": "المساء على البحيرة", "Terrace and pool": "التراس وحمام السباحة", "Sunset from the terrace": "الغروب من التراس",
+ "Balcony": "بلكونة", "Lake front": "على البحيرة", "Lagoon front": "على البحيرة مباشرة", "Golf front": "على ملعب الجولف", "Corner plot": "ناصية", "Fitted kitchen": "مطبخ مجهز", "Central air conditioning": "تكييف مركزي", "Air conditioning": "تكييف", "Staff room": "غرفة للعاملين", "Maid’s room": "غرفة مربية", "Storage": "غرفة تخزين", "Lift": "أسانسير", "Covered parking": "جراج مغطى", "Underground parking": "جراج تحت الأرض", "Security": "أمن", "Solar panels": "ألواح شمسية", "Smart home": "منزل ذكي", "Pets welcome": "يسمح بالحيوانات الأليفة",
+ "Private jetty": "مرسى خاص", "Pergola": "برجولا", "Infinity pool": "حمام سباحة ممتد", "Outdoor kitchen": "مطبخ خارجي", "Shaded terrace": "تراس مظلل"
+}

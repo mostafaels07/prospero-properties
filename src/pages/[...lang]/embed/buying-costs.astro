@@ -1,0 +1,8 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Calculator from '../../../components/Calculator.astro';
+import { both, langOf, translator } from '../../../i18n';
+export const getStaticPaths = () => both();
+const t = translator(langOf(Astro.url));
+---
+<Base title={t('Buying cost calculator')} description={t('Egypt home buying cost calculator by Prospero Properties.')} bare noindex bodyClass="embed"><div class="wrap"><Calculator /><p class="note" set:html={t('By <a href="/" target="_blank">Prospero Properties</a>')} /></div></Base>

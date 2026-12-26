@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hello } from '../../lib/whatsapp';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const marks: [string, string, string][] = [['Gold on dark', 'gold', 'dark'], ['Dark on light', 'dark', 'light'], ['White on colour', 'white', 'colour']];
+---
+<Base title={t('Press, logo and data')} description={t('Logo files, citable price data and a contact for journalists and bloggers writing about homes in New Cairo, El Gouna and the North Coast.')} crumbs={[[t('Press and logo'), '/press/']]}>
+  <header slot="head"><h1>{t('Writing about where we work?')}</h1><p class="answer">{t('Use our data, our calculator and our logo for free. We only ask for a link back to the page you used.')}</p></header>
+  <section class="band"><div class="wrap"><h2>{t('Logo')}</h2><div class="marks">{marks.map(([label, f, bg]) => <figure class={bg}><img src={`/brand/prospero-logo-${f}.svg`} width="240" height="87" alt={t('Prospero Properties logo, {look}', { look: t(label).toLowerCase() })} loading="lazy" /><figcaption><a href={`/brand/prospero-logo-${f}.svg`} download data-native>{t(label)} (SVG)</a></figcaption></figure>)}</div></div></section>
+  <section class="band"><div class="wrap"><h2>{t('Things you can cite')}</h2><ul class="reads"><li><a href="/prices/"><h3>{t('Price tracker')}</h3><p>{t('Asking prices by place and home type, with a CSV.')}</p></a></li><li><a href="/tools/buying-costs/"><h3>{t('Buying cost calculator')}</h3><p>{t('Embed it with one line of code.')}</p></a></li><li><a href="/whats-new/"><h3>{t('What’s new')}</h3><p>{t('Openings and events, dated and sourced.')}</p></a></li></ul></div></section>
+  <section class="band"><div class="wrap split"><div><h2>{t('About us, in one paragraph')}</h2></div><div class="prose"><p>{t('Prospero Properties is a real estate company that helps people find the right home in New Cairo, El Gouna and the North Coast. It publishes local guides to seven communities, with a source for every fact.')}</p><p><a href={hello(lang, 'I’m writing an article and have a question:')} target="_blank" rel="noopener">{t('Ask for a comment on WhatsApp')}</a></p></div></div></section>
+</Base>

@@ -1,12 +1,14 @@
 ---
 import { type Area } from '../lib/data';
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
 interface Props { area: Area; current?: string }
 const { area: a, current = '' } = Astro.props;
 ---
-<nav class="tabs" aria-label={`${a.name} guide`}>
+<nav class="tabs" aria-label={t('{a} guide', { a: a.name })}>
   <div class="wrap">
-    <a href={`/${a.slug}/`} aria-current={current === '' ? 'page' : undefined}>Overview</a>
-    {a.topics.map((t) => <a href={`/${a.slug}/${t.slug}/`} aria-current={current === t.slug ? 'page' : undefined}>{t.label}</a>)}
-    <a href={`/${a.slug}/homes/`} aria-current={current === 'homes' ? 'page' : undefined}>Homes</a>
+    <a href={`/${a.slug}/`} aria-current={current === '' ? 'page' : undefined}>{t('Overview')}</a>
+    {a.topics.map((x) => <a href={`/${a.slug}/${x.slug}/`} aria-current={current === x.slug ? 'page' : undefined}>{x.label}</a>)}
+    <a href={`/${a.slug}/homes/`} aria-current={current === 'homes' ? 'page' : undefined}>{t('Homes')}</a>
   </div>
 </nav>

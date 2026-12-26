@@ -107,7 +107,7 @@ export const areas: Area[] = [
     near: ['eastown', 'katameya-dunes', 'cairo-festival-city'],
   },
   {
-    slug: 'cairo-festival-city', name: 'Cairo Festival City', ar: 'كايرو فستيفال سيتي', region: 'New Cairo', lat: 30.0270, lng: 31.4118, developer: 'Al-Futtaim',
+    slug: 'cairo-festival-city', name: 'Cairo Festival City', ar: 'كايرو فيستيفال سيتي', region: 'New Cairo', lat: 30.0270, lng: 31.4118, developer: 'Al-Futtaim',
     title: 'Cairo Festival City guide: restaurants, shops, things to do and homes',
     description: 'Everything in Cairo Festival City: the best restaurants in The Village, shops, KidZania, the dancing fountain, schools, apartments and villas.',
     h1: 'Cairo Festival City',

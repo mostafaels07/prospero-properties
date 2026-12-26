@@ -1,14 +1,21 @@
 /** All behaviour for the public pages. Clicks are delegated from the document; init() sets up whatever is on the page. */
+import { pick } from '../i18n/pick.js';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const behavior = calm ? 'auto' : 'smooth';
+/** A sentence in the language of the page. The Arabic comes with the page, see Base.astro. */
+const say = (s, v) => pick((document.documentElement.lang === 'ar' && JSON.parse($('#words').textContent)[s]) || s, v);
+/** In Arabic the photos run from right to left, and the browser counts the scroll below zero. */
+const way = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
 
 /* ---------- Cairo time, sunset and open hours. The sums are in light.js, which runs first ---------- */
 const light = window.prosperoLight;
 const clock = (m) => {
   const t = ((Math.round(m) % 1440) + 1440) % 1440, h = Math.floor(t / 60);
-  return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  const time = `${h % 12 || 12}:${String(t % 60).padStart(2, '0')}`;
+  return h < 12 ? say('{time} AM', { time }) : say('{time} PM', { time });
 };
 const isOpen = (o, c, m) => (m >= o && m < c) || (m + 1440 >= o && m + 1440 < c);
 
@@ -17,21 +24,21 @@ function live(root = document) {
   for (const el of $$('[data-live]', root)) {
     const { lat, lng, name, hours } = el.dataset;
     const list = JSON.parse(hours), open = list.filter(([o, c]) => isOpen(o, c, m)).length, sun = light.sun(+lat, +lng, now).set;
-    const places = open ? `${open} ${open === 1 ? 'place' : 'places'} open now by listed hours.` : 'Most places are closed right now.';
+    const places = open ? say('{n} place open now by listed hours.|{n} places open now by listed hours.', { n: open }) : say('Most places are closed right now.');
     const tail = document.createElement('span');
-    tail.className = 'sun'; tail.textContent = `${m < sun ? 'Sunset is at' : 'The sun set at'} ${clock(sun)}.`;
-    el.replaceChildren(`It’s ${clock(m)} in ${name}. ${list.length ? `${places} ` : ''}`, tail);
+    tail.className = 'sun'; tail.textContent = m < sun ? say('Sunset is at {time}.', { time: clock(sun) }) : say('The sun set at {time}.', { time: clock(sun) });
+    el.replaceChildren(`${say('It’s {time} in {place}.', { time: clock(m), place: name })} ${list.length ? `${places} ` : ''}`, tail);
   }
   for (const el of $$('[data-open][data-close]', root)) {
     const o = +el.dataset.open, c = +el.dataset.close, tag = $('.now[hidden], .now[data-set]', el), on = isOpen(o, c, m);
     if (!tag) continue;
     tag.dataset.set = '1'; tag.hidden = false; tag.classList.toggle('on', on);
-    tag.textContent = on ? (c - (m < o ? m + 1440 : m) <= 60 ? `Closes ${clock(c)}` : 'Open now') : `Opens ${clock(o)}`;
+    tag.textContent = on ? (c - (m < o ? m + 1440 : m) <= 60 ? say('Closes {time}', { time: clock(c) }) : say('Open now')) : say('Opens {time}', { time: clock(o) });
     el.dataset.isOpen = on ? '1' : '';
   }
   for (const el of $$('.news[data-start][data-end]', root)) {
     const { start, end } = el.dataset, tag = $('[data-kind]', el);
-    if (end < date) { el.classList.add('past'); tag.textContent = 'Finished'; } else if (start <= date) { el.classList.add('live-now'); tag.textContent = 'On now'; } else tag.textContent = 'Coming up';
+    if (end < date) { el.classList.add('past'); tag.textContent = say('Finished'); } else if (start <= date) { el.classList.add('live-now'); tag.textContent = say('On now'); } else tag.textContent = say('Coming up');
   }
 }
 
@@ -72,12 +79,10 @@ function house(root) {
 
 /* ---------- The bar at the top comes back when you scroll up ---------- */
 function bar() {
-  const top = $('.top');
-  if (!top) return;
   let last = scrollY;
   addEventListener('scroll', () => {
-    const y = scrollY;
-    if (Math.abs(y - last) < 6) return;
+    const y = scrollY, top = $('.top');
+    if (!top || Math.abs(y - last) < 6) return;
     top.classList.toggle('pinned', y > 500 && y < last && !$('.tabs'));
     last = y;
   }, { passive: true });
@@ -86,7 +91,7 @@ function bar() {
 /* ---------- The search. Buying and renting have different price limits ---------- */
 function limits(select, purpose) {
   const steps = JSON.parse(select.dataset.prices)[purpose === 'rent' ? 'rent' : 'sale'], was = select.value;
-  select.replaceChildren(new Option('Any price', ''), ...steps.map(([n, t]) => new Option(t, n)));
+  select.replaceChildren(new Option(say('Any price'), ''), ...steps.map(([n, t]) => new Option(t, n)));
   select.value = steps.some(([n]) => String(n) === was) ? was : '';
 }
 /** 1 to 4 bedrooms mean exactly that many, 5 means five or more. */
@@ -99,7 +104,7 @@ function finder(root) {
     if (!e || e.target.name === 'purpose') limits(max, form.elements.purpose.value);
     const v = Object.fromEntries(new FormData(form));
     const n = homes.filter(([area, purpose, beds, price]) => purpose === v.purpose && (!v.area || area === v.area) && bedsFit(beds, v.beds) && (!v.max || (price && price <= +v.max))).length;
-    found.textContent = n ? `Show ${n} ${n === 1 ? 'home' : 'homes'}` : 'No match yet, see all';
+    found.textContent = n ? say('Show {n} home|Show {n} homes', { n }) : say('No match yet, see all');
     form.dataset.none = n ? '' : '1';
   };
   form.addEventListener('change', run);
@@ -128,7 +133,7 @@ function filters(root) {
     grid.append(...(by ? [...cards].sort(by) : cards));
     const tile = $('.owner-tile', grid);
     if (tile) { const seen = $$('.home:not([hidden])', grid); if (seen.length > 1) seen[1].after(tile); else grid.append(tile); }
-    $('[data-count]', root).textContent = `${shown} ${shown === 1 ? 'home' : 'homes'}`;
+    $('[data-count]', root).textContent = say('{n} home|{n} homes', { n: shown });
     $('[data-empty]', root).hidden = shown > 0;
     if (write && !window.prosperoPreview) { const q = new URLSearchParams(Object.entries(v).filter(([, x]) => x)).toString(); history.replaceState(null, '', q ? `?${q}` : location.pathname); }
   };
@@ -141,12 +146,12 @@ function filters(root) {
 /* ---------- Buying costs ---------- */
 function calculators(root) {
   for (const form of $$('[data-calc]', root)) {
-    const f = form.elements, egp = (n) => `EGP ${Math.round(n).toLocaleString('en-US')}`;
+    const f = form.elements, egp = (n) => say('EGP {sum}', { sum: Math.round(n).toLocaleString('en-US') });
     const run = () => {
       const price = Number(f.price.value.replace(/[^\d]/g, '')) || 0;
       const rate = +form.dataset.fee, own = price * rate / 100, fee = +f.fee.value;
       $('[data-total]', form).textContent = egp(own + fee);
-      $('[data-lines]', form).replaceChildren(...[[`Buyer’s fee, ${rate}%`, egp(own)], ['Lawyer fees', 'None'], ['Registration, by size', egp(fee)], ['Paid by the seller: disposal tax, 2.5%', egp(price * 0.025), true]].map(([label, n, other]) => {
+      $('[data-lines]', form).replaceChildren(...[[say('Buyer’s fee, {rate}%', { rate }), egp(own)], [say('Lawyer fees'), say('None')], [say('Registration, by size'), egp(fee)], [say('Paid by the seller: disposal tax, 2.5%'), egp(price * 0.025), true]].map(([label, n, other]) => {
         const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong');
         a.textContent = label; b.textContent = n;
         if (other) li.className = 'other';
@@ -166,8 +171,10 @@ function brief(root) {
   if (!form) return;
   const run = () => {
     const d = new FormData(form), goal = d.get('goal'), places = d.getAll('area'), beds = d.get('beds');
-    const where = places.length > 1 ? `${places.slice(0, -1).join(', ')} or ${places.at(-1)}` : places[0] || 'New Cairo, El Gouna or the North Coast';
-    const text = [`Hello Prospero, I’d like to ${goal} a home in ${where}.`, beds && `Bedrooms: ${beds}`, d.get('budget').trim() && `Budget: ${d.get('budget').trim()}`, d.get('note').trim() && `Most important: ${d.get('note').trim()}`].filter(Boolean).join('\n');
+    const where = places.length > 1 ? say('{list} or {last}', { list: places.slice(0, -1).join(say(', ')), last: places.at(-1) }) : places[0] || say('New Cairo, El Gouna or the North Coast');
+    const first = goal === 'buy' ? say('Hello Prospero, I’d like to buy a home in {where}.', { where }) : goal === 'rent' ? say('Hello Prospero, I’d like to rent a home in {where}.', { where }) : say('Hello Prospero, I’d like to sell a home in {where}.', { where });
+    const budget = d.get('budget').trim(), note = d.get('note').trim();
+    const text = [first, beds && say('Bedrooms: {n}', { n: beds }), budget && say('Budget: {budget}', { budget }), note && say('Most important: {note}', { note })].filter(Boolean).join('\n');
     $('[data-brief-text]', form).textContent = text;
     $('[data-brief-link]', form).href = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(text)}`;
   };
@@ -182,10 +189,11 @@ function lister(root) {
   if (!form) return;
   const num = (v) => Number(String(v).replace(/[^\d]/g, '')), n = (v) => num(v).toLocaleString('en-US');
   const run = () => {
-    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()])), one = v.type.toLowerCase();
-    const text = [`Hello Prospero, I’d like to ${v.goal} my ${one}${v.area ? ` in ${v.area}` : ''}.`, '',
-      num(v.size) && `Built area: ${n(v.size)} m²`, num(v.land) && `Land or garden: ${n(v.land)} m²`, `Bedrooms: ${v.beds}`, `Bathrooms: ${v.baths}`, v.pool !== 'No pool' && v.pool,
-      num(v.price) ? `Price: EGP ${n(v.price)}${v.goal === 'sell' ? '' : ' a month'}` : 'Price: please advise me', '', 'I’ll send the photos here.'].filter((x) => x || x === '').join('\n');
+    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()])), one = v.type.toLowerCase(), price = n(v.price);
+    const what = v.area ? say('{type} in {place}', { type: one, place: v.area }) : one;
+    const text = [v.goal === 'sell' ? say('Hello Prospero, I’d like to sell my {what}.', { what }) : say('Hello Prospero, I’d like to rent out my {what}.', { what }), '',
+      num(v.size) && say('Built area: {size} m²', { size: n(v.size) }), num(v.land) && say('Land or garden: {size} m²', { size: n(v.land) }), say('Bedrooms: {n}', { n: v.beds }), say('Bathrooms: {n}', { n: v.baths }), v.pool || null,
+      !num(v.price) ? say('Price: please advise me') : v.goal === 'sell' ? say('Price: EGP {price}', { price }) : say('Price: EGP {price} a month', { price }), '', say('I’ll send the photos here.')].filter((x) => x || x === '').join('\n');
     $('[data-lister-text]', root).textContent = text;
     $('[data-lister-link]', form).href = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(text)}`;
   };
@@ -204,7 +212,7 @@ function badges(root) {
     const img = $('[data-badge-img]', root);
     img.src = img.getAttribute('src').replace(/[^/]+\.svg$/, `${o.value}.svg`);
     $('[data-badge-page]', root).setAttribute('href', o.dataset.url.replace(origin, ''));
-    $('[data-badge-code]', root).textContent = `<a href="${o.dataset.url}"><img src="${origin}/badge/${o.value}.svg" width="220" height="72" alt="${esc(o.textContent)} in the Prospero guide to ${o.dataset.area}"></a>`;
+    $('[data-badge-code]', root).textContent = `<a href="${o.dataset.url}"><img src="${origin}/badge/${o.value}.svg" width="220" height="72" alt="${esc(say('{p} in the Prospero guide to {a}', { p: o.textContent, a: o.dataset.area }))}"></a>`;
   });
 }
 
@@ -213,20 +221,20 @@ function gallery(root) {
   const frames = $('.gallery .frames', root), dlg = $('[data-viewer]', root);
   if (!frames || !dlg) return;
   const counter = $('[data-counter]', root), total = frames.children.length;
-  frames.addEventListener('scroll', () => { const i = Math.round(frames.scrollLeft / frames.clientWidth); counter.textContent = frames.scrollWidth > frames.clientWidth + 4 ? `${i + 1} of ${total}` : `${total} photos`; frames.dataset.at = i; }, { passive: true });
-  if (frames.scrollWidth > frames.clientWidth + 4) counter.textContent = `1 of ${total}`;
+  frames.addEventListener('scroll', () => { const i = Math.round(Math.abs(frames.scrollLeft) / frames.clientWidth); counter.textContent = frames.scrollWidth > frames.clientWidth + 4 ? say('{i} of {n}', { i: i + 1, n: total }) : say('{n} photo|{n} photos', { n: total }); frames.dataset.at = i; }, { passive: true });
+  if (frames.scrollWidth > frames.clientWidth + 4) counter.textContent = say('{i} of {n}', { i: 1, n: total });
   const track = $('.viewer-track', dlg);
   track.addEventListener('scroll', () => showPhoto(dlg), { passive: true });
-  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') move(dlg, 1); if (e.key === 'ArrowLeft') move(dlg, -1); });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') move(dlg, way()); if (e.key === 'ArrowLeft') move(dlg, -way()); });
 }
-const photoAt = (dlg) => { const t = $('.viewer-track', dlg); return Math.round(t.scrollLeft / t.clientWidth) || 0; };
+const photoAt = (dlg) => { const t = $('.viewer-track', dlg); return Math.round(Math.abs(t.scrollLeft) / t.clientWidth) || 0; };
 function showPhoto(dlg) {
   const figs = $$('figure', dlg), i = photoAt(dlg);
   for (const f of figs.slice(Math.max(0, i - 1), i + 2)) { const im = $('img', f); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }
-  $('[data-viewer-label]', dlg).textContent = `${i + 1} of ${figs.length}${figs[i].dataset.room ? `, ${figs[i].dataset.room}` : ''}`;
+  $('[data-viewer-label]', dlg).textContent = [say('{i} of {n}', { i: i + 1, n: figs.length }), figs[i].dataset.room].filter(Boolean).join(say(', '));
   $('[data-viewer-prev]', dlg).disabled = i === 0; $('[data-viewer-next]', dlg).disabled = i === figs.length - 1;
 }
-function move(dlg, by) { const t = $('.viewer-track', dlg); t.scrollTo({ left: (photoAt(dlg) + by) * t.clientWidth, behavior }); }
+function move(dlg, by) { const t = $('.viewer-track', dlg); t.focus({ preventScroll: true }); t.scrollTo({ left: way() * (photoAt(dlg) + by) * t.clientWidth, behavior }); }
 
 /* ---------- Clicks ---------- */
 document.addEventListener('click', async (e) => {
@@ -235,7 +243,7 @@ document.addEventListener('click', async (e) => {
   const d = t.dataset;
   if ('openPhoto' in d) {
     const dlg = $('[data-viewer]'), track = $('.viewer-track', dlg), frames = $('.gallery .frames');
-    dlg.showModal(); track.scrollTo({ left: (t.classList.contains('all-photos') ? +(frames.dataset.at || 0) : +d.openPhoto) * track.clientWidth, behavior: 'instant' }); showPhoto(dlg); track.focus();
+    dlg.showModal(); track.scrollTo({ left: way() * (t.classList.contains('all-photos') ? +(frames.dataset.at || 0) : +d.openPhoto) * track.clientWidth, behavior: 'instant' }); showPhoto(dlg); track.focus();
   } else if ('viewerClose' in d) t.closest('dialog').close();
   else if ('viewerPrev' in d) move(t.closest('dialog'), -1);
   else if ('viewerNext' in d) move(t.closest('dialog'), 1);
@@ -246,7 +254,7 @@ document.addEventListener('click', async (e) => {
     for (const a of $$('[data-wa]')) a.href = `${a.href.split('?')[0]}?text=${encodeURIComponent(msg.textContent)}`;
   } else if ('copy' in d || 'copyFrom' in d) {
     const span = $('span', t) ?? t, old = span.dataset.old ?? (span.dataset.old = span.textContent);
-    try { await navigator.clipboard.writeText(d.copy ?? $(d.copyFrom).textContent); span.textContent = 'Copied'; } catch { span.textContent = 'Press and hold the text to copy'; }
+    try { await navigator.clipboard.writeText(d.copy ?? $(d.copyFrom).textContent); span.textContent = say('Copied'); } catch { span.textContent = say('Press and hold the text to copy'); }
     setTimeout(() => { span.textContent = old; }, 2200);
   } else if ('openNow' in d) {
     const on = t.getAttribute('aria-pressed') !== 'true', box = t.closest('[data-places]');

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hello } from '../../lib/whatsapp';
+import { getPlaces } from '../../lib/data';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const n = (await getPlaces()).length;
+---
+<Base title={t('How we check our guides')} description={t('Where the facts in our area guides come from, how we date them, and how to correct one.')} crumbs={[[t('How we check our guides'), '/how-we-check/']]}>
+  <header slot="head"><h1>{t('How we check our guides')}</h1><p class="answer">{t('Every place in our guides links to the source we used and shows the date we checked it. There are {n} places at the moment.', { n })}</p></header>
+  <div class="wrap narrow prose band">
+    <h2>{t('What counts as a source')}</h2>
+    <p>{t('We start with the venue, the developer or a public authority. Where they publish nothing useful, we use established guides and news titles, and we name them.')}</p>
+    <h2>{t('What we do about prices')}</h2>
+    <p>{t('We publish asking prices from listings, never invented averages. Each range has its month beside it. An asking price is not a final sale price, and we say so.')}</p>
+    <h2>{t('What we have not done')}</h2>
+    <p>{t('These first guides are researched from published sources. We do not claim to have eaten in every restaurant. When someone from Prospero has visited a place, we will say so on that entry.')}</p>
+    <h2>{t('Nobody pays to be listed')}</h2>
+    <p>{t('Places are not charged for an entry, a “best” label or a badge. If that ever changes, paid entries will be marked.')}</p>
+    <h2>{t('Pictures')}</h2>
+    <p>{t('The area pictures are illustrations inspired by each place, not photographs of it.')}</p>
+    <h2>{t('Corrections')}</h2>
+    <p set:html={t('Hours change, kitchens close and chefs move. <a href="{url}" target="_blank" rel="noopener">Tell us on WhatsApp</a> and we will check it again.', { url: hello(lang, 'I’d like to correct something in your guide:') })} />
+  </div>
+</Base>

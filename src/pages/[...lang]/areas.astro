@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import EgyptMap from '../../components/EgyptMap.astro';
+import { areasIn, areaBySlug, areaLabel, areaPhoto, getPlaces } from '../../lib/data';
+import { both, joined, langOf, to, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const areas = areasIn(lang), places = await getPlaces();
+---
+<Base title={t('Area guides: New Cairo, El Gouna and the North Coast')} description={t('Local guides to Mivida, Katameya Dunes, Eastown, Villette, Cairo Festival City, El Gouna and the North Coast: food, shops, schools and prices.')} crumbs={[[t('Areas'), '/areas/']]}>
+  <header slot="head"><h1>{t('Areas we cover')}</h1><p class="answer">{t('{n} restaurants, cafes, shops, schools and things to do, each with a source and the date we checked it.', { n: places.length })}</p></header>
+  <section class="band"><div class="wrap area-rows">
+    {areas.map((a) => (
+      <article>
+        <a class="shot" href={`/${a.slug}/`} tabindex="-1" aria-hidden="true"><Image src={areaPhoto(a.slug)} alt="" widths={[480, 828, 1080]} sizes="(max-width:900px) 100vw, 44vw" /></a>
+        <div><h2><a href={`/${a.slug}/`}>{areaLabel(a.slug, lang)}</a></h2><p class="where">{joined([a.region, a.developer && (/several/i.test(areaBySlug(a.slug).developer) ? a.developer.toLowerCase() : t('by {who}', { who: a.developer }))].filter(Boolean), lang)}</p><p>{a.answer}</p>
+        <ul class="topic-list">{a.topics.map((x) => <li><a href={`/${a.slug}/${x.slug}/`}>{x.label}</a></li>)}</ul></div>
+      </article>
+    ))}
+  </div></section>
+  <section class="band big"><div class="wrap map-row"><h2>{t('Where they are')}</h2><EgyptMap /></div></section>
+</Base>

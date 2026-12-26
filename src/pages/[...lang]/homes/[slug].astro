@@ -1,0 +1,107 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Facts from '../../../components/Facts.astro';
+import HomeCard from '../../../components/HomeCard.astro';
+import Calculator from '../../../components/Calculator.astro';
+import { areaBySlug, areaLabel, getHomes, getPlaces, photo, placeUrl } from '../../../lib/data';
+import { baths, beds, longDate, m2, mapsUrl, openHours, outside, poolText, priceText, statusText, words } from '../../../lib/util';
+import { hello, homeMessage, intents, waLink } from '../../../lib/whatsapp';
+import { homeListing } from '../../../lib/schema';
+import { kinds, site } from '../../../data/site';
+import { bare, both, joined, langOf, picture, to, translator } from '../../../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
+
+export async function getStaticPaths() {
+  const homes = await getHomes();
+  return both(homes.map((h) => ({ params: { slug: h.slug } })));
+}
+const homes = await getHomes(lang), h = homes.find((x) => x.slug === Astro.params.slug)!;
+const others = homes.filter((o) => o.slug !== h.slug && o.status === 'available');
+const area = areaBySlug(h.area, lang), original = areaBySlug(h.area);
+const og = picture(lang, `/og/homes/${h.slug}.jpg`);
+/* A small compound borrows a few places from its nearest neighbour. */
+const own = await getPlaces(h.area, lang);
+const places = own.length < 5 ? [...own, ...(await getPlaces(area.near[0], lang))] : own;
+const pick = (k: string, n: number) => places.filter((p) => p.kind === k && p.status !== 'opening').slice(0, n);
+const around = [...pick('restaurant', 2), ...pick('cafe', 1), ...pick('activity', 1), ...pick('shop', 1), ...pick('school', 1)];
+const similar = others.map((o) => ({ o, s: (o.area === h.area ? 3 : 0) + (o.type === h.type ? 2 : 0) + (o.purpose === h.purpose ? 1 : 0) - Math.abs(o.bedrooms - h.bedrooms) * 0.5 })).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.o);
+const full = await Promise.all(h.photos.map((p) => getImage({ src: photo(p.file), width: Math.min(1800, photo(p.file).width), format: 'webp' })));
+const spec = joined([beds(h.bedrooms, lang), baths(h.bathrooms, lang), m2(h.size, lang), outside(h, lang), poolText(h, lang).toLowerCase()].filter(Boolean), lang);
+const intro = `${spec}. ${priceText(h, lang)}`;
+const offer = t(h.purpose === 'rent' ? '{type} for rent' : '{type} for sale', { type: t(h.type) });
+const desc = words(`${t('{what} in {a}', { what: offer, a: area.name })}: ${intro}. ${h.headline || h.description}`, 155);
+const name = joined([h.title, area.name], lang);
+/* A description with no Arabic yet is shown as it was written. */
+const dir = /[\u0600-\u06ff]/.test(h.description) || lang === 'en' ? undefined : 'ltr';
+---
+<Base title={name} description={desc} og={og} ogTitle={name} ogDescription={intro} ogAlt={joined([h.title, h.photos[0].room.toLowerCase()], lang)}
+  noindex={h.sample} schema={h.sample ? [] : [homeListing(h, area, [og, ...full.map((f) => f.src)], lang)]} crumbs={[[t('Homes'), '/homes/'], [area.name, `/${area.slug}/homes/`], [h.title, bare(h.url)]]} bodyClass="has-bar" ask={hello(lang, 'I have a question about {home} ({ref}). {url}', { home: h.title, ref: h.ref, url: site.url + h.url })}>
+  <div slot="hero" class="gallery">
+    <div class="frames" tabindex="0" role="group" aria-label={t('Photos')}>
+      {h.photos.map((p, i) => (
+        <button type="button" data-open-photo={i} aria-label={t('Open photo {i} of {n}: {room}', { i: i + 1, n: h.photos.length, room: p.room })}>
+          <Image src={photo(p.file)} alt={joined([h.title, p.room.toLowerCase()], lang)} widths={[828, 1200, 1620]} sizes="(min-aspect-ratio: 1/1) 100vw, 170vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+        </button>
+      ))}
+    </div>
+    <button type="button" class="all-photos" data-open-photo="0"><span data-counter>{t('{n} photo|{n} photos', { n: h.photos.length })}</span></button>
+  </div>
+
+  <article class="wrap listing-body">
+    <div class="listing-main">
+      <header>
+        <nav class="crumbs" aria-label={t('Breadcrumb')}><a href="/homes/">{t('Homes')}</a><span aria-hidden="true">/</span><a href={`/${area.slug}/homes/`}>{area.name}</a></nav>
+        <h1>{h.title}</h1>
+        <p class="where">{h.neighbourhood && h.neighbourhood + t(', ')}<a href={`/${area.slug}/`}>{areaLabel(area.slug, lang)}</a>{t(', ')}{area.region}</p>
+        <p class="deal"><strong>{priceText(h, lang)}</strong></p>
+        <Facts home={h} />
+        {h.purpose === 'sale' && <p class="fee"><Icon name="check" />{t('Buyer’s fee {fee}%. No lawyer fees.', { fee: site.buyerFee })}</p>}
+        <p class="note tag">{joined([offer, h.status !== 'available' ? t(statusText[h.status]) : '', h.sample ? t('sample home with illustrated pictures') : '', t('ref {ref}', { ref: h.ref })].filter(Boolean), lang)}</p>
+      </header>
+      {h.features.length > 0 && <section><h2>{t('What it has')}</h2><ul class="ticks">{h.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>}
+      {(h.headline || h.description || h.video) && <section><h2>{t('About this home')}</h2>{h.headline && <p class="lead">{h.headline}</p>}<p class="story" dir={dir}>{h.description}</p>{h.video && <p class="row"><a class="btn line" href={h.video} target="_blank" rel="noopener">{t('Watch the video tour')}</a></p>}</section>}
+      {(h.good.length > 0 || h.know.length > 0) && (
+        <section class="honest">
+          <div><h2>{t('What we like')}</h2><ul class="ticks one">{h.good.map((g) => <li><Icon name="check" />{g}</li>)}</ul></div>
+          {h.know.length > 0 && <div><h2>{t('Worth knowing')}</h2><ul class="ticks one">{h.know.map((g) => <li><Icon name="info" />{g}</li>)}</ul></div>}
+        </section>
+      )}
+      {h.plan && <section><h2>{t('Floor plan')}</h2><Image class="plan" src={photo(h.plan)} alt={t('Floor plan of {home}', { home: h.title })} widths={[600, 1200]} sizes="(max-width:900px) 92vw, 760px" /></section>}
+      <section class="around">
+        <h2>{t('Nearby')}</h2>
+        <p>{area.card} <a href={`/${area.slug}/`}>{t('Read the full {a} guide', { a: area.name })}</a></p>
+        <ul>{around.map((p) => { const o = openHours(p.hours); return <li data-open={o?.[0]} data-close={o?.[1]}><a href={placeUrl(p, lang)}>{p.name}</a><span>{joined([t(kinds[p.kind].one), p.spot], lang)}</span><span class="now" hidden></span></li>; })}</ul>
+        <p><a href={mapsUrl(`${original.name} ${original.region} Egypt`)} target="_blank" rel="noopener">{t('See {a} on the map', { a: area.name })}</a></p>
+      </section>
+      {h.purpose === 'sale' && h.price && <section><h2>{t('Buying costs')}</h2><Calculator price={h.price} id="home" /></section>}
+      <p class="note">{t('Details last updated on {d}.', { d: longDate(h.updated, lang) })} {h.sample && t('This is a sample listing, not a real home.')}</p>
+    </div>
+
+    <aside class="ask" id="ask">
+      <h2>{t('Ask about this home')}</h2>
+      <div class="words" role="group" aria-label={t('What would you like?')}>{intents.map((n, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-line={t(n.line)}>{t(n.label)}</button>)}</div>
+      <div class="bubble" aria-label={t('Your WhatsApp message')}>
+        <div class="bubble-card"><img src={og} width="600" height="315" alt="" loading="lazy" /><p>{name}<br /><span>{spec}<br />{t('prosperoproperties.org')}</span></p></div>
+        <p class="bubble-text" data-message>{homeMessage(h, lang)}</p>
+      </div>
+      <a class="btn" data-wa href={waLink(homeMessage(h, lang))} target="_blank" rel="noopener">{t('Send on WhatsApp')}</a>
+      <div class="share">
+        <a href={`https://wa.me/?text=${encodeURIComponent(`${name}\n${site.url}${h.url}`)}`} target="_blank" rel="noopener">{t('Send to family')}</a>
+        <button type="button" data-copy={`${site.url}${h.url}`}><span>{t('Copy link')}</span></button>
+      </div>
+    </aside>
+  </article>
+
+  {similar.length > 0 && <section class="band big"><div class="wrap"><div class="head-row"><h2>{t('Similar homes')}</h2></div><div class="grid">{similar.map((o) => <HomeCard home={o} />)}</div></div></section>}
+
+  <div class="bar"><div><strong>{priceText(h, lang)}</strong><Facts home={h} bar /></div><a class="btn" data-wa href={waLink(homeMessage(h, lang))} target="_blank" rel="noopener">{t('I’m interested')}</a></div>
+
+  <dialog class="viewer" data-viewer aria-label={t('Photos of {home}', { home: h.title })}>
+    <div class="viewer-top"><span data-viewer-label></span><button type="button" data-viewer-close aria-label={t('Close photos')}><Icon name="close" size={26} /></button></div>
+    <div class="viewer-track" tabindex="0">{h.photos.map((p, i) => <figure data-room={p.room}><img data-src={full[i].src} width={full[i].attributes.width} height={full[i].attributes.height} alt={joined([h.title, p.room.toLowerCase()], lang)} /></figure>)}</div>
+    <button type="button" class="viewer-prev" data-viewer-prev aria-label={t('Previous photo')}><Icon name="back" size={26} /></button>
+    <button type="button" class="viewer-next" data-viewer-next aria-label={t('Next photo')}><Icon name="arrow" size={26} /></button>
+  </dialog>
+</Base>

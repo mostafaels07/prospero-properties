@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AreaNav from '../../../components/AreaNav.astro';
+import PlaceItem from '../../../components/PlaceItem.astro';
+import Prices from '../../../components/Prices.astro';
+import Faq from '../../../components/Faq.astro';
+import HomeCard from '../../../components/HomeCard.astro';
+import NewsItem from '../../../components/NewsItem.astro';
+import CoastTable from '../../../components/CoastTable.astro';
+import Live from '../../../components/Live.astro';
+import { areaBySlug, areasIn, getHomes, getNews, getPlaces, topicPlaces } from '../../../lib/data';
+import { article, faqPage, placeList } from '../../../lib/schema';
+import { longDate, openHours } from '../../../lib/util';
+import { hello } from '../../../lib/whatsapp';
+import { kinds } from '../../../data/site';
+import { both, langOf, translator } from '../../../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
+
+export const getStaticPaths = () => both(areasIn('en').flatMap((a) => a.topics.map((x) => ({ params: { area: a.slug, topic: x.slug } }))));
+const areas = areasIn(lang), a = areaBySlug(Astro.params.area!, lang), topic = a.topics.find((x) => x.slug === Astro.params.topic)!;
+const all = await getPlaces(a.slug, lang);
+const places = topicPlaces(topic, all);
+const groups = (topic.kinds ?? []).map((k) => ({ k, items: places.filter((p) => p.kind === k) })).filter((g) => g.items.length);
+const homes = (await getHomes(lang)).filter((h) => h.area === a.slug).slice(0, 2);
+const news = (await getNews(a.slug, lang)).filter((n) => ['opening', 'coming', 'event', 'transport'].includes(n.type)).slice(0, 3);
+const checked = places.map((p) => p.checked).sort().pop() ?? '2026-12-25';
+const url = `/${a.slug}/${topic.slug}/`;
+const og = `/og/${a.slug}/${topic.slug}.jpg`;
+const cites = [...new Map((places.length ? places.map((p) => p.source) : a.prices ? [a.prices.src] : []).map((s) => [s.url, s])).values()];
+const schema = [
+  article({ lang, headline: topic.h1, description: topic.description, url, image: og, published: '2026-12-25', modified: checked, about: [{ '@type': 'Place', name: a.name }], citations: cites }),
+  ...(places.length ? [placeList(topic.h1, places, a, url, lang)] : []), ...(topic.faqs ? [faqPage(topic.faqs)] : []),
+];
+const others = areas.filter((x) => x.slug !== a.slug && x.topics.some((y) => y.slug === topic.slug));
+const filterable = places.some((p) => openHours(p.hours));
+---
+<Base title={topic.title} description={topic.description} og={og} ogTitle={topic.h1} type="article" noindex={topic.hold} schema={schema} crumbs={[[a.name, `/${a.slug}/`], [topic.label, url]]} ask={hello(lang, 'I’d like to know more about living in {a}.', { a: a.name })}>
+  <header slot="head"><h1>{topic.h1}</h1><p class="answer">{topic.intro}</p></header>
+  <AreaNav area={a} current={topic.slug} />
+  {places.length > 0 && (
+    <section class="band" data-places>
+      <div class="wrap">
+        <div class="open-filter" hidden={!filterable}><Live area={a} places={places} />{filterable && <p class="words"><button type="button" aria-pressed="false" data-open-now>{t('Show only what is open now')}</button></p>}</div>
+        {groups.map((g) => <>{groups.length > 1 && <h2>{t(kinds[g.k].many)}</h2>}<ul class="places">{g.items.map((p) => <PlaceItem place={p} level={groups.length > 1 ? 'h3' : 'h2'} />)}</ul></>)}
+        <p data-none hidden>{t('Nothing here is open right now by its listed hours.')}</p>
+        <p class="note"><Fragment set:html={t('Hours are the ones each place or its source lists, and they change in Ramadan and on holidays. Checked {d}. <a href="/how-we-check/">How we check</a>. Own one of these places? <a href="/for-venues/">Get your badge or send a correction</a>.', { d: longDate(checked, lang) })} /></p>
+      </div>
+    </section>
+  )}
+  {topic.slug === 'prices' && a.prices && <section class="band"><div class="wrap narrow"><Prices area={a} /><p set:html={t('Compare with other places on our <a href="/prices/">price tracker</a>, or work out the <a href="/tools/buying-costs/">fees on top of the price</a>.')} /></div></section>}
+  {topic.slug === 'compounds' && <section class="band"><div class="wrap"><CoastTable /></div></section>}
+  {topic.faqs && <Faq items={topic.faqs} />}
+  {['restaurants', 'cafes', 'things-to-do'].includes(topic.slug) && news.length > 0 && <section class="band"><div class="wrap"><h2 style="margin-bottom:34px">{t('New in {a}', { a: a.name })}</h2><ul class="news-list">{news.map((n) => <NewsItem item={n} showArea={false} />)}</ul></div></section>}
+  {homes.length > 0 && <section class="band"><div class="wrap"><div class="head-row"><h2>{t('Homes in {a}', { a: a.name })}</h2><a class="more" href={`/${a.slug}/homes/`}>{t('See all')}</a></div>{homes.some((h) => h.sample) && <p class="note" style="margin-bottom:30px">{t('Sample homes with illustrated pictures.')}</p>}<div class="grid">{homes.map((h) => <HomeCard home={h} />)}</div></div></section>}
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:30px">{t('Compare with')}</h2>
+    <ul class="reads">{others.map((o) => { const y = o.topics.find((x) => x.slug === topic.slug)!; return <li><a href={`/${o.slug}/${y.slug}/`}><h3>{y.h1.replace(/^The best /, 'Best ')}</h3><p>{y.intro.split('. ')[0].replace(/\.$/, '')}.</p></a></li>; })}
+      <li><a href={hello(lang, 'I’m thinking about living in {a}.', { a: a.name })} target="_blank" rel="noopener"><h3>{t('Ask someone who knows {a}', { a: a.name })}</h3><p>{t('Send us a question on WhatsApp.')}</p></a></li></ul></div></section>
+</Base>

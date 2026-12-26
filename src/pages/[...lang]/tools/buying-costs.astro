@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Calculator from '../../../components/Calculator.astro';
+import Faq from '../../../components/Faq.astro';
+import { faqPage } from '../../../lib/schema';
+import { site } from '../../../data/site';
+import { both, langOf, to, translator } from '../../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const code = `<iframe src="${site.url}${to(lang, '/embed/buying-costs/')}" title="${t('Egypt home buying cost calculator')}" width="100%" height="560" style="border:0" loading="lazy"></iframe>\n<p>${t('Calculator by <a href="{url}">Prospero Properties</a>', { url: site.url + to(lang, '/') })}</p>`;
+const faqs: [string, string][] = [
+  [t('What does the calculator include?'), t('Prospero’s 1.5% buyer’s fee and the registration fee. There are no lawyer fees. It shows the seller’s 2.5% disposal tax separately, because contracts sometimes try to pass it on.')],
+  [t('What does it leave out?'), t('The developer’s transfer fee, maintenance deposits and furniture, because they differ from home to home. Ask for each in writing.')],
+];
+const app = { '@type': 'WebApplication', name: t('Egypt home buying cost calculator'), url: site.url + to(lang, '/tools/buying-costs/'), applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' } };
+---
+<Base title={t('Egypt home buying cost calculator: fees and taxes')} description={t('See what you pay on top of the price of a home in Egypt: a 1.5% buyer’s fee, no lawyer fees, and registration by size. Free to embed.')} og="/og/buying-costs.jpg" crumbs={[[t('Buying cost calculator'), '/tools/buying-costs/']]} schema={[app, faqPage(faqs)]}>
+  <header slot="head"><h1>{t('What will buying cost on top of the price?')}</h1><p class="answer">{t('A 1.5% buyer’s fee and a small registration fee. No lawyer fees.')}</p></header>
+  <section class="band"><div class="wrap"><Calculator /></div></section>
+  <Faq items={faqs} title={t('What is counted')} />
+  <section class="band"><div class="wrap split"><div><h2>{t('Put it on your website')}</h2><p>{t('Bloggers and relocation services are welcome to use it for free.')}</p></div>
+    <div><pre class="code" dir="ltr"><code>{code}</code></pre><button type="button" class="btn line" data-copy={code}><Fragment><span>{t('Copy the code')}</span></Fragment></button></div></div></section>
+</Base>

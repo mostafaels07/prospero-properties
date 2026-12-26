@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import House from '../../components/House.astro';
+import Finder from '../../components/Finder.astro';
+import ListWithUs from '../../components/ListWithUs.astro';
+import HomeCard from '../../components/HomeCard.astro';
+import AreaCover from '../../components/AreaCover.astro';
+import { areaBySlug, areaLabel, areaPhoto, getHomes, getNews, getJournal } from '../../lib/data';
+import { longDate, range } from '../../lib/util';
+import { site } from '../../data/site';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+
+const homes = await getHomes(lang);
+const news = await getNews(undefined, lang);
+const journal = await getJournal(lang);
+const order = ['mivida', 'cairo-festival-city', 'el-gouna', 'north-coast', 'katameya-dunes', 'eastown', 'villette'].map((s) => areaBySlug(s, lang));
+const [lead, ...rest] = order;
+const shown = homes.filter((h) => h.featured).slice(0, 4);
+---
+<Base title={t('Homes in New Cairo, El Gouna and the North Coast')} description={t(site.description)} bodyClass="at-home" ogAlt={t('A house with arches beside calm water, illustration')}>
+  <House slot="hero" />
+
+  <section class="band find">
+    <div class="wrap">
+      <h2>{t('Find your home')}</h2>
+      <Finder homes={homes} places={order} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row"><h2>{t('Homes for sale and rent')}</h2><a class="more" href="/homes/">{t('See all {n}', { n: homes.length })}</a></div>
+      <div class="spread">{shown.map((h, i) => <HomeCard home={h} sizes={i % 4 === 0 ? '(max-width:760px) 100vw, 66vw' : '(max-width:760px) 100vw, 50vw'} />)}</div>
+    </div>
+  </section>
+
+  <ListWithUs />
+
+  <section class="band big">
+    <div class="wrap"><div class="head-row"><h2>{t('Areas we cover')}</h2><a class="more" href="/areas/">{t('All guides')}</a></div></div>
+    <a class="places-lead" href={`/${lead.slug}/`}>
+      <div class="cover"><AreaCover area={lead} /><div class="wrap"><h3>{lead.name}</h3><p>{lead.card}</p></div></div>
+    </a>
+    <div class="wrap place-grid">
+      {rest.map((a) => (
+        <a href={`/${a.slug}/`}>
+          <div class="shot"><Image src={areaPhoto(a.slug)} alt="" widths={[360, 560, 828]} sizes="(max-width:900px) 48vw, 32vw" /></div>
+          <h3>{areaLabel(a.slug, lang)}</h3><p>{a.card}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row"><h2>{t('Local news')}</h2><a class="more" href="/whats-new/">{t('All news')}</a></div>
+      <ul class="lines">{news.slice(0, 3).map((n) => <li><a href={`/whats-new/#${n.id}`}><span>{n.start && n.end ? range(n.start, n.end, lang) : longDate(n.date, lang)}</span><h3>{n.title}</h3></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row"><h2>{t('Buying guides')}</h2><a class="more" href="/journal/">{t('All articles')}</a></div>
+      <ul class="lines plain">
+        {journal.slice(0, 3).map((j) => <li><a href={`/journal/${j.id}/`}><h3>{j.data.title}</h3></a></li>)}
+        <li><a href="/tools/buying-costs/"><h3>{t('Buying cost calculator: 1.5% buyer’s fee, no lawyer fees')}</h3></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

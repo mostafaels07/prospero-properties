@@ -3,66 +3,79 @@ import '@fontsource/marcellus';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
 import light from '../scripts/light.js?raw';
+import siteScript from '../scripts/site.js?raw';
 import { site } from '../data/site';
-import { areas } from '../data/areas';
+import { areasIn } from '../lib/data';
 import { organization, website, crumbs as crumbList } from '../lib/schema';
 import { hello } from '../lib/whatsapp';
+import { arabic, bare as englishPath, langOf, picture, to, translator } from '../i18n';
 
 interface Props {
   title: string; description: string; og?: string; ogAlt?: string; ogTitle?: string; ogDescription?: string; type?: string; noindex?: boolean;
-  schema?: object[]; crumbs?: [string, string][]; bodyClass?: string; bare?: boolean; askAbout?: string; long?: boolean;
+  schema?: object[]; crumbs?: [string, string][]; bodyClass?: string; bare?: boolean;
+  /** Where the WhatsApp buttons of this page lead. */
+  ask?: string; long?: boolean;
 }
-const { title, description, og = '/og/home.jpg', ogAlt = '', ogTitle, ogDescription, type = 'website', noindex = false, schema = [], crumbs, bodyClass = '', bare = false, askAbout, long = false } = Astro.props;
-const url = new URL(Astro.url.pathname, site.url).href;
-const full = title.includes('Prospero') || title.length > 52 ? title : `${title} | Prospero Properties`;
-const trail: [string, string][] | undefined = crumbs && [['Home', '/'], ...crumbs];
-const graph = { '@context': 'https://schema.org', '@graph': [organization, website, ...(trail ? [crumbList(trail)] : []), ...schema] };
-const here = Astro.url.pathname;
-const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['What’s new', '/whats-new/'], ['Prices', '/prices/'], ['Journal', '/journal/']];
+const lang = langOf(Astro.url), t = translator(lang), areas = areasIn(lang);
+const { title, description, og = '/og/home.jpg', ogAlt = '', ogTitle, ogDescription, type = 'website', noindex = false, schema = [], crumbs, bodyClass = '', bare = false, ask = hello(lang), long = false } = Astro.props;
+const url = new URL(Astro.url.pathname, site.url).href, image = new URL(picture(lang, og), site.url).href;
+const name = lang === 'ar' ? site.nameAr : site.name;
+const full = title.includes(lang === 'ar' ? 'بروسبيرو' : 'Prospero') || title.length > 52 ? title : `${title} | ${name}`;
+/** This page's address without /ar, and the same page in the other language. */
+const here = englishPath(Astro.url.pathname), other = lang === 'ar' ? 'en' : 'ar', twin = to(other, here === '/404/' ? '/' : here);
+const versions = [['en', here], ['ar', to('ar', here)], ['x-default', here]];
+const trail: [string, string][] | undefined = crumbs && [[t('Home'), '/'], ...crumbs];
+const graph = { '@context': 'https://schema.org', '@graph': [organization, website, ...(trail ? [crumbList(trail.map(([label, path]) => [label, to(lang, path)]))] : []), ...schema] };
+const nav: [string, string][] = [[t('Homes'), '/homes/'], [t('Areas'), '/areas/'], [t('What’s new'), '/whats-new/'], [t('Prices'), '/prices/'], [t('Journal'), '/journal/']];
+/** What site.js says, in Arabic: every say('…') in the script, with its translation. */
+const words = lang === 'ar' && Object.fromEntries([...siteScript.matchAll(/say\('([^']+)'/g)].map(([, s]) => [s, arabic(s)]));
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {here !== '/404/' && versions.map(([code, path]) => <link rel="alternate" hreflang={code} href={new URL(path, site.url).href} />)}
     {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={name} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={ogTitle ?? title} />
     <meta property="og:description" content={ogDescription ?? description} />
-    <meta property="og:image" content={new URL(og, site.url).href} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_GB' : 'ar_EG'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#071A33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="What’s new, by Prospero Properties" href="/whats-new/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t('What’s new, by Prospero Properties')} href={to(lang, '/whats-new/rss.xml')} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
     <script is:inline id="light" data-base="/light/" set:html={light} />
   </head>
   <body class={bodyClass}>
-    {!bare && <a class="skip" href="#main">Skip to content</a>}
+    {!bare && <a class="skip" href="#main">{t('Skip to content')}</a>}
     {!bare && (
       <header class="top">
         <div class="wrap">
-          <a class="logo" href="/" aria-label="Prospero Properties, home"><img src="/brand/prospero-logo-gold.svg" width="132" height="48" alt="Prospero Properties" /></a>
-          <nav class="links" aria-label="Main">
+          <a class="logo" href="/" aria-label={t('Prospero Properties, home')}><img src="/brand/prospero-logo-gold.svg" width="132" height="48" alt="Prospero Properties" /></a>
+          <nav class="links" aria-label={t('Main')}>
             {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
           </nav>
-          <a class="ask-top" href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a>
-          <a class="list-top" href="/sell/" aria-current={here === '/sell/' ? 'page' : undefined}>List your home</a>
+          <a class="lang" href={twin} hreflang={other} lang={other}>{other === 'ar' ? 'العربية' : 'English'}</a>
+          <a class="ask-top" href={ask} target="_blank" rel="noopener">{t('WhatsApp')}</a>
+          <a class="list-top" href="/sell/" aria-current={here === '/sell/' ? 'page' : undefined}>{t('List your home')}</a>
           <details class="menu">
-            <summary><span class="open">Menu</span><span class="shut">Close</span></summary>
+            <summary><span class="open">{t('Menu')}</span><span class="shut">{t('Close')}</span></summary>
             <div>
-              <nav aria-label="Menu">{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href="/sell/">List your home</a><a href={hello(askAbout)} target="_blank" rel="noopener">WhatsApp</a></nav>
+              <nav aria-label={t('Menu')}>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href="/sell/">{t('List your home')}</a><a href={ask} target="_blank" rel="noopener">{t('WhatsApp')}</a></nav>
               <div class="sub">{areas.map((a) => <a href={`/${a.slug}/`}>{a.label ?? a.name}</a>)}</div>
             </div>
           </details>
@@ -75,7 +88,7 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
         <div class:list={['sky', { long }]}>
           <div class="wrap">
             {trail && (
-              <nav class="crumbs" aria-label="Breadcrumb">
+              <nav class="crumbs" aria-label={t('Breadcrumb')}>
                 {trail.slice(0, -1).map(([label, href]) => <><a href={href}>{label}</a><span aria-hidden="true">/</span></>)}
                 <span aria-current="page">{trail[trail.length - 1][0]}</span>
               </nav>
@@ -92,29 +105,31 @@ const nav: [string, string][] = [['Homes', '/homes/'], ['Areas', '/areas/'], ['W
           <div class="foot-top">
             <img src="/brand/prospero-logo-gold.svg" width="400" height="145" alt="Prospero Properties" loading="lazy" />
             <div>
-              <p>Homes in New Cairo, El Gouna and the North Coast, and a local guide to each place.</p>
-              <p class="row"><a class="btn" href={hello(askAbout)} target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn line" href="/sell/">List your home</a></p>
+              <p>{t('Homes in New Cairo, El Gouna and the North Coast, and a local guide to each place.')}</p>
+              <p class="row"><a class="btn" href={ask} target="_blank" rel="noopener">{t('Message us on WhatsApp')}</a><a class="btn line" href="/sell/">{t('List your home')}</a></p>
             </div>
           </div>
           <div class="foot-areas">
             {areas.map((a) => (
-              <nav aria-label={`${a.name} guide`}>
+              <nav aria-label={t('{a} guide', { a: a.name })}>
                 <a class="head" href={`/${a.slug}/`}>{a.label ?? a.name}</a>
-                {a.topics.map((t) => <a href={`/${a.slug}/${t.slug}/`}>{t.label}</a>)}
-                <a href={`/${a.slug}/homes/`}>Homes</a>
+                {a.topics.map((x) => <a href={`/${a.slug}/${x.slug}/`}>{x.label}</a>)}
+                <a href={`/${a.slug}/homes/`}>{t('Homes')}</a>
               </nav>
             ))}
           </div>
           <div class="foot-end">
-            <nav aria-label="Company">
-              <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/how-we-check/">How we check our guides</a><a href="/tools/buying-costs/">Buying cost calculator</a>
-              <a href="/for-venues/">For restaurants and venues</a><a href="/press/">Press and logo</a><a href="/privacy/">Privacy</a>
+            <nav aria-label={t('Company')}>
+              <a href="/about/">{t('About')}</a><a href="/contact/">{t('Contact')}</a><a href="/how-we-check/">{t('How we check our guides')}</a><a href="/tools/buying-costs/">{t('Buying cost calculator')}</a>
+              <a href="/for-venues/">{t('For restaurants and venues')}</a><a href="/press/">{t('Press and logo')}</a><a href="/privacy/">{t('Privacy')}</a>
+              <a class="lang" href={twin} hreflang={other} lang={other}>{other === 'ar' ? 'العربية' : 'English'}</a>
             </nav>
-            <p>© {new Date().getFullYear()} Prospero Properties. Pictures of places are illustrations.</p>
+            <p>© {new Date().getFullYear()} {name}. {t('Pictures of places are illustrations.')}</p>
           </div>
         </div>
       </footer>
     )}
+    {words && <script is:inline type="application/json" id="words" set:html={JSON.stringify(words)} />}
     <script>
       import '../scripts/site.js';
     </script>

@@ -15,7 +15,19 @@ Open `/admin/` on the live site to add or edit homes, places and news from a pho
 
 - `src/data/site.ts`: the WhatsApp number (digits only, with the country code), email, site address, the buyer’s fee (1.5%) and the seller’s fee (2.5%).
 - `src/data/areas.ts`: the area guides, facts and prices, each with its source. `hold: true` keeps a short page out of Google until it has more to say.
-- `src/content/journal/*.md`: articles.
+- `src/content/journal/*.md`: articles. Their Arabic is in `src/content/journal-ar/`, under the same file names.
+
+## Two languages
+
+English is at `/` and Arabic at `/ar/`, with the same addresses after that. Every page exists in both, and each names the other for search engines (`hreflang`).
+
+- Pages live once, in `src/pages/[...lang]/`. Text is written in English, as `t('See homes')`, and its Arabic is looked up in `src/i18n/ar/ui.json`. If a sentence has no Arabic, the build stops and says which one.
+- `areas.json`, `places.json`, `names.json` and `homes.json` in the same folder hold the Arabic of the guides, the places, their names and the choices in the listing manager.
+- Homes, places and news have fields for Arabic in `/admin/`. Without them, a home gets an Arabic title made from its facts, and the rest shows as it was typed.
+- Words that change with a number are written with bars: `{n} home|{n} homes` in English, and four forms in Arabic (one, two, 3 to 10, 11 and more). See `src/i18n/pick.js`.
+- `site.js` says its words with `say('…')`. The Arabic for them travels with each Arabic page.
+- The company's name in Arabic is `nameAr` in `src/data/site.ts`.
+- El Messiri for Arabic headings, IBM Plex Sans Arabic for Arabic text. English pages do not load them, except an area guide, which shows the place's Arabic name. The fonts for the link pictures are Marcellus with El Messiri and Hanken Grotesk with IBM Plex Sans Arabic, joined into one file each (`src/assets/fonts/arabic-*.ttf`, SIL Open Font License).
 
 ## How it looks
 
@@ -32,7 +44,7 @@ Open `/admin/` on the live site to add or edit homes, places and news from a pho
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # writes dist/
-npm run check     # links, titles, structured data, link pictures, what is hidden from search
+npm run check     # links, titles, structured data, link pictures, both languages, what is hidden from search
 ```
 
 `node scripts/preview.mjs <new folder>` packs the built site into a single shareable preview.

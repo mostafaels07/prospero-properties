@@ -1,10 +1,12 @@
 ---
 /** A tile for owners, the size of a home, that sits among the homes. */
 import Icon from './Icon.astro';
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
 ---
-<aside class="owner-tile" aria-label="For owners">
+<aside class="owner-tile" aria-label={t('For owners')}>
   <Icon name="key" size={44} stroke={1} />
-  <h2>Own a home here?</h2>
-  <p>List it with us, for sale or for rent.</p>
-  <a class="btn" href="/sell/">List your home</a>
+  <h2>{t('Own a home here?')}</h2>
+  <p>{t('List it with us, for sale or for rent.')}</p>
+  <a class="btn" href="/sell/">{t('List your home')}</a>
 </aside>

@@ -4,6 +4,11 @@
 /* Marcellus draws its zero like a capital O, so numbers in headings come from the text face. */
 @font-face { font-family: 'Prospero Numbers'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 100 900; font-display: swap; unicode-range: U+0025, U+0030-0039; }
 
+/* Arabic: El Messiri has the flared strokes of Marcellus, and IBM Plex Sans Arabic the even tone of Hanken Grotesk. Only pages with Arabic on them load these. */
+@font-face { font-family: 'Prospero Arabic Head'; src: url('@fontsource-variable/el-messiri/files/el-messiri-arabic-wght-normal.woff2') format('woff2-variations'); font-weight: 400 700; font-display: swap; unicode-range: U+060C, U+061B, U+061F, U+0621-063A, U+0640-0652, U+0670, U+00AB, U+00BB; }
+@font-face { font-family: 'Prospero Arabic Text'; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+060C, U+061B, U+061F, U+0621-063A, U+0640-0652, U+0670, U+00AB, U+00BB; }
+@font-face { font-family: 'Prospero Arabic Text'; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2'); font-weight: 500 700; font-display: swap; unicode-range: U+060C, U+061B, U+061F, U+0621-063A, U+0640-0652, U+0670, U+00AB, U+00BB; }
+
 :root {
   --ink: #17140f;
   --mute: #6b655b;
@@ -16,8 +21,8 @@
   --gold: #f6d281;
   --bad: #a3271f;
   --good: #1c6b3f;
-  --head: 'Prospero Numbers', 'Marcellus', 'Times New Roman', serif;
-  --text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --head: 'Prospero Numbers', 'Marcellus', 'Prospero Arabic Head', 'Times New Roman', serif;
+  --text: 'Hanken Grotesk Variable', 'Prospero Arabic Text', system-ui, sans-serif;
   --gut: clamp(20px, 4.6vw, 72px);
   --gap: clamp(76px, 11vw, 168px);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -97,6 +102,12 @@ input[type=range] { width: 100%; accent-color: var(--ink); min-height: 34px; }
 .top.pinned { position: fixed; background: var(--night); animation: drop .45s var(--ease); }
 .top.pinned .wrap { min-height: 68px; }
 @keyframes drop { from { transform: translateY(-100%); } }
+
+/* The other language, by its own name. On English pages the word uses the phone's own Arabic letters, so no extra font is loaded for it. */
+.top .lang { padding: 12px 4px; font-size: 1rem; }
+.lang[lang=ar] { font-family: system-ui, sans-serif; }
+@media (max-width: 411px) { .top .wrap { gap: 9px; } .top .lang { padding-inline: 0; } .top .list-top { padding-inline: 9px; font-size: .94rem; } }
+@media (max-width: 384px) { .top .wrap { gap: 18px; } .top .list-top { display: none; } }
 
 .menu summary { list-style: none; cursor: pointer; padding: 14px 0 14px 8px; font-size: 1.0625rem; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -291,7 +302,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .cover .wrap { position: relative; z-index: 2; }
 .cover.page { height: 94svh; min-height: 560px; max-height: 1000px; }
 .cover.page .wrap { padding-block-start: 108px; }
-.cover .ar { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.2rem)/1.5 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', serif; margin-top: 6px; width: fit-content; }
+.cover .ar { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.2rem)/1.5 var(--head); letter-spacing: 0; margin-top: 6px; width: fit-content; }
 @media (min-aspect-ratio: 1/1) {
   .cover.page .wrap { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-block-end: clamp(34px, 4vw, 64px); }
   .cover.page::before { background: linear-gradient(rgb(8 30 60 / .62), rgb(8 30 60 / .2) 14%, transparent 34%, transparent 52%, rgb(6 22 44 / .62)); }
@@ -612,6 +623,32 @@ h2 + .how { margin-top: clamp(26px, 3vw, 44px); }
   .coast .km span::before { content: 'Km '; }
   .coast td:nth-child(n + 3) { grid-column: 1 / -1; color: var(--mute); }
 }
+
+/* ------------------------------------------------------------------ Arabic, right to left */
+/* Spacing between letters would break the joins of Arabic, and its marks need taller lines. */
+[lang=ar] body, [lang=ar] body * { letter-spacing: 0 !important; }
+[lang=ar] body { line-height: 1.8; }
+[lang=ar] h1 { font-size: clamp(2.35rem, 1.45rem + 3.9vw, 5rem); line-height: 1.3; }
+[lang=ar] h2 { line-height: 1.35; }
+[lang=ar] h3 { line-height: 1.45; }
+[lang=ar] :is(.answer, .lede) { line-height: 1.65; }
+[lang=ar] .house h1 { font-size: clamp(1.8rem, 8.4vw, 3.1rem); }
+@media (min-aspect-ratio: 1/1) { [lang=ar] .house h1 { font-size: clamp(2.6rem, 4.3vw, 5rem); } }
+/* In a message each line reads in its own direction, as it does in WhatsApp: the link stays left to right. */
+@media (max-width: 759px) { [lang=ar] .coast .km span::before { content: 'كيلو '; } }
+[dir=rtl] .bubble-text { unicode-bidi: plaintext; text-align: right; }
+[dir=rtl] .turn { transform: scaleX(-1); }
+[dir=rtl] select { background-position-x: left 4px; }
+[dir=rtl] .box select, [dir=rtl] .box input:not([type=radio], [type=checkbox], [type=range], [type=file]) { padding: 32px 0 6px 30px; }
+[dir=rtl] :is(th, td) { padding-inline: 0 16px; }
+/* The house stands on the left of the picture, so the words stay on the right in both languages. */
+@media (min-aspect-ratio: 1/1) { [dir=rtl] .house .first { inset-inline: var(--gut) auto; } }
+[dir=rtl] .all-photos { inset: auto auto 18px var(--gut); }
+/* The map keeps its own left and right. */
+[dir=rtl] .map svg { direction: ltr; }
+@media (max-width: 599px) { [lang=ar] .map text { font-size: 27px; } }
+[dir=rtl] .pin { transform: translate(-85%, 10px); }
+[dir=rtl] :is(.pin.many, .pin.before) { transform: translate(calc(-100% - 18px), -.9em); text-align: right; }
 
 /* Pictures arrive softly as they scroll into view, where the browser can do it without a script */
 @supports (animation-timeline: view()) {

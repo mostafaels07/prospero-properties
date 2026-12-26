@@ -1,6 +1,8 @@
 ---
 import { areaName, type Place } from '../lib/data';
-import { mapsUrl, openHours, shortDate } from '../lib/util';
+import { hoursText, mapsUrl, openHours, shortDate } from '../lib/util';
+import { joined, langOf, translator } from '../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
 interface Props { place: Place; level?: 'h2' | 'h3' }
 const { place: p, level: H = 'h2' } = Astro.props;
 const o = openHours(p.hours);
@@ -8,19 +10,19 @@ const o = openHours(p.hours);
 <li class="place" id={p.id} data-open={o?.[0]} data-close={o?.[1]}>
   <div class="place-head">
     <H>{p.name}</H>
-    <p class="place-type">{p.type}{p.status === 'opening' ? `, opening ${p.opens}` : p.isNew && ', new'}</p>
+    <p class="place-type">{joined([p.type, p.status === 'opening' ? t('opening {when}', { when: p.opens! }) : p.isNew ? t('new') : ''].filter(Boolean), lang)}</p>
     {o && <p class="place-state"><span class="now" hidden></span></p>}
   </div>
   <div>
     <p>{p.what}</p>
     <dl>
-      <div><dt>Where</dt><dd>{p.spot}</dd></div>
-      {p.hours && <div><dt>Listed hours</dt><dd>{p.hours}</dd></div>}
-      {p.bestFor && <div><dt>Best for</dt><dd>{p.bestFor}</dd></div>}
+      <div><dt>{t('Where')}</dt><dd>{p.spot}</dd></div>
+      {p.hours && <div><dt>{t('Listed hours')}</dt><dd>{hoursText(p.hours, lang)}</dd></div>}
+      {p.bestFor && <div><dt>{t('Best for')}</dt><dd>{p.bestFor}</dd></div>}
     </dl>
     <p class="place-links">
-      <a href={mapsUrl(`${p.name} ${areaName(p.area)} Egypt`)} target="_blank" rel="noopener">Directions</a>
-      <a class="quiet" href={p.source.url} target="_blank" rel="noopener">Source: {p.source.name}, checked {shortDate(p.checked)}</a>
+      <a href={mapsUrl(`${p.original} ${areaName(p.area)} Egypt`)} target="_blank" rel="noopener">{t('Directions')}</a>
+      <a class="quiet" href={p.source.url} target="_blank" rel="noopener">{t('Source: {s}, checked {d}', { s: p.source.name, d: shortDate(p.checked, lang) })}</a>
     </p>
   </div>
 </li>

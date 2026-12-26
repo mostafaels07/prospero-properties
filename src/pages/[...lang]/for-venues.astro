@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areasIn, getPlaces, placeUrl, areaName } from '../../lib/data';
+import { site } from '../../data/site';
+import { hello } from '../../lib/whatsapp';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const places = (await getPlaces(undefined, lang)).filter((p) => ['restaurant', 'cafe', 'shop', 'activity', 'school', 'health'].includes(p.kind));
+const first = places.find((p) => p.original === 'Apri') ?? places[0];
+const code = (p: typeof first) => `<a href="${site.url}${placeUrl(p, lang)}"><img src="${site.url}/badge/${p.area}.svg" width="220" height="72" alt="${t('{p} in the Prospero guide to {a}', { p: p.name, a: areaName(p.area, lang) })}"></a>`;
+---
+<Base title={t('For restaurants, cafes and venues')} description={t('Your place may already be in our guides. Correct your details, add news, or put the free Prospero guide badge on your website.')} crumbs={[[t('For restaurants and venues'), '/for-venues/']]}>
+  <header slot="head"><h1>{t('Is your place in our guide?')}</h1><p class="answer">{t('Listing is free. Find your name to get a badge for your website, or send us a correction, new hours or an opening.')}</p></header>
+  <section class="band"><div class="wrap split" data-badge>
+    <div>
+      <label for="venue">{t('Your place')}<select id="venue" data-venue>{areasIn(lang).map((a) => <optgroup label={a.name}>{places.filter((p) => p.area === a.slug).map((p) => <option value={p.area} data-url={site.url + placeUrl(p, lang)} data-area={areaName(p.area, lang)} selected={p === first}>{p.name}</option>)}</optgroup>)}</select></label>
+      <p><img class="badge" data-badge-img src={`/badge/${first.area}.svg`} width="220" height="72" alt="" /></p>
+      <p><a data-badge-page href={placeUrl(first, lang)}>{t('See your entry')}</a></p>
+    </div>
+    <div><p>{t('Paste this where you list your press or awards.')}</p><pre class="code" dir="ltr"><code data-badge-code>{code(first)}</code></pre>
+      <p class="row"><button type="button" class="btn" data-copy-from="[data-badge-code]"><span>{t('Copy the badge')}</span></button><a class="btn line" href={hello(lang, 'I run a place in one of your guides and would like to update its details:')} target="_blank" rel="noopener">{t('Send a correction')}</a></p>
+      <p class="note">{t('The badge says your place is in the guide. It is not an award, and you do not need to use it to be listed.')}</p></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>{t('What we would love to hear about')}</h2><div class="why"><div><h3>{t('Openings')}</h3><p>{t('A new branch, kitchen or terrace in one of the places we cover.')}</p></div><div><h3>{t('Seasonal moves')}</h3><p>{t('Your summer address on the North Coast, with dates.')}</p></div><div><h3>{t('Events')}</h3><p>{t('Anything a resident could walk to.')}</p></div><div><h3>{t('New hours')}</h3><p>{t('Ramadan and holiday hours most of all.')}</p></div></div></div></section>
+</Base>

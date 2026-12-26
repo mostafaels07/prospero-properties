@@ -15,7 +15,7 @@ const slug = (p) => p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 const html = walk(dist)
   .filter((f) => f.endsWith('index.html'))
   .map((f) => [f.slice(dist.length).replace(/index\.html$/, ''), fs.readFileSync(f, 'utf8')])
-  .filter(([u]) => !u.startsWith('/embed/'));
+  .filter(([u]) => !u.includes('/embed/'));
 const known = new Set(html.map(([u]) => u));
 
 /** Some preview hosts keep names that start with an underscore for themselves. */
@@ -37,6 +37,7 @@ for (const [u, h] of html) {
 pages.admin.main = pages.admin.main.replace('data-admin', 'data-admin data-demo="1" data-src="admin-data.json"');
 
 const home = html.find(([u]) => u === '/')[1];
+const arabic = html.find(([u]) => u === '/ar/')[1];
 const admin = html.find(([u]) => u === '/admin/')[1];
 const sheets = (h) => [...h.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]);
 const css = sheets(home);
@@ -47,7 +48,7 @@ const js = [...new Set([...`${home}${admin}`.matchAll(/<script type="module" src
 
 for (const f of walk(dist)) {
   const r = f.slice(dist.length + 1);
-  if (!/^(_astro|brand|badge|light|og\/homes)\//.test(r) && r !== 'favicon.svg') continue;
+  if (!/^(_astro|brand|badge|light|og\/homes|og\/ar\/homes)\//.test(r) && r !== 'favicon.svg') continue;
   const to = path.join(out, plain(r));
   fs.mkdirSync(path.dirname(to), { recursive: true });
   if (r.endsWith('.css')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(/url\(\/_astro\//g, 'url('));
@@ -56,24 +57,39 @@ for (const f of walk(dist)) {
 const data = JSON.parse(fs.readFileSync(`${dist}/admin/data.json`, 'utf8'));
 data.thumbs = Object.fromEntries(Object.entries(data.thumbs).map(([k, v]) => [k, v.slice(1)]));
 fs.writeFileSync(`${out}/admin-data.json`, plain(JSON.stringify(data)));
-fs.writeFileSync(`${out}/pages.json`, plain(JSON.stringify(pages)));
+/** The bar at the top and the foot of the page, which change with the language. */
+const top = (h) => relative(part(h, /<header class="top"[\s\S]*?<\/header>/));
+const foot = (h, note) => relative(part(h, /<footer class="foot[^"]*"[\s\S]*<\/footer>/)).replace('</footer>', `<p class="wrap"><a href="#admin">${note}</a></p></footer>`);
+const frame = { en: { top: top(home), foot: foot(home, 'Preview only: try the listing manager') }, ar: { top: top(arabic), foot: foot(arabic, 'للمعاينة فقط: جرّب إدارة الوحدات') } };
+fs.writeFileSync(`${out}/pages.json`, plain(JSON.stringify({ pages, frame })));
 
 const router = `
 {
   window.prosperoPreview = true;
   window.prosperoQuery = '';
-  const main = document.getElementById('main'), head = document.querySelector('.top');
+  const main = document.getElementById('main'), root = document.documentElement;
   const key = (p) => p.replace(/^\\/|\\/$/g, '').replace(/\\//g, '-') || 'home';
   const load = fetch('pages.json').then((r) => r.json());
   let now = 'home', at = '';
+  /** The same page in the other language: "mivida-prices" and "ar-mivida-prices", "home" and "ar". */
+  const twin = (k) => (k === 'ar' ? 'home' : k === 'home' ? 'ar' : k.startsWith('ar-') ? k.slice(3) : 'ar-' + k);
+  const speak = (frame) => {
+    const lang = now === 'ar' || now.startsWith('ar-') ? 'ar' : 'en';
+    if (root.lang !== lang) {
+      root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelector('.top').outerHTML = frame[lang].top;
+      document.querySelector('.foot').outerHTML = frame[lang].foot;
+    }
+    for (const a of document.querySelectorAll('a.lang')) a.setAttribute('href', '#' + (now === 'admin' ? 'ar' : twin(now)));
+  };
   const mark = () => {
-    for (const a of head.querySelectorAll('.links a')) {
+    for (const a of document.querySelectorAll('.top .links a')) {
       const k = a.getAttribute('href').slice(1);
       if (now === k || now.startsWith(k + '-')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
   };
   const show = async () => {
-    const want = location.hash.slice(1) || 'home', pages = await load, p = pages[want];
+    const want = location.hash.slice(1) || 'home', { pages, frame } = await load, p = pages[want];
     if (!p) return;
     if (want !== now) {
       const open = document.querySelector('dialog[open]');
@@ -82,6 +98,7 @@ const router = `
       document.body.className = p.body;
       for (const l of document.querySelectorAll('[data-admin-css]')) l.media = want === 'admin' ? 'all' : 'not all';
       now = want;
+      speak(frame);
       mark();
       if (window.prosperoInit) window.prosperoInit(main);
       if (window.prosperoAdmin) window.prosperoAdmin(main);
@@ -98,7 +115,7 @@ const router = `
     const a = e.target.closest('a');
     if (!a) return;
     const h = a.getAttribute('href') || '';
-    if ('native' in a.dataset || /\\.(xml|csv)$/.test(h)) { e.preventDefault(); a.textContent = 'Works on the live site'; return; }
+    if ('native' in a.dataset || /\\.(xml|csv)$/.test(h)) { e.preventDefault(); a.textContent = root.lang === 'ar' ? 'يعمل على الموقع نفسه' : 'Works on the live site'; return; }
     if (h.startsWith('/')) { e.preventDefault(); const [p, x] = h.split('#'); at = x || ''; location.hash = key(p); return; }
     if (h.startsWith('#')) { at = a.dataset.at || ''; if (h.slice(1) === (location.hash.slice(1) || 'home')) { e.preventDefault(); show(); } }
   }, true);
@@ -106,7 +123,7 @@ const router = `
     if (!e.target.matches('[data-finder]')) return;
     e.preventDefault();
     window.prosperoQuery = new URLSearchParams(new FormData(e.target)).toString();
-    location.hash = 'homes';
+    location.hash = root.lang === 'ar' ? 'ar-homes' : 'homes';
   });
 }`;
 
@@ -115,7 +132,7 @@ fs.writeFileSync(`${out}/index.html`, plain(`<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Prospero Properties preview</title>
-<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to seven places in Egypt, a price tracker, a buying cost calculator, articles, and a form for owners to list a home, and a listing manager demo. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
+<meta name="claude:search" content="A clickable preview of the Prospero Properties real estate website: homes for sale and rent with photos, filters and a WhatsApp enquiry, local guides to seven places in Egypt, a price tracker, a buying cost calculator, articles, and a form for owners to list a home, and a listing manager demo. In English and Arabic. White pages, one house by still water whose light follows the time in Cairo, and illustrated sample homes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}
@@ -126,9 +143,10 @@ body.admin > .top, body.admin > .foot { display: none; }
 ${light}
 </head>
 <body class="${pages.home.body}">
-${relative(part(home, /<header class="top"[\s\S]*?<\/header>/))}
+${frame.en.top}
 <main id="main">${pages.home.main}</main>
-${relative(part(home, /<footer class="foot[^"]*"[\s\S]*<\/footer>/)).replace('</footer>', '<p class="wrap"><a href="#admin">Preview only: try the listing manager</a></p></footer>')}
+${frame.en.foot}
+${part(arabic, /<script type="application\/json" id="words">[\s\S]*?<\/script>/)}
 <script>${router}
 </script>
 ${js.map((j) => `<script type="module" src="${j}"></script>`).join('\n')}

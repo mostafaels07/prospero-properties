@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AreaNav from '../../../components/AreaNav.astro';
+import HomeCard from '../../../components/HomeCard.astro';
+import { areasIn, areaBySlug, getHomes } from '../../../lib/data';
+import { hello } from '../../../lib/whatsapp';
+import { site } from '../../../data/site';
+import { both, joined, langOf, translator } from '../../../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
+export const getStaticPaths = () => both(areasIn('en').map((a) => ({ params: { area: a.slug } })));
+const a = areaBySlug(Astro.params.area!, lang);
+const homes = (await getHomes(lang)).filter((h) => h.area === a.slug);
+const real = homes.filter((h) => !h.sample);
+const list = { '@type': 'ItemList', name: t('Homes in {a}', { a: a.name }), itemListElement: real.map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + h.url })) };
+const types = joined([...new Set(homes.map((h) => t(h.type === 'Duplex' ? 'Duplexes' : `${h.type}s`)))], lang);
+const what = types ? types[0] + types.slice(1).toLowerCase() : t('Homes');
+---
+<Base title={t('Homes for sale and rent in {a}', { a: a.name })} description={t('{what} in {a}, {region}, with clear prices, honest notes and a full local guide.', { what, a: a.name, region: a.region })} og={`/og/${a.slug}.jpg`} noindex={!real.length} schema={real.length ? [list] : []} crumbs={[[a.name, `/${a.slug}/`], [t('Homes'), `/${a.slug}/homes/`]]} ask={hello(lang, 'I’m looking for a home in {a}.', { a: a.name })}>
+  <header slot="head"><h1>{t('Homes in {a}', { a: a.name })}</h1>{a.prices ? <p class="answer">{a.topics.find((x) => x.slug === 'prices')?.intro} <a href={`/${a.slug}/prices/`}>{t('See prices in detail')}</a>.</p> : <p class="answer">{a.card}</p>}</header>
+  <AreaNav area={a} current="homes" />
+  <section class="band"><div class="wrap">
+    {homes.some((h) => h.sample) && <p class="note" style="margin-bottom:34px">{t('Sample homes with illustrated pictures, shown until the first real listings go live.')}</p>}
+    <div class="grid">{homes.map((h, i) => <HomeCard home={h} eager={i < 3} level="h2" />)}</div>
+    <div class="sell-row"><div><h2>{t('Looking for something else in {a}?', { a: a.name })}</h2><p>{t('Tell us the size, budget and what matters most to you.')}</p></div><a class="btn" href={hello(lang, 'I’m looking for a home in {a}.', { a: a.name })} target="_blank" rel="noopener">{t('Ask on WhatsApp')}</a></div>
+  </div></section>
+</Base>

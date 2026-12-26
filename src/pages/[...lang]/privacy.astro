@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const t = translator(langOf(Astro.url));
+---
+<Base title={t('Privacy')} description={t('What this website does and does not collect about you, and what happens when you message us on WhatsApp.')} crumbs={[[t('Privacy'), '/privacy/']]}>
+  <header slot="head"><h1>{t('Privacy')}</h1><p class="answer">{t('You can read everything here without an account, a form or a cookie banner.')}</p></header>
+  <div class="wrap narrow prose band">
+    <h2>{t('On this website')}</h2><p>{t('We set no advertising or tracking cookies. The contact form on this site does not send anything to us. It only writes a WhatsApp message on your own phone.')}</p>
+    <h2>{t('On WhatsApp')}</h2><p>{t('When you send the message, we receive your WhatsApp name, your number and what you wrote. We use them to answer you. WhatsApp’s own privacy policy covers how it handles your messages.')}</p>
+    <h2>{t('Links to other sites')}</h2><p>{t('Our guides link to restaurants, developers, maps and news. Those sites have their own policies.')}</p>
+    <h2>{t('Your choices')}</h2><p>{t('Ask us at any time to delete your messages and contact details, and we will.')}</p>
+    <p class="note">{t('Last updated 25 December 2026.')}</p>
+  </div>
+</Base>

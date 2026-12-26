@@ -1,19 +1,21 @@
 ---
 import { site } from '../data/site';
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
 interface Props { price?: number; id?: string }
 const { price = 20000000, id = 'calc' } = Astro.props;
 ---
 <form class="calc" data-calc data-fee={site.buyerFee}>
   <div class="calc-in">
-    <label class="box" for={`${id}-price`}>Home price (EGP)<input id={`${id}-price`} name="price" inputmode="numeric" value={price.toLocaleString('en-US')} /></label>
-    <label class="box" for={`${id}-size`}>Size of the home
-      <select id={`${id}-size`} name="fee"><option value="500">Up to 100 m²</option><option value="1000" selected={price <= 30000000}>101 to 200 m²</option><option value="1500">201 to 300 m²</option><option value="2000" selected={price > 30000000}>Over 300 m²</option></select>
+    <label class="box" for={`${id}-price`}>{t('Home price (EGP)')}<input id={`${id}-price`} name="price" inputmode="numeric" value={price.toLocaleString('en-US')} /></label>
+    <label class="box" for={`${id}-size`}>{t('Size of the home')}
+      <select id={`${id}-size`} name="fee"><option value="500">{t('Up to 100 m²')}</option><option value="1000" selected={price <= 30000000}>{t('101 to 200 m²')}</option><option value="1500">{t('201 to 300 m²')}</option><option value="2000" selected={price > 30000000}>{t('Over 300 m²')}</option></select>
     </label>
   </div>
   <div class="calc-out" aria-live="polite">
-    <p>You pay on top of the price, about</p>
-    <p class="big" data-total>EGP 0</p>
+    <p>{t('You pay on top of the price, about')}</p>
+    <p class="big" data-total>{t('EGP 0')}</p>
     <ul data-lines></ul>
-    <p class="note">An estimate, not legal advice. The developer may also charge a transfer fee, so ask before you agree the price.</p>
+    <p class="note">{t('An estimate, not legal advice. The developer may also charge a transfer fee, so ask before you agree the price.')}</p>
   </div>
 </form>

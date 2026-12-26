@@ -1,6 +1,8 @@
 ---
+import { langOf, translator } from '../i18n';
+const t = translator(langOf(Astro.url));
 interface Props { items: [string, string][]; title?: string }
-const { items, title = 'Questions people ask' } = Astro.props;
+const { items, title = t('Questions people ask') } = Astro.props;
 ---
 <section class="band faq">
   <div class="wrap split">

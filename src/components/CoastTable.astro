@@ -1,11 +1,14 @@
 ---
-import { coast, coastSrc } from '../data/areas';
+import { coastSrc } from '../data/areas';
+import { coastIn } from '../lib/data';
+import { langOf, translator } from '../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
 ---
 <div class="coast">
   <table>
-    <caption>Kilometre marks on the Alexandria to Marsa Matrouh road</caption>
-    <thead><tr><th scope="col">Compound</th><th scope="col">Km</th><th scope="col">Developer</th><th scope="col">Where</th><th scope="col">Size</th><th scope="col">Known for</th></tr></thead>
-    <tbody>{coast.map((c) => <tr><th scope="row">{c.name}</th><td class="km"><span>{c.km}</span></td><td>{c.dev}</td><td>{c.where}</td><td>{c.size}</td><td>{c.known}</td></tr>)}</tbody>
+    <caption>{t('Kilometre marks on the Alexandria to Marsa Matrouh road')}</caption>
+    <thead><tr><th scope="col">{t('Compound')}</th><th scope="col">{t('Km')}</th><th scope="col">{t('Developer')}</th><th scope="col">{t('Where')}</th><th scope="col">{t('Size')}</th><th scope="col">{t('Known for')}</th></tr></thead>
+    <tbody>{coastIn(lang).map((c) => <tr><th scope="row">{c.name}</th><td class="km"><span>{c.km}</span></td><td>{c.dev}</td><td>{c.where}</td><td>{c.size}</td><td>{c.known}</td></tr>)}</tbody>
   </table>
-  <p class="note">Sources: {coastSrc.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}.</p>
+  <p class="note">{t('Sources:')} {coastSrc.map((s, i) => <>{i > 0 && t(', ')}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}.</p>
 </div>

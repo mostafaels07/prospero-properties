@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import NewsItem from '../../../components/NewsItem.astro';
+import { areaBySlug, areasIn, getNews } from '../../../lib/data';
+import { eventItem } from '../../../lib/schema';
+import { both, langOf, to, translator } from '../../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const news = await getNews(undefined, lang);
+const events = news.filter((n) => n.start && n.end);
+const rest = news.filter((n) => !n.start);
+const here = areasIn(lang).filter((a) => news.some((n) => n.area === a.slug));
+---
+<Base title={t('What’s new in New Cairo, El Gouna and the North Coast')} description={t('New restaurants, events, schools and openings in Mivida, Cairo Festival City, Villette, El Gouna and the North Coast, with sources.')} crumbs={[[t('What’s new'), '/whats-new/']]} schema={events.map((n) => eventItem(n, areaBySlug(n.area, lang)))}>
+  <header slot="head"><h1>{t('What’s new around here')}</h1><p class="answer" set:html={t('Openings, events and changes that affect daily life in the places we cover. <a href="{url}">Follow by RSS</a>.', { url: to(lang, '/whats-new/rss.xml') })} /></header>
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:34px">{t('Dates for your diary')}</h2><ul class="news-list">{[...events].sort((a, b) => a.start!.localeCompare(b.start!)).map((n) => <NewsItem item={n} />)}</ul></div></section>
+  <section class="band"><div class="wrap" data-news><div class="words" role="group" aria-label={t('Show news from')}><button type="button" aria-pressed="true" data-news-area="">{t('Everywhere')}</button>{here.map((a) => <button type="button" aria-pressed="false" data-news-area={a.slug}>{a.name}</button>)}</div>
+    <ul class="news-list" style="margin-top:26px">{rest.map((n) => <NewsItem item={n} />)}</ul></div></section>
+</Base>

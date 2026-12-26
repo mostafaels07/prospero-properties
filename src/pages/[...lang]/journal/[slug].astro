@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import { areaBySlug, getJournal } from '../../../lib/data';
+import { article, faqPage } from '../../../lib/schema';
+import { longDate } from '../../../lib/util';
+import { both, langOf, translator } from '../../../i18n';
+const lang = langOf(Astro.url), t = translator(lang);
+export const getStaticPaths = async () => both((await getJournal()).map((post) => ({ params: { slug: post.id } })));
+const posts = await getJournal(lang), post = posts.find((p) => p.id === Astro.params.slug)!;
+const { Content } = await render(post.entry);
+const d = post.data, url = `/journal/${post.id}/`, og = `/og/journal/${post.id}.jpg`;
+const more = posts.filter((p) => p.id !== post.id).slice(0, 2);
+---
+<Base title={d.seo} description={d.description} og={og} ogTitle={d.title} type="article" long crumbs={[[t('Journal'), '/journal/'], [d.title, url]]}
+  schema={[article({ lang, headline: d.title, description: d.description, url, image: og, published: d.date, modified: d.updated, citations: d.sources }), faqPage(d.faqs)]}>
+  <header slot="head"><h1>{d.title}</h1><p class="note">{t('Updated {d}', { d: longDate(d.updated, lang) })}</p></header>
+  <article>
+    <div class="wrap narrow prose band"><p class="answer">{d.answer}</p><Content />
+      <h2>{t('Sources')}</h2><ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+  </article>
+  <Faq items={d.faqs} />
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:30px">{t('Keep reading')}</h2><ul class="reads">
+    {d.areas.map((s) => areaBySlug(s, lang)).map((a) => <li><a href={`/${a.slug}/`}><h3>{t('{a} guide', { a: a.name })}</h3><p>{a.card}</p></a></li>)}
+    {more.map((p) => <li><a href={`/journal/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a></li>)}
+  </ul></div></section>
+</Base>

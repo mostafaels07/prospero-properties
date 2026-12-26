@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Prices from '../../../components/Prices.astro';
+import { areasIn } from '../../../lib/data';
+import { site } from '../../../data/site';
+import { orgId } from '../../../lib/schema';
+import { both, langOf, to, translator } from '../../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const priced = areasIn(lang).filter((a) => a.prices);
+const data = { '@type': 'Dataset', name: t('Prospero price tracker: asking prices in New Cairo and El Gouna'), description: t('Asking price ranges by community and home type, each with its source and month.'), url: site.url + to(lang, '/prices/'), creator: { '@id': orgId }, license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, dateModified: '2026-12-26', temporalCoverage: '2026-01/2026-12', spatialCoverage: 'Egypt', distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site.url}/prices/prospero-price-tracker.csv` }] };
+const cite = t('Prospero Properties price tracker, December 2026. {url}', { url: site.url + to(lang, '/prices/') });
+---
+<Base title={t('Property price tracker: Mivida, Katameya Dunes, Eastown, El Gouna')} description={t('Asking prices by home type in Mivida, Katameya Dunes, Eastown, Villette, Cairo Festival City and El Gouna, with the source and month of every figure. Free to cite.')} og="/og/prices.jpg" crumbs={[[t('Prices'), '/prices/']]} schema={[data]}>
+  <header slot="head"><h1>{t('What homes are asking')}</h1><p class="answer">{t('Asking prices by place and home type, with the source and month beside each one. They are what sellers ask, not what buyers paid.')}</p>
+    <p class="row"><a class="btn" href="/prices/prospero-price-tracker.csv" data-native>{t('Download the data (CSV)')}</a><button type="button" class="btn line" data-copy={cite}><span>{t('Copy a citation')}</span></button></p>
+    <p class="note">{t('Free to use with credit to Prospero Properties, under')} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">{t('CC BY 4.0')}</a>.</p></header>
+  <section class="band"><div class="wrap price-list">{priced.map((a) => <div id={a.slug}><h2><a href={`/${a.slug}/`}>{a.name}</a></h2><Prices area={a} caption={t('Asking prices, {when}', { when: a.prices!.checked })} /></div>)}</div></section>
+  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>{t('Add the costs on top')}</h2><p>{t('Our 1.5% buyer’s fee and the registration, worked out for your price. No lawyer fees.')}</p></div><a class="btn" href="/tools/buying-costs/">{t('Open the calculator')}</a></div></div></section>
+</Base>

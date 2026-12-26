@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { areasIn, areaLabel } from '../../lib/data';
+import { site } from '../../data/site';
+import { hello } from '../../lib/whatsapp';
+import { both, langOf, translator } from '../../i18n';
+export const getStaticPaths = () => both();
+const lang = langOf(Astro.url), t = translator(lang);
+const types = ['Villa', 'Twin house', 'Townhouse', 'Apartment', 'Penthouse', 'Duplex', 'Chalet', 'Studio'];
+const send: [string, string, string][] = [
+  ['camera', 'Daylight photos', 'Curtains open, phone held sideways. Fifteen or more is best.'],
+  ['area', 'The floor plan', 'A photo of the developer’s plan is enough.'],
+  ['card', 'Maintenance paid', 'The latest statement, and anything due for repair.'],
+];
+---
+<Base title={t('List your home for sale or rent in New Cairo, El Gouna or the North Coast')} description={t('List your home with Prospero Properties. Fill in a short form, send your photos on WhatsApp, and your home gets its own page and picture link.')} crumbs={[[t('List your home'), '/sell/']]}>
+  <header slot="head"><h1>{t('List your home')}</h1><p class="answer">{t('Fill this in, press send, and add your photos in WhatsApp.')}</p></header>
+  <section class="band"><div class="wrap">
+    <form class="lister" data-lister data-number={site.whatsapp}>
+      <fieldset class="swap full"><legend class="vh">{t('I want to')}</legend>
+        <label><input type="radio" name="goal" value="sell" checked /><span>{t('Sell')}</span></label>
+        <label><input type="radio" name="goal" value="rent out" /><span>{t('Rent out')}</span></label>
+      </fieldset>
+      <label class="box full" for="l-area"><Icon name="pin" />{t('Place')}<select id="l-area" name="area">{areasIn(lang).map((a) => <option>{areaLabel(a.slug, lang)}</option>)}<option value="">{t('Somewhere else')}</option></select></label>
+      <label class="box" for="l-type"><Icon name="home" />{t('Type')}<select id="l-type" name="type">{types.map((v) => <option>{t(v)}</option>)}</select></label>
+      <label class="box" for="l-pool"><Icon name="pool" />{t('Pool')}<select id="l-pool" name="pool"><option value="">{t('No pool')}</option><option>{t('Private pool')}</option><option>{t('Shared pool')}</option></select></label>
+      <label class="box" for="l-size"><Icon name="area" />{t('Built area')}<input id="l-size" name="size" inputmode="numeric" autocomplete="off" placeholder={t('m²')} /></label>
+      <label class="box" for="l-land"><Icon name="garden" />{t('Land or garden')}<input id="l-land" name="land" inputmode="numeric" autocomplete="off" placeholder={t('m²')} /></label>
+      <label class="box" for="l-beds"><Icon name="bed" />{t('Bedrooms')}<select id="l-beds" name="beds">{[t('Studio'), '1', '2', '3', '4', '5', '6', t('7 or more')].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
+      <label class="box" for="l-baths"><Icon name="bath" />{t('Bathrooms')}<select id="l-baths" name="baths">{['1', '2', '3', '4', '5', '6', t('7 or more')].map((v) => <option selected={v === '3'}>{v}</option>)}</select></label>
+      <label class="box full" for="l-price"><Icon name="tag" />{t('Your price, EGP')}<input id="l-price" name="price" inputmode="numeric" autocomplete="off" placeholder={t('Leave empty to ask us')} /></label>
+      <p class="terms">{t('Our fee for selling is {fee}% of the price. The 2.5% real estate tax on the sale is separate.', { fee: site.sellerFee })}</p>
+      <a class="btn full" data-lister-link href={hello(lang, 'I’d like to list my home.')} target="_blank" rel="noopener"><Icon name="chat" />{t('Send on WhatsApp')}</a>
+    </form>
+    <details class="see-message"><summary>{t('See the message before you send it')}</summary><p class="bubble-text" data-lister-text></p></details>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>{t('What to send with it')}</h2>
+    <ul class="how">{send.map(([icon, head, text]) => <li><Icon name={icon} size={34} stroke={1.15} /><h3>{t(head)}</h3><p>{t(text)}</p></li>)}</ul></div></section>
+  <section class="band"><div class="wrap"><div class="sell-row"><div><h2>{t('What is your home worth?')}</h2><p>{t('See what similar homes are asking before you set your price.')}</p></div><a class="btn line" href="/prices/">{t('See asking prices')}</a></div></div></section>
+</Base>
